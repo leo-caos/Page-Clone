@@ -395,10 +395,10 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-8">
             {/* Testimonial 1 */}
             <div className="bg-gray-50 p-8 rounded-3xl relative flex flex-col justify-between">
-              <div className="absolute top-8 left-8 text-primary/20">
+              <div className="text-primary/20 mb-6">
                 <Quote className="w-10 h-10" />
               </div>
-              <div className="relative z-10 pt-8">
+              <div className="relative z-10">
                 <p className="text-lg font-medium text-gray-800 mb-8 leading-relaxed">
                   "Meu contato com o meu assessor eh praticamente semanal, estamos alinhados frente aos objetivos de carreira e em consequências resultados deste planejamento e ações resultam em não apenas rentabilidade mas uma estrutura de ativos que são coerentes a minha utilização e planejamento e curto, médio e longo prazo."
                 </p>
@@ -414,10 +414,10 @@ export default function Home() {
             <div className="space-y-8">
               {/* Testimonial 2 */}
               <div className="bg-gray-50 p-8 rounded-3xl relative">
-                <div className="absolute top-8 left-8 text-primary/20">
+                <div className="text-primary/20 mb-6">
                   <Quote className="w-8 h-8" />
                 </div>
-                <div className="relative z-10 pt-6">
+                <div className="relative z-10">
                   <p className="font-medium text-gray-800 mb-6 text-sm leading-relaxed">
                     "O Leonardo está sempre atento às melhores oportunidades para me apresentar. Demonstra segurança e clareza no conhecimento técnico para me repassar também. Algo que sempre destaco é a frequência de contato para me atualizar das melhores oportunidades. Sempre que tenho a oportunidade recomendo para meus contatos a assessoria da XP, melhor ainda se for com o Leonardo."
                   </p>
@@ -432,10 +432,10 @@ export default function Home() {
 
               {/* Testimonial 3 */}
               <div className="bg-gray-50 p-8 rounded-3xl relative">
-                <div className="absolute top-8 left-8 text-primary/20">
+                <div className="text-primary/20 mb-6">
                   <Quote className="w-8 h-8" />
                 </div>
-                <div className="relative z-10 pt-6">
+                <div className="relative z-10">
                   <p className="font-medium text-gray-800 mb-6 text-sm leading-relaxed">
                     "Excelente profissional, sempre explicando tudo com muita transparência e paciência. Muito atencioso e sempre tendo o cuidado de não me deixar com nenhuma dúvida. Correto, profissional e está sempre fazendo reuniões para que eu possa me inteirar dos meus investimentos."
                   </p>
