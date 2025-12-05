@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { 
   ArrowRight, 
   Check, 
+  CheckCircle2,
   ChevronRight, 
   Menu, 
   Search, 
@@ -369,7 +370,7 @@ export default function Home() {
              <div className="flex flex-wrap justify-center gap-4">
                {["Empresários e Donos de Negócios", "Profissionais Liberais e Autônomos", "Investidores Patrimoniais", "Famílias de Alta Renda", "Brasileiros com Vida Financeira Internacional"].map((industry) => (
                  <Badge key={industry} variant="secondary" className="bg-white hover:bg-white text-teal-800 px-4 py-2 rounded-full shadow-sm text-sm font-medium border border-teal-100 flex items-center gap-2">
-                   <div className="w-2 h-2 rounded-full bg-primary"></div>
+                   <CheckCircle2 className="w-4 h-4 text-primary" />
                    {industry}
                  </Badge>
                ))}
