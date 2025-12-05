@@ -364,10 +364,10 @@ export default function Home() {
       {/* Industries Served Banner */}
       <section className="py-10 bg-[#EAFBF4] border-y border-primary/10 overflow-hidden">
          <div className="container mx-auto px-4">
-           <div className="flex flex-col md:flex-row items-center justify-center gap-8 text-center md:text-left">
-             <span className="font-bold text-gray-700 whitespace-nowrap">Industries Served</span>
+           <div className="flex flex-col items-center justify-center gap-6 text-center">
+             <span className="font-bold text-gray-900 whitespace-nowrap">Quem confia no meu trabalho:</span>
              <div className="flex flex-wrap justify-center gap-4">
-               {["Ecommerce Businesses", "Real Estate", "Small Businesses", "Startups", "Individual Professionals"].map((industry) => (
+               {["Empresários e Donos de Negócios", "Profissionais Liberais e Autônomos", "Investidores Patrimoniais", "Famílias de Alta Renda", "Brasileiros com Vida Financeira Internacional"].map((industry) => (
                  <Badge key={industry} variant="secondary" className="bg-white hover:bg-white text-teal-800 px-4 py-2 rounded-full shadow-sm text-sm font-medium border border-teal-100 flex items-center gap-2">
                    <div className="w-2 h-2 rounded-full bg-primary"></div>
                    {industry}
