@@ -39,6 +39,8 @@ import aboutImage from "@assets/generated_images/man_sitting_in_cozy_office.png"
 import chooseImage from "@assets/generated_images/professional_man_standing_in_office.png";
 import ctaImage from "@assets/generated_images/friendly_man_smiling_portrait.png";
 
+import leoImage from "@assets/foto-leo_1764953154494.jpeg";
+
 const fadeIn = {
   initial: { opacity: 0, y: 20 },
   animate: { opacity: 1, y: 0 },
@@ -128,7 +130,7 @@ export default function Home() {
              <div className="order-1 md:order-1 relative">
                <div className="rounded-3xl overflow-hidden shadow-xl">
                  <img 
-                    src="/attached_assets/leonardo_sousa.jpg"
+                    src={leoImage}
                     alt="Leonardo Sousa" 
                     className="w-full h-full object-cover"
                  />
