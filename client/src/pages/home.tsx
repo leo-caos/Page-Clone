@@ -40,6 +40,7 @@ import chooseImage from "@assets/generated_images/professional_man_standing_in_o
 import ctaImage from "@assets/generated_images/friendly_man_smiling_portrait.png";
 
 import leoImage from "@assets/foto-leo_1764953154494.jpeg";
+import leoDubaiImage from "@assets/foto-leo-dubai_1764953529943.jpeg";
 
 const fadeIn = {
   initial: { opacity: 0, y: 20 },
@@ -302,64 +303,58 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[3/4]">
               <img 
-                src={chooseImage} 
-                alt="Why Choose David" 
+                src={leoDubaiImage}
+                alt="Why Choose Leonardo" 
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-              <div className="absolute bottom-8 left-8 text-white">
-                <Quote className="w-12 h-12 text-primary mb-4 opacity-80" />
-                <p className="text-lg font-medium italic max-w-xs">
-                  "Integrity and precision are the cornerstones of my practice."
-                </p>
-              </div>
             </div>
 
             <div className="space-y-10">
                <div className="space-y-4">
-                  <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-gray-500">
-                    <span className="w-2 h-2 rounded-full bg-primary"></span> Why Choose Me?
+                  <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-gray-900">
+                    <Star className="w-4 h-4 fill-black text-black" /> Diferenciais
                   </div>
-                  <h2 className="text-4xl font-bold">Why Choose <span className="text-primary">David?</span></h2>
-                  <p className="text-gray-600">Experience the difference of working with a dedicated professional.</p>
+                  <h2 className="text-4xl font-bold text-slate-900">Por que escolher <span className="text-primary">Leonardo Sousa?</span></h2>
+                  <p className="text-gray-600">Consultoria que vai além dos números — com estratégia, ética e compromisso real com o seu futuro financeiro.</p>
                </div>
 
                <div className="grid sm:grid-cols-2 gap-6">
                  <div className="bg-gray-50 p-6 rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300 border border-transparent hover:border-gray-100">
                    <div className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-primary mb-4">
-                     <Award className="w-5 h-5" />
+                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-trophy w-5 h-5"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
                    </div>
-                   <h4 className="font-bold text-lg mb-2">Certified & Verified CPA</h4>
-                   <p className="text-xs text-gray-500">Licensed California CPA with proven expertise and credentials.</p>
+                   <h4 className="font-bold text-lg mb-2 text-slate-900">Reconhecimento Global</h4>
+                   <p className="text-xs text-gray-500 leading-relaxed">Entre os Top 25 da Prudential no mundo, com premiação internacional em Dubai — reconhecimento por excelência em planejamento patrimonial e entrega consistente.</p>
                  </div>
 
                  <div className="bg-gray-50 p-6 rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300 border border-transparent hover:border-gray-100">
                    <div className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-primary mb-4">
-                     <Scale className="w-5 h-5" />
+                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-graduation-cap w-5 h-5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                    </div>
-                   <h4 className="font-bold text-lg mb-2">Ethics-Driven Practice</h4>
-                   <p className="text-xs text-gray-500">Committed to the highest standards of professional ethics and integrity.</p>
+                   <h4 className="font-bold text-lg mb-2 text-slate-900">Especialização com Certificação de Mercado</h4>
+                   <p className="text-xs text-gray-500 leading-relaxed">Especialista em Investimentos (CEA - ANBIMA) e pós-graduado em Finanças, Investimentos e Banking pela PUC-RS. Formação técnica aliada à experiência prática.</p>
                  </div>
 
                  <div className="bg-gray-50 p-6 rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300 border border-transparent hover:border-gray-100">
                    <div className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-primary mb-4">
                      <Users className="w-5 h-5" />
                    </div>
-                   <h4 className="font-bold text-lg mb-2">Personalized Financial Advice</h4>
-                   <p className="text-xs text-gray-500">Customized solutions tailored to your unique financial situation.</p>
+                   <h4 className="font-bold text-lg mb-2 text-slate-900">Atendimento Sob Medida</h4>
+                   <p className="text-xs text-gray-500 leading-relaxed">Análise profunda do perfil, estratégias personalizadas e acompanhamento contínuo — tudo com foco na construção de patrimônio, proteção e legado.</p>
                  </div>
 
                  <div className="bg-gray-50 p-6 rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300 border border-transparent hover:border-gray-100">
                    <div className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-primary mb-4">
-                     <BookOpen className="w-5 h-5" />
+                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-lock w-5 h-5"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                    </div>
-                   <h4 className="font-bold text-lg mb-2">California Tax Law Expertise</h4>
-                   <p className="text-xs text-gray-500">Deep understanding of state codes and federal tax regulations.</p>
+                   <h4 className="font-bold text-lg mb-2 text-slate-900">Ética e Discrição Incondicionais</h4>
+                   <p className="text-xs text-gray-500 leading-relaxed">Atuação transparente, sem conflito de interesses. Atendimento sigiloso, independente e guiado por princípios inegociáveis.</p>
                  </div>
                </div>
 
-               <Button className="bg-primary hover:bg-primary/90 text-white rounded-full px-8">
-                 Get in Touch <ArrowRight className="ml-2 w-4 h-4" />
+               <Button className="bg-[#28bd76] hover:bg-[#28bd76]/90 text-white rounded-full px-8 h-12">
+                 Vamos conversar sobre seu futuro financeiro <ArrowRight className="ml-2 w-4 h-4" />
                </Button>
             </div>
           </div>
