@@ -571,38 +571,28 @@ export default function Home() {
              </div>
 
              <div>
-               <h4 className="font-bold mb-6 text-sm uppercase tracking-wider">Home</h4>
+               <h4 className="font-bold mb-6 text-sm uppercase tracking-wider">Navegação</h4>
                <ul className="space-y-4 text-sm text-gray-500">
-                 <li><a href="#" className="hover:text-primary">About Us</a></li>
-                 <li><a href="#" className="hover:text-primary">Features</a></li>
-                 <li><a href="#" className="hover:text-primary">Career</a></li>
-                 <li><a href="#" className="hover:text-primary">Pricing</a></li>
+                 <li><a href="#" className="hover:text-primary transition-colors">Início</a></li>
+                 <li><a href="#about" className="hover:text-primary transition-colors">Sobre</a></li>
+                 <li><a href="#services" className="hover:text-primary transition-colors">Serviços</a></li>
+                 <li><a href="#materials" className="hover:text-primary transition-colors">Materiais Gratuitos</a></li>
+                 <li><a href="#contact" className="hover:text-primary transition-colors">Agendar Reunião</a></li>
                </ul>
              </div>
 
              <div>
-               <h4 className="font-bold mb-6 text-sm uppercase tracking-wider">Resources</h4>
+               <h4 className="font-bold mb-6 text-sm uppercase tracking-wider">Legal</h4>
                <ul className="space-y-4 text-sm text-gray-500">
-                 <li><a href="#" className="hover:text-primary">Blog & Article</a></li>
-                 <li><a href="#" className="hover:text-primary">Case Studies</a></li>
-                 <li><a href="#" className="hover:text-primary">Contact Me</a></li>
-                 <li><a href="#" className="hover:text-primary">Integrations</a></li>
-               </ul>
-             </div>
-
-             <div>
-               <h4 className="font-bold mb-6 text-sm uppercase tracking-wider">Company</h4>
-               <ul className="space-y-4 text-sm text-gray-500">
-                 <li><a href="#" className="hover:text-primary">Privacy policy</a></li>
-                 <li><a href="#" className="hover:text-primary">Terms conditions</a></li>
-                 <li><a href="#" className="hover:text-primary">Changelog</a></li>
+                 <li><a href="#" className="hover:text-primary transition-colors">Política de Privacidade</a></li>
+                 <li><a href="#" className="hover:text-primary transition-colors">Termos de Uso</a></li>
                </ul>
              </div>
           </div>
 
           <div className="pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-400">
-            <p>© 2024 David Giant Inc. All rights reserved.</p>
-            <p>Designed by Replit Agent</p>
+            <p>© 2025 Leonardo Sousa. Todos os direitos reservados.</p>
+            <p>Desenvolvido por Replit Agent</p>
           </div>
         </div>
       </footer>
