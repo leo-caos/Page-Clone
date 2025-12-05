@@ -457,47 +457,52 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid md:grid-cols-12 gap-12">
             <div className="md:col-span-4">
-               <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-gray-500 mb-4">
-                 <span className="w-2 h-2 rounded-full bg-primary"></span> Frequently Asked Questions
+               <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-gray-900 mb-4">
+                 <Star className="w-4 h-4 fill-black text-black" /> Dúvidas
                </div>
                <h2 className="text-3xl font-bold text-slate-900 mb-4">
-                 Frequently Asked <span className="text-primary">Questions</span>
+                 Perguntas <span className="text-primary">Frequentes</span>
                </h2>
                <p className="text-gray-600 mb-8">
-                 Get answers to common questions about our CPA services.
+                 Tire suas dúvidas sobre como funciona a consultoria e o acompanhamento personalizado.
                </p>
             </div>
 
             <div className="md:col-span-8">
               <Accordion type="single" collapsible className="w-full space-y-4">
                 <AccordionItem value="item-1" className="bg-white px-6 rounded-xl border-none shadow-sm">
-                  <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6">What services does David offer?</AccordionTrigger>
-                  <AccordionContent className="text-gray-500 pb-6">
-                    David offers comprehensive financial services including consulting, tax preparation, financial planning, business incorporation, and specialized tax services for corporations and partnerships.
+                  <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6 text-left">Qual é o perfil ideal para contar com sua consultoria?</AccordionTrigger>
+                  <AccordionContent className="text-gray-500 pb-6 leading-relaxed">
+                    Minha atuação é direcionada a pessoas e famílias que valorizam planejamento financeiro estratégico, proteção patrimonial e construção de legado.
+                    Atendo especialmente empresários, investidores e profissionais liberais com objetivos de longo prazo.
                   </AccordionContent>
                 </AccordionItem>
                 <AccordionItem value="item-2" className="bg-white px-6 rounded-xl border-none shadow-sm">
-                  <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6">How long does a typical project take?</AccordionTrigger>
-                  <AccordionContent className="text-gray-500 pb-6">
-                    Timelines vary based on the complexity of the service. Tax preparation can take 1-2 weeks, while ongoing consulting is a continuous partnership.
+                  <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6 text-left">Atende quem está começando a investir?</AccordionTrigger>
+                  <AccordionContent className="text-gray-500 pb-6 leading-relaxed">
+                    Minha consultoria é ideal para quem já possui um patrimônio e deseja tomar decisões mais seguras, estruturadas e personalizadas.
+                    Para quem está iniciando, disponibilizo conteúdos educativos que ajudam a construir base até o momento certo de evoluir com um atendimento consultivo.
                   </AccordionContent>
                 </AccordionItem>
                 <AccordionItem value="item-3" className="bg-white px-6 rounded-xl border-none shadow-sm">
-                  <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6">Do you work with startups and small businesses?</AccordionTrigger>
-                  <AccordionContent className="text-gray-500 pb-6">
-                    Yes, I specialize in helping startups and small businesses set up their financial structures correctly from day one.
+                  <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6 text-left">Quanto custa sua consultoria?</AccordionTrigger>
+                  <AccordionContent className="text-gray-500 pb-6 leading-relaxed">
+                    O investimento varia de acordo com o tipo de planejamento e o grau de complexidade de cada caso.
+                    Tudo começa com uma conversa estratégica. A partir dela, apresento uma proposta personalizada e transparente.
                   </AccordionContent>
                 </AccordionItem>
                 <AccordionItem value="item-4" className="bg-white px-6 rounded-xl border-none shadow-sm">
-                  <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6">What makes your firm different?</AccordionTrigger>
-                  <AccordionContent className="text-gray-500 pb-6">
-                    My approach combines deep regulatory knowledge with a personalized, ethics-driven commitment to your specific financial goals.
+                  <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6 text-left">Você atende clientes de outros estados ou países?</AccordionTrigger>
+                  <AccordionContent className="text-gray-500 pb-6 leading-relaxed">
+                    Sim. Atendo clientes em todo o Brasil e também brasileiros com vida financeira internacional.
+                    A estrutura é 100% online, mantendo o mesmo nível de proximidade, confidencialidade e excelência.
                   </AccordionContent>
                 </AccordionItem>
                 <AccordionItem value="item-5" className="bg-white px-6 rounded-xl border-none shadow-sm">
-                  <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6">Do you provide ongoing support and maintenance?</AccordionTrigger>
-                  <AccordionContent className="text-gray-500 pb-6">
-                    Absolutely. I believe in long-term relationships and provide year-round support, not just during tax season.
+                  <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6 text-left">Qual a diferença entre seu trabalho e o de um banco ou corretora?</AccordionTrigger>
+                  <AccordionContent className="text-gray-500 pb-6 leading-relaxed">
+                    Atuo de forma independente, sem conflitos de interesse ou metas de venda.
+                    Cada orientação é feita com foco exclusivo no seu perfil, seus objetivos e sua realidade — com total transparência e ética.
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
