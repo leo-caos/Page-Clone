@@ -68,11 +68,11 @@ export default function Home() {
           </div>
 
           <div className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
-            <a href="#" className="text-white hover:text-primary transition-colors">Home</a>
-            <a href="#about" className="hover:text-primary transition-colors">About</a>
-            <a href="#services" className="hover:text-primary transition-colors">Services</a>
-            <a href="#testimonials" className="hover:text-primary transition-colors">Testimonials</a>
-            <a href="#contact" className="hover:text-primary transition-colors">Question Form</a>
+            <a href="#" className="text-white hover:text-primary transition-colors">Início</a>
+            <a href="#about" className="hover:text-primary transition-colors">Sobre</a>
+            <a href="#services" className="hover:text-primary transition-colors">Serviços</a>
+            <a href="#materials" className="hover:text-primary transition-colors">Materiais Gratuitos</a>
+            <a href="#contact" className="hover:text-primary transition-colors">Agendar Reunião</a>
           </div>
 
           <div className="flex items-center gap-4">
@@ -80,7 +80,7 @@ export default function Home() {
               <Search className="w-5 h-5" />
             </Button>
             <Button className="hidden md:flex bg-primary hover:bg-primary/90 text-white rounded-full px-6">
-              Contact
+              Contato
             </Button>
             <Button 
               variant="ghost" 
@@ -108,16 +108,16 @@ export default function Home() {
               className="space-y-8 relative z-10"
             >
               <motion.h1 variants={fadeIn} className="text-4xl md:text-6xl font-bold leading-[1.1] tracking-tight text-balance">
-                Trusted CPA services in <span className="text-primary/90">California expertise</span> you can count on
+                Consultoria financeira personalizada para quem exige <span className="text-primary">mais do que o básico</span>
               </motion.h1>
               
               <motion.p variants={fadeIn} className="text-gray-300 text-lg md:text-xl max-w-lg leading-relaxed">
-                Helping individuals and businesses make informed financial decisions through expert tax and consulting services.
+                Atendo pessoas e famílias que buscam proteção patrimonial, decisões estratégicas e tranquilidade financeira — com discrição, clareza e visão de longo prazo.
               </motion.p>
               
               <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 h-14 text-lg font-medium shadow-[0_0_20px_rgba(52,211,153,0.3)]">
-                  Book a Consultation <ArrowRight className="ml-2 w-5 h-5" />
+                  Agende uma reunião confidencial <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </motion.div>
 
