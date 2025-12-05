@@ -185,97 +185,110 @@ export default function Home() {
       <section id="services" className="py-20 bg-gray-50/50">
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-2xl mb-12">
-             <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-gray-500 mb-4">
-               <span className="w-2 h-2 rounded-full bg-primary"></span> Service
+             <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-gray-900 mb-4">
+               <Star className="w-4 h-4 fill-black text-black" /> Serviços
              </div>
              <h2 className="text-3xl md:text-4xl font-bold mb-4">
-               Services <span className="text-primary">Offered</span>
+               Minhas <span className="text-primary">Soluções</span>
              </h2>
              <p className="text-gray-600">
-               Comprehensive financial services tailored to meet your unique needs and goals.
+               Soluções financeiras completas adaptadas às suas necessidades e objetivos únicos.
              </p>
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Service 1 */}
-            <Card className="border-none shadow-sm hover:shadow-md transition-shadow bg-white group">
+            <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary">
               <CardContent className="p-8 space-y-4">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
-                  <Briefcase className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
+                  <Users className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-bold">Consulting Services</h3>
-                <p className="text-sm text-gray-500 leading-relaxed">
-                  Tailored financial advice for businesses and individuals to optimize your financial strategy.
+                <div>
+                  <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Consultoria Personalizada</div>
+                  <h3 className="text-xl font-bold group-hover:text-white">Atendimento Individualizado</h3>
+                </div>
+                <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
+                  Soluções sob medida com acompanhamento direto e discrição total.
                 </p>
               </CardContent>
             </Card>
 
-            {/* Service 2 - Highlighted */}
-            <Card className="border-none shadow-md bg-primary text-white relative overflow-hidden">
-              <CardContent className="p-8 space-y-4 relative z-10">
-                <div className="flex justify-between items-start">
-                  <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-white">
-                    <Calculator className="w-5 h-5" />
-                  </div>
-                  <Button variant="secondary" size="sm" className="bg-white text-primary hover:bg-white/90 rounded-full text-xs h-8">
-                    Learn More <ArrowRight className="ml-1 w-3 h-3" />
-                  </Button>
+            {/* Service 2 */}
+            <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary">
+              <CardContent className="p-8 space-y-4">
+                <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
+                  <Calculator className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-bold pt-2">Corporate Taxes</h3>
-                <p className="text-sm text-white/80 leading-relaxed">
-                  Strategic tax planning and execution for corporations.
+                <div>
+                  <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Diagnóstico Patrimonial</div>
+                  <h3 className="text-xl font-bold group-hover:text-white">Mapeamento de Patrimônio</h3>
+                </div>
+                <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
+                  Visão completa da sua vida financeira para orientar decisões estratégicas.
                 </p>
               </CardContent>
             </Card>
 
             {/* Service 3 */}
-            <Card className="border-none shadow-sm hover:shadow-md transition-shadow bg-white group">
+            <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary">
               <CardContent className="p-8 space-y-4">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
-                  <LineChart className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-piggy-bank w-6 h-6"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2.5V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg>
                 </div>
-                <h3 className="text-xl font-bold">Financial Planning</h3>
-                <p className="text-sm text-gray-500 leading-relaxed">
-                  Long-term wealth management and budgeting solutions for sustainable financial growth.
+                <div>
+                  <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Planejamento Financeiro Pessoal</div>
+                  <h3 className="text-xl font-bold group-hover:text-white">Organização Financeira</h3>
+                </div>
+                <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
+                  Clareza, metas reais e liberdade para tomar decisões com inteligência.
                 </p>
               </CardContent>
             </Card>
 
             {/* Service 4 */}
-            <Card className="border-none shadow-sm hover:shadow-md transition-shadow bg-white group">
+            <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary">
               <CardContent className="p-8 space-y-4">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
-                  <FileText className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
+                  <Briefcase className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-bold">Incorporation & Dissolution</h3>
-                <p className="text-sm text-gray-500 leading-relaxed">
-                  Advice and support for setting up or closing down businesses with proper legal compliance.
+                <div>
+                  <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Gestão de Investimentos</div>
+                  <h3 className="text-xl font-bold group-hover:text-white">Portfólios Estratégicos</h3>
+                </div>
+                <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
+                  Personalização absoluta com foco em proteção, performance e longo prazo.
                 </p>
               </CardContent>
             </Card>
 
             {/* Service 5 */}
-            <Card className="border-none shadow-sm hover:shadow-md transition-shadow bg-white group">
+            <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary">
               <CardContent className="p-8 space-y-4">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
-                  <Users className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
+                  <ShieldCheck className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-bold">Partnership, LLC/LLP Structuring</h3>
-                <p className="text-sm text-gray-500 leading-relaxed">
-                  Expert guidance on structuring and filing for partnerships and limited liability entities.
+                <div>
+                  <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Sucessão e Tributação</div>
+                  <h3 className="text-xl font-bold group-hover:text-white">Planejamento Sucessório</h3>
+                </div>
+                <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
+                  Transforme patrimônio em legado com estratégias jurídicas e fiscais sob medida.
                 </p>
               </CardContent>
             </Card>
 
             {/* Service 6 */}
-            <Card className="border-none shadow-sm hover:shadow-md transition-shadow bg-white group">
+            <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary">
               <CardContent className="p-8 space-y-4">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
-                  <Building2 className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
+                  <FileText className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-bold">S Corporation Taxes</h3>
-                <p className="text-sm text-gray-500 leading-relaxed">
-                  Specialized expertise in S Corp compliance, elections, and tax preparation services.
+                <div>
+                  <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Educação Financeira</div>
+                  <h3 className="text-xl font-bold group-hover:text-white">Conteúdos Exclusivos</h3>
+                </div>
+                <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
+                  Materiais estratégicos para quem busca investir com mais consciência e clareza.
                 </p>
               </CardContent>
             </Card>
