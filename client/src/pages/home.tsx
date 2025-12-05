@@ -100,72 +100,19 @@ export default function Home() {
         <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent opacity-50 pointer-events-none"></div>
 
         <div className="container mx-auto px-4 md:px-6">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <motion.div 
-              initial="initial"
-              animate="animate"
-              variants={staggerContainer}
-              className="space-y-8 relative z-10"
-            >
-              <motion.h1 variants={fadeIn} className="text-4xl md:text-6xl font-bold leading-[1.1] tracking-tight text-balance">
-                Consultoria financeira personalizada para quem exige <span className="text-primary">mais do que o básico</span>
-              </motion.h1>
-              
-              <motion.p variants={fadeIn} className="text-gray-300 text-lg md:text-xl max-w-lg leading-relaxed">
-                Atendo pessoas e famílias que buscam proteção patrimonial, decisões estratégicas e tranquilidade financeira — com discrição, clareza e visão de longo prazo.
-              </motion.p>
-              
-              <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 h-14 text-lg font-medium shadow-[0_0_20px_rgba(52,211,153,0.3)]">
-                  Agende uma reunião confidencial <ArrowRight className="ml-2 w-5 h-5" />
-                </Button>
-              </motion.div>
-
-              <motion.div variants={fadeIn} className="pt-8 flex items-center gap-4">
-                <div className="flex flex-col">
-                   <div className="flex items-center gap-1 text-primary">
-                     <Star className="w-5 h-5 fill-current" />
-                     <Star className="w-5 h-5 fill-current" />
-                     <Star className="w-5 h-5 fill-current" />
-                     <Star className="w-5 h-5 fill-current" />
-                     <Star className="w-5 h-5 fill-current" />
-                   </div>
-                   <p className="text-sm text-gray-400 mt-1">
-                     <span className="text-white font-bold">4.9/5</span> of clients report financial clarity weeks after using Giant.
-                   </p>
-                </div>
-              </motion.div>
-              
-              <div className="pt-12">
-                 <h3 className="text-xl font-bold italic mb-1">David Giant ®</h3>
-                 <p className="text-xs text-gray-500 max-w-md">
-                   Consulting Services, Corporate Taxes, Financial Planning, Incorporation and Dissolution, Partnership, LLC/LLP & S Corporation Taxes
-                 </p>
-              </div>
-            </motion.div>
+          <div className="max-w-3xl mx-auto text-center space-y-8 relative z-10">
+            <motion.h1 variants={fadeIn} initial="initial" animate="animate" className="text-4xl md:text-6xl font-bold leading-[1.1] tracking-tight text-balance">
+              Consultoria financeira personalizada para quem exige <span className="text-primary">mais do que o básico</span>
+            </motion.h1>
             
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8 }}
-              className="relative"
-            >
-              <div className="relative z-10 rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
-                <img 
-                  src={heroImage} 
-                  alt="David Giant CPA" 
-                  className="w-full aspect-[4/5] object-cover object-top"
-                />
-                
-                <div className="absolute bottom-6 left-0 right-0 flex justify-center">
-                  <div className="bg-[#0A2A28]/80 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full flex items-center gap-2 text-sm font-medium">
-                     <ShieldCheck className="w-4 h-4 text-primary" /> Licensed in California
-                  </div>
-                </div>
-              </div>
-              
-              {/* Decorative blur behind image */}
-              <div className="absolute -inset-4 bg-primary/20 blur-3xl rounded-full -z-10"></div>
+            <motion.p variants={fadeIn} initial="initial" animate="animate" transition={{ delay: 0.2 }} className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+              Atendo pessoas e famílias que buscam proteção patrimonial, decisões estratégicas e tranquilidade financeira — com discrição, clareza e visão de longo prazo.
+            </motion.p>
+            
+            <motion.div variants={fadeIn} initial="initial" animate="animate" transition={{ delay: 0.4 }} className="flex justify-center pt-4">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 h-14 text-lg font-medium shadow-[0_0_20px_rgba(52,211,153,0.3)]">
+                Agende uma reunião confidencial <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
             </motion.div>
           </div>
         </div>
