@@ -64,36 +64,35 @@ export default function Home() {
     <div className="min-h-screen bg-white font-sans text-slate-900">
       
       {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-[#0A2A28]/95 backdrop-blur-md border-b border-white/10 text-white py-4">
+      <nav className="sticky top-0 z-50 bg-[#0A2A28] text-white py-4">
         <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="font-bold text-2xl tracking-tighter font-sans italic">Leonardo Sousa</div>
+          <div className="flex items-center">
+            <div className="font-bold text-2xl tracking-tighter font-sans italic text-primary">Leonardo Sousa</div>
           </div>
 
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
-            <a href="#" className="text-white hover:text-primary transition-colors">Início</a>
-            <a href="#about" className="hover:text-primary transition-colors">Sobre</a>
-            <a href="#services" className="hover:text-primary transition-colors">Serviços</a>
-            <a href="#materials" className="hover:text-primary transition-colors">Materiais Gratuitos</a>
-            <a href="#contact" className="hover:text-primary transition-colors">Agendar Reunião</a>
+          <div className="hidden md:flex items-center gap-10 text-sm font-medium">
+            <a href="#" className="text-gray-300 hover:text-white transition-colors">Início</a>
+            <a href="#about" className="text-gray-300 hover:text-white transition-colors">Sobre</a>
+            <a href="#services" className="text-gray-300 hover:text-white transition-colors">Serviços</a>
           </div>
 
-          <div className="flex items-center gap-4">
-            <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 rounded-full">
-              <Search className="w-5 h-5" />
+          <div className="hidden md:flex items-center gap-3">
+            <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white rounded-md px-5 py-2 h-auto text-sm font-medium bg-transparent">
+              Materiais Gratuitos
             </Button>
-            <Button className="hidden md:flex bg-primary hover:bg-primary/90 text-white rounded-full px-6">
-              Contato
-            </Button>
-            <Button 
-              variant="ghost" 
-              size="icon" 
-              className="md:hidden text-white"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            >
-              <Menu className="w-6 h-6" />
+            <Button className="bg-primary hover:bg-primary/90 text-white rounded-md px-5 py-2 h-auto text-sm font-medium">
+              Agendar Reunião
             </Button>
           </div>
+
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            className="md:hidden text-white"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            <Menu className="w-6 h-6" />
+          </Button>
         </div>
       </nav>
 
