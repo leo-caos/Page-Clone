@@ -383,32 +383,29 @@ export default function Home() {
       <section id="testimonials" className="py-20 bg-white">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-16">
-            <div className="flex items-center justify-center gap-2 text-sm font-bold uppercase tracking-wider text-gray-500 mb-4">
-               <span className="w-2 h-2 rounded-full bg-primary"></span> Testimonials
+            <div className="flex items-center justify-center gap-2 text-sm font-bold uppercase tracking-wider text-gray-900 mb-4">
+               <Star className="w-4 h-4 fill-black text-black" /> Depoimentos
              </div>
-             <h2 className="text-3xl md:text-4xl font-bold">
-               Client <span className="text-primary">Testimonials</span>
+             <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
+               Resultados que constroem <span className="text-primary">confiança</span>
              </h2>
-             <p className="text-gray-600 mt-4">Hear what our satisfied clients have to say about our services.</p>
+             <p className="text-gray-600 mt-4">Depoimentos reais de quem vive o impacto de um planejamento feito com propósito.</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
             {/* Testimonial 1 */}
-            <div className="bg-gray-50 p-8 rounded-3xl relative">
+            <div className="bg-gray-50 p-8 rounded-3xl relative flex flex-col justify-between">
               <div className="absolute top-8 left-8 text-primary/20">
                 <Quote className="w-10 h-10" />
               </div>
               <div className="relative z-10 pt-8">
-                <p className="text-lg font-medium text-gray-800 mb-8">
-                  "Chatassist transformed the way we interact with our customers, offering instant support 24/7."
+                <p className="text-lg font-medium text-gray-800 mb-8 leading-relaxed">
+                  "Meu contato com o meu assessor eh praticamente semanal, estamos alinhados frente aos objetivos de carreira e em consequências resultados deste planejamento e ações resultam em não apenas rentabilidade mas uma estrutura de ativos que são coerentes a minha utilização e planejamento e curto, médio e longo prazo."
                 </p>
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-gray-200 overflow-hidden">
-                     <img src="https://i.pravatar.cc/150?u=a042581f4e29026024d" alt="User" />
-                  </div>
                   <div>
-                    <h4 className="font-bold text-gray-900">Robert Fox</h4>
-                    <p className="text-xs text-gray-500">Co-founder & CEO at Kinbase</p>
+                    <h4 className="font-bold text-gray-900">Rodrigo Castro</h4>
+                    <p className="text-xs text-gray-500">Empresário</p>
                   </div>
                 </div>
               </div>
@@ -416,33 +413,37 @@ export default function Home() {
 
             <div className="space-y-8">
               {/* Testimonial 2 */}
-              <div className="bg-gray-50 p-8 rounded-3xl">
-                <p className="font-medium text-gray-800 mb-6">
-                  "The integration with our website and CRM was smooth, and AI picked workflows right away."
-                </p>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">
-                     <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="User" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-sm text-gray-900">Guy Hawkins</h4>
-                    <p className="text-[10px] text-gray-500">Co-Founder & CEO at Arowwai</p>
+              <div className="bg-gray-50 p-8 rounded-3xl relative">
+                <div className="absolute top-8 left-8 text-primary/20">
+                  <Quote className="w-8 h-8" />
+                </div>
+                <div className="relative z-10 pt-6">
+                  <p className="font-medium text-gray-800 mb-6 text-sm leading-relaxed">
+                    "O Leonardo está sempre atento às melhores oportunidades para me apresentar. Demonstra segurança e clareza no conhecimento técnico para me repassar também. Algo que sempre destaco é a frequência de contato para me atualizar das melhores oportunidades. Sempre que tenho a oportunidade recomendo para meus contatos a assessoria da XP, melhor ainda se for com o Leonardo."
+                  </p>
+                  <div className="flex items-center gap-3">
+                    <div>
+                      <h4 className="font-bold text-gray-900 text-sm">Alyson Raphael</h4>
+                      <p className="text-xs text-gray-500">Advogado</p>
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Testimonial 3 */}
-              <div className="bg-gray-50 p-8 rounded-3xl">
-                <p className="font-medium text-gray-800 mb-6">
-                  "Chatassist doesn't just answer questions; it truly understands our users."
-                </p>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">
-                     <img src="https://i.pravatar.cc/150?u=a04258114e29026302d" alt="User" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-sm text-gray-900">Cody Fisher</h4>
-                    <p className="text-[10px] text-gray-500">Co-Founder & CEO at Arowwai</p>
+              <div className="bg-gray-50 p-8 rounded-3xl relative">
+                <div className="absolute top-8 left-8 text-primary/20">
+                  <Quote className="w-8 h-8" />
+                </div>
+                <div className="relative z-10 pt-6">
+                  <p className="font-medium text-gray-800 mb-6 text-sm leading-relaxed">
+                    "Excelente profissional, sempre explicando tudo com muita transparência e paciência. Muito atencioso e sempre tendo o cuidado de não me deixar com nenhuma dúvida. Correto, profissional e está sempre fazendo reuniões para que eu possa me inteirar dos meus investimentos."
+                  </p>
+                  <div className="flex items-center gap-3">
+                    <div>
+                      <h4 className="font-bold text-gray-900 text-sm">Felipe Vianna</h4>
+                      <p className="text-xs text-gray-500">Empresário</p>
+                    </div>
                   </div>
                 </div>
               </div>
