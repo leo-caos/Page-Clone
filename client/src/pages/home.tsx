@@ -125,45 +125,53 @@ export default function Home() {
       <section id="about" className="py-20 md:py-32 bg-white">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid md:grid-cols-2 gap-16 items-center">
-             <div className="order-2 md:order-1 relative">
+             <div className="order-1 md:order-1 relative">
                <div className="rounded-3xl overflow-hidden shadow-xl">
                  <img 
-                    src={aboutImage} 
-                    alt="David in his office" 
+                    src="/attached_assets/leonardo_sousa.jpg"
+                    alt="Leonardo Sousa" 
                     className="w-full h-full object-cover"
                  />
                </div>
              </div>
              
-             <div className="order-1 md:order-2 space-y-6">
-               <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-gray-500">
-                 <span className="w-2 h-2 rounded-full bg-primary"></span> About Me
+             <div className="order-2 md:order-2 space-y-6">
+               <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-gray-900">
+                 <Star className="w-4 h-4 fill-black text-black" /> Minha Jornada
                </div>
                
-               <h2 className="text-4xl font-bold text-slate-900">David Giant ®</h2>
+               <h2 className="text-4xl font-bold text-slate-900">Leonardo Sousa</h2>
                
+               <p className="text-gray-900 font-medium leading-relaxed">
+                 Confiança se constrói com tempo, propósito e entrega.
+               </p>
+
                <p className="text-gray-600 leading-relaxed">
-                 David is a licensed CPA based in California, backed by years of experience in tax advisory, financial planning, and business structuring. With a deep understanding of California state laws and federal tax regulations, David is committed to offering transparent, compliant, and strategic financial guidance for both individuals and corporations.
+                 Minha história no mercado financeiro nunca foi sobre vender produtos. Sempre foi sobre pessoas. Famílias que buscam mais do que rentabilidade: buscam segurança, tranquilidade e um legado com significado.
+               </p>
+
+               <p className="text-gray-600 leading-relaxed">
+                 Comecei com um objetivo simples: democratizar o acesso à inteligência financeira, oferecendo um atendimento humano, educativo e alinhado ao perfil de cada cliente. Com o tempo, esse propósito amadureceu — e se fortaleceu a cada vida impactada, a cada patrimônio protegido com estratégia e sensibilidade.
                </p>
                
-               <Button className="bg-primary hover:bg-primary/90 text-white rounded-full px-8">
-                 More About Me <ArrowRight className="ml-2 w-4 h-4" />
+               <Button className="bg-[#28bd76] hover:bg-[#28bd76]/90 text-white rounded-full px-8">
+                 Conheça minha história <ArrowRight className="ml-2 w-4 h-4" />
                </Button>
                
-               <div className="grid grid-cols-2 gap-6 pt-8 border-t border-gray-100 mt-8">
-                 <div className="bg-gray-50 p-4 rounded-xl">
-                   <div className="text-primary mb-2">
-                     <Award className="w-5 h-5" />
+               <div className="grid grid-cols-2 gap-6 pt-8 border-gray-100 mt-8">
+                 <div className="bg-gray-50 p-6 rounded-2xl">
+                   <div className="text-gray-900 mb-3">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-graduation-cap"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                    </div>
-                   <div className="text-sm font-semibold text-gray-900">License Number</div>
-                   <div className="text-xs text-gray-500">California CPA #842937</div>
+                   <div className="font-bold text-gray-900 mb-1">Especialização</div>
+                   <div className="text-sm text-gray-500">Finanças, Investimentos e Banking – PUC-RS</div>
                  </div>
-                 <div className="bg-gray-50 p-4 rounded-xl">
-                   <div className="text-primary mb-2">
-                     <MapPin className="w-5 h-5" />
+                 <div className="bg-gray-50 p-6 rounded-2xl">
+                   <div className="text-gray-900 mb-3">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-trophy"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
                    </div>
-                   <div className="text-sm font-semibold text-gray-900">Location</div>
-                   <div className="text-xs text-gray-500">Newport Beach, CA</div>
+                   <div className="font-bold text-gray-900 mb-1">Prêmio Global</div>
+                   <div className="text-sm text-gray-500">Top 25 da Prudential – Dubai, 2025</div>
                  </div>
                </div>
              </div>
@@ -522,9 +530,9 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 mb-16">
              <div className="col-span-2 lg:col-span-2 space-y-6">
-                <div className="font-bold text-2xl tracking-tighter font-sans italic text-slate-900">David Giant ®</div>
+                <div className="font-bold text-2xl tracking-tighter font-sans italic text-slate-900">Leonardo Sousa</div>
                 <p className="text-gray-500 text-sm max-w-xs leading-relaxed">
-                  Helping individuals and businesses make informed financial decisions through expert tax and consulting services.
+                  Consultoria financeira personalizada para quem exige mais do que o básico.
                 </p>
                 <div className="flex gap-4 pt-2">
                   <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-primary hover:text-white transition-colors cursor-pointer">
