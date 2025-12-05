@@ -63,8 +63,7 @@ export default function Home() {
       <nav className="sticky top-0 z-50 bg-[#0A2A28]/95 backdrop-blur-md border-b border-white/10 text-white py-4">
         <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="font-bold text-2xl tracking-tighter font-sans italic">David Giant</div>
-            <span className="text-[10px] align-top relative -top-2">®</span>
+            <div className="font-bold text-2xl tracking-tighter font-sans italic">Leonardo Sousa</div>
           </div>
 
           <div className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
@@ -100,20 +99,24 @@ export default function Home() {
         <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent opacity-50 pointer-events-none"></div>
 
         <div className="container mx-auto px-4 md:px-6">
-          <div className="max-w-3xl mx-auto text-center space-y-8 relative z-10">
-            <motion.h1 variants={fadeIn} initial="initial" animate="animate" className="text-4xl md:text-6xl font-bold leading-[1.1] tracking-tight text-balance">
-              Consultoria financeira personalizada para quem exige <span className="text-primary">mais do que o básico</span>
-            </motion.h1>
-            
-            <motion.p variants={fadeIn} initial="initial" animate="animate" transition={{ delay: 0.2 }} className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-              Atendo pessoas e famílias que buscam proteção patrimonial, decisões estratégicas e tranquilidade financeira — com discrição, clareza e visão de longo prazo.
-            </motion.p>
-            
-            <motion.div variants={fadeIn} initial="initial" animate="animate" transition={{ delay: 0.4 }} className="flex justify-center pt-4">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 h-14 text-lg font-medium shadow-[0_0_20px_rgba(52,211,153,0.3)]">
-                Agende uma reunião confidencial <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
-            </motion.div>
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="space-y-8 relative z-10">
+              <motion.h1 variants={fadeIn} initial="initial" animate="animate" className="text-4xl md:text-6xl font-bold leading-[1.1] tracking-tight text-balance">
+                Consultoria financeira personalizada para quem exige <span className="text-primary">mais do que o básico</span>
+              </motion.h1>
+              
+              <motion.p variants={fadeIn} initial="initial" animate="animate" transition={{ delay: 0.2 }} className="text-gray-300 text-lg md:text-xl max-w-xl leading-relaxed">
+                Atendo pessoas e famílias que buscam proteção patrimonial, decisões estratégicas e tranquilidade financeira — com discrição, clareza e visão de longo prazo.
+              </motion.p>
+              
+              <motion.div variants={fadeIn} initial="initial" animate="animate" transition={{ delay: 0.4 }} className="flex pt-4">
+                <Button size="lg" className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 h-14 text-lg font-medium shadow-[0_0_20px_rgba(52,211,153,0.3)]">
+                  Agende uma reunião confidencial <ArrowRight className="ml-2 w-5 h-5" />
+                </Button>
+              </motion.div>
+            </div>
+            {/* Right column intentionally left empty for clean look as requested */}
+            <div></div>
           </div>
         </div>
       </section>
