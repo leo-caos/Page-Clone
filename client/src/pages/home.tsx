@@ -38,7 +38,7 @@ import { Badge } from "@/components/ui/badge";
 import heroImage from "@assets/generated_images/professional_male_cpa_portrait_dark_background.png";
 import aboutImage from "@assets/generated_images/man_sitting_in_cozy_office.png";
 import chooseImage from "@assets/generated_images/professional_man_standing_in_office.png";
-import ctaImage from "@assets/stock_images/professional_busines_5a9a785e.jpg";
+import ctaImage from "@assets/stock_images/modern_cityscape_vie_8f6055f1.jpg";
 
 import leoImage from "@assets/foto-leo_1764953154494.jpeg";
 import leoDubaiImage from "@assets/foto-leo-dubai_1764953529943.jpeg";
