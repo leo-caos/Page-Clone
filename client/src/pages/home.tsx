@@ -38,7 +38,7 @@ import { Badge } from "@/components/ui/badge";
 import heroImage from "@assets/generated_images/professional_male_cpa_portrait_dark_background.png";
 import aboutImage from "@assets/generated_images/man_sitting_in_cozy_office.png";
 import chooseImage from "@assets/generated_images/professional_man_standing_in_office.png";
-import ctaImage from "@assets/generated_images/friendly_man_smiling_portrait.png";
+import ctaImage from "@assets/stock_images/golden_gate_bridge_l_9b7fb994.jpg";
 
 import leoImage from "@assets/foto-leo_1764953154494.jpeg";
 import leoDubaiImage from "@assets/foto-leo-dubai_1764953529943.jpeg";
@@ -514,28 +514,27 @@ export default function Home() {
       {/* CTA Banner */}
       <section className="py-12">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="bg-[#335C57] rounded-3xl overflow-hidden relative">
-             <div className="absolute inset-0 bg-gradient-to-r from-[#0A2A28] to-[#335C57]/80 z-0"></div>
-             
-             <div className="grid md:grid-cols-2 gap-8 relative z-10 items-center">
-               <div className="p-10 md:p-16 space-y-6">
-                 <h2 className="text-3xl md:text-4xl font-bold text-white">
-                   Ready to Write Your Own Success Story?
+          <div className="bg-[#0A2A28] rounded-3xl overflow-hidden relative">
+             <div className="grid md:grid-cols-2 relative z-10 h-full">
+               <div className="p-10 md:p-16 space-y-6 flex flex-col justify-center">
+                 <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight">
+                   Chegou a hora de transformar seu patrimônio em estratégia.
                  </h2>
-                 <p className="text-gray-300 max-w-md">
-                   Join hundreds of satisfied clients who transformed their careers through expert reporting. Whether you're just starting or looking to scale, I'm here to help.
+                 <p className="text-gray-300 max-w-md leading-relaxed">
+                   Vamos conversar sobre seus objetivos, seus desafios e o que podemos construir juntos com inteligência financeira, proteção e visão de longo prazo.
                  </p>
-                 <Button className="bg-white text-[#0A2A28] hover:bg-gray-100 rounded-full px-8 mt-4">
-                   Connect Me Now <ArrowRight className="ml-2 w-4 h-4" />
+                 <Button className="bg-white text-[#0A2A28] hover:bg-gray-100 rounded-full px-8 py-6 h-auto w-fit mt-4 text-base font-medium">
+                   Agendar conversa estratégica <ArrowRight className="ml-2 w-4 h-4" />
                  </Button>
                </div>
                
-               <div className="hidden md:block relative h-full min-h-[300px]">
+               <div className="relative h-full min-h-[300px] md:min-h-[400px]">
                   <img 
                     src={ctaImage} 
-                    alt="Success" 
-                    className="absolute bottom-0 right-10 w-64 h-auto object-contain drop-shadow-2xl"
+                    alt="Golden Gate Bridge" 
+                    className="absolute inset-0 w-full h-full object-cover"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#0A2A28] via-transparent to-transparent md:bg-gradient-to-l"></div>
                </div>
              </div>
           </div>
