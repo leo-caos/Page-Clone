@@ -9,11 +9,19 @@ import Home from "@/pages/home";
 import Materials from "@/pages/materials";
 import Privacy from "@/pages/privacy";
 import Terms from "@/pages/terms";
+import About from "@/pages/about";
+import Services from "@/pages/services";
+import Calculator from "@/pages/calculator";
+import Blog from "@/pages/blog";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/sobre" component={About} />
+      <Route path="/servicos" component={Services} />
+      <Route path="/calculadora" component={Calculator} />
+      <Route path="/blog" component={Blog} />
       <Route path="/materiais" component={Materials} />
       <Route path="/privacidade" component={Privacy} />
       <Route path="/termos" component={Terms} />

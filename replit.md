@@ -121,6 +121,18 @@ Métricas-alvo após otimizações:
 3. Verifique via tag HTML ou arquivo de verificação
 4. Submeta o sitemap: https://leonardosousa.replit.app/sitemap.xml
 
+## Phase 4 - Content Expansion (Jan 2026)
+
+### New Pages Added
+- `/sobre` - Dedicated About page with full biography, timeline, and values
+- `/servicos` - Complete services page with detailed descriptions for all 6 services
+- `/calculadora` - Interactive financial calculators (Investment Simulator + Retirement Planner)
+- `/blog` - Blog structure with 12 SEO-ready article placeholders
+
+### Navigation Updates
+- Header navigation now links to dedicated pages instead of anchor sections
+- All new pages include consistent footer, WhatsApp button, and CTA sections
+
 ## Phase 3 - Conversion Optimization (Jan 2026)
 
 ### Animations
