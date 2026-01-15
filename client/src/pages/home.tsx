@@ -73,18 +73,19 @@ export default function Home() {
           </div>
 
           <div className="hidden md:flex items-center gap-10 text-sm font-medium">
-            <a href="#" className="text-gray-300 hover:text-white transition-colors">Início</a>
-            <a href="#about" className="text-gray-300 hover:text-white transition-colors">Sobre</a>
-            <a href="#services" className="text-gray-300 hover:text-white transition-colors">Serviços</a>
+            <a href="#" data-testid="link-nav-inicio" className="text-gray-300 hover:text-white transition-colors">Início</a>
+            <a href="#about" data-testid="link-nav-sobre" className="text-gray-300 hover:text-white transition-colors">Sobre</a>
+            <a href="#services" data-testid="link-nav-servicos" className="text-gray-300 hover:text-white transition-colors">Serviços</a>
           </div>
 
           <div className="hidden md:flex items-center gap-3">
             <Link href="/materiais">
-              <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white rounded-md px-5 py-2 h-auto text-sm font-medium bg-transparent">
+              <Button data-testid="button-nav-materiais" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white rounded-md px-5 py-2 h-auto text-sm font-medium bg-transparent">
                 Materiais Gratuitos
               </Button>
             </Link>
             <Button 
+              data-testid="button-nav-agendar"
               onClick={() => setIsSchedulingModalOpen(true)}
               className="bg-primary hover:bg-primary/90 text-white rounded-md px-5 py-2 h-auto text-sm font-medium"
             >
@@ -93,6 +94,7 @@ export default function Home() {
           </div>
 
           <Button 
+            data-testid="button-mobile-menu"
             variant="ghost" 
             size="icon" 
             className="md:hidden text-white"
@@ -122,6 +124,7 @@ export default function Home() {
               <motion.div variants={fadeIn} initial="initial" animate="animate" transition={{ delay: 0.4 }} className="flex pt-4">
                 <Button 
                   size="lg" 
+                  data-testid="button-hero-agendar"
                   onClick={() => setIsSchedulingModalOpen(true)}
                   className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 h-14 text-lg font-medium shadow-[0_0_20px_rgba(52,211,153,0.3)]"
                 >
@@ -361,6 +364,7 @@ export default function Home() {
                </div>
 
                <Button 
+                 data-testid="button-differentials-agendar"
                  onClick={() => setIsSchedulingModalOpen(true)}
                  className="bg-[#28bd76] hover:bg-[#28bd76]/90 text-white rounded-full px-8 h-12"
                >
@@ -533,6 +537,7 @@ export default function Home() {
                    Vamos conversar sobre seus objetivos, seus desafios e o que podemos construir juntos com inteligência financeira, proteção e visão de longo prazo.
                  </p>
                  <Button 
+                   data-testid="button-cta-agendar"
                    onClick={() => setIsSchedulingModalOpen(true)}
                    className="bg-white text-[#0A2A28] hover:bg-gray-100 rounded-full px-8 py-6 h-auto w-fit mt-4 text-base font-medium"
                  >
@@ -580,8 +585,8 @@ export default function Home() {
                  <li><a href="#" className="hover:text-primary transition-colors">Início</a></li>
                  <li><a href="#about" className="hover:text-primary transition-colors">Sobre</a></li>
                  <li><a href="#services" className="hover:text-primary transition-colors">Serviços</a></li>
-                 <li><Link href="/materiais" className="hover:text-primary transition-colors">Materiais Gratuitos</Link></li>
-                 <li><button onClick={() => setIsSchedulingModalOpen(true)} className="hover:text-primary transition-colors">Agendar Reunião</button></li>
+                 <li><Link href="/materiais" data-testid="link-footer-materiais" className="hover:text-primary transition-colors">Materiais Gratuitos</Link></li>
+                 <li><button data-testid="button-footer-agendar" onClick={() => setIsSchedulingModalOpen(true)} className="hover:text-primary transition-colors">Agendar Reunião</button></li>
                </ul>
              </div>
 

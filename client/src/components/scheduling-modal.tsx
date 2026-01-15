@@ -78,7 +78,7 @@ export function SchedulingModal({ open, onOpenChange }: SchedulingModalProps) {
                 Obrigado pelo seu interesse. Entrarei em contato em breve para agendarmos nossa conversa.
               </DialogDescription>
             </DialogHeader>
-            <Button onClick={handleClose} className="mt-4 bg-primary hover:bg-primary/90">
+            <Button data-testid="button-modal-close" onClick={handleClose} className="mt-4 bg-primary hover:bg-primary/90">
               Fechar
             </Button>
           </div>

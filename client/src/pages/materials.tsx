@@ -50,7 +50,7 @@ export default function Materials() {
             </div>
           </Link>
           <Link href="/">
-            <Button variant="ghost" className="text-white hover:bg-white/10">
+            <Button data-testid="button-voltar" variant="ghost" className="text-white hover:bg-white/10">
               <ArrowLeft className="w-4 h-4 mr-2" /> Voltar ao site
             </Button>
           </Link>
@@ -114,7 +114,7 @@ export default function Materials() {
                       Verifique sua caixa de entrada. O guia foi enviado para o seu e-mail.
                     </p>
                     <Link href="/">
-                      <Button className="mt-4 bg-primary hover:bg-primary/90">
+                      <Button data-testid="button-success-voltar" className="mt-4 bg-primary hover:bg-primary/90">
                         Voltar ao site
                       </Button>
                     </Link>
