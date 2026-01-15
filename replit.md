@@ -70,3 +70,53 @@ The server handles:
 ### Development Tools
 - **Replit Plugins**: Cartographer, dev banner, runtime error overlay
 - **PostCSS/Autoprefixer**: CSS processing
+
+## Performance Optimizations
+
+### Lighthouse Baseline (Fase 2 - Jan 2026)
+Para rodar auditoria Lighthouse:
+1. Abra Chrome DevTools (F12)
+2. Vá para aba "Lighthouse"
+3. Selecione "Mobile" e categorias: Performance, Accessibility, Best Practices, SEO
+4. Clique "Analyze page load"
+
+Métricas-alvo após otimizações:
+- Performance: 80+
+- Accessibility: 90+
+- Best Practices: 90+
+- SEO: 95+
+
+### Image Optimization (Fase 2 - Jan 2026)
+- Images compressed using Sharp with mozjpeg
+- foto-leo: 664KB → 64KB (90% reduction)
+- foto-leo-dubai: 308KB → 44KB (86% reduction)
+- road CTA: 402KB → 158KB (61% reduction)
+- Total image payload reduced from ~1.4MB to ~266KB
+
+### Font Loading
+- Preload for Google Fonts (Plus Jakarta Sans, Inter)
+- DNS prefetch for analytics domains
+
+## LGPD Compliance
+
+### Cookie Consent
+- Banner appears on first visit
+- Analytics only loaded after explicit consent
+- "Gerenciar Cookies" link in footer to reset consent
+
+### Legal Pages
+- `/privacidade` - Política de Privacidade
+- `/termos` - Termos de Uso
+
+## SEO Configuration
+
+### Meta Tags
+- Open Graph and Twitter Cards configured
+- Schema.org (FinancialService + Person)
+- sitemap.xml and robots.txt
+
+### Google Search Console Setup (Manual)
+1. Acesse https://search.google.com/search-console
+2. Adicione a propriedade com URL: https://leonardosousa.replit.app/
+3. Verifique via tag HTML ou arquivo de verificação
+4. Submeta o sitemap: https://leonardosousa.replit.app/sitemap.xml

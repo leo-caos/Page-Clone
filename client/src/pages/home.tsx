@@ -36,13 +36,9 @@ import { SchedulingModal } from "@/components/scheduling-modal";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 
 // Import images
-import heroImage from "@assets/generated_images/professional_male_cpa_portrait_dark_background.png";
-import aboutImage from "@assets/generated_images/man_sitting_in_cozy_office.png";
-import chooseImage from "@assets/generated_images/professional_man_standing_in_office.png";
-import ctaImage from "@assets/stock_images/road_leading_to_hori_7b2c2171.jpg";
-
-import leoImage from "@assets/foto-leo_1764953154494.jpeg";
-import leoDubaiImage from "@assets/foto-leo-dubai_1764953529943.jpeg";
+import ctaImage from "@assets/stock_images/road-optimized.jpg";
+import leoImage from "@assets/foto-leo-optimized.jpg";
+import leoDubaiImage from "@assets/foto-leo-dubai-optimized.jpg";
 
 const fadeIn = {
   initial: { opacity: 0, y: 20 },
