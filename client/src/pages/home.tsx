@@ -93,6 +93,8 @@ export default function Home() {
             <a href="#" data-testid="link-nav-inicio" className="text-gray-300 hover:text-white transition-colors">Início</a>
             <Link href="/sobre"><span data-testid="link-nav-sobre" className="text-gray-300 hover:text-white transition-colors cursor-pointer">Sobre</span></Link>
             <Link href="/servicos"><span data-testid="link-nav-servicos" className="text-gray-300 hover:text-white transition-colors cursor-pointer">Serviços</span></Link>
+            <Link href="/calculadora"><span data-testid="link-nav-calculadora" className="text-gray-300 hover:text-white transition-colors cursor-pointer">Calculadora</span></Link>
+            <Link href="/blog"><span data-testid="link-nav-blog" className="text-gray-300 hover:text-white transition-colors cursor-pointer">Blog</span></Link>
           </div>
 
           <div className="hidden md:flex items-center gap-3">
