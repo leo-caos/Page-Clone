@@ -46,3 +46,9 @@ waitForPort = 5000
 [agent]
 mockupState = "FULLSTACK"
 integrations = ["javascript_database:1.0.0"]
+
+[userenv]
+
+[userenv.shared]
+VITE_RECAPTCHA_SITE_KEY = "6LcP-EssAAAAAP6CQTpvYn0LFcrNMNdMZjcao8pW"
+VITE_CLARITY_ID = "v204wlf4qo"
