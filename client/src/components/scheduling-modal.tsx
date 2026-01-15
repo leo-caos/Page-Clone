@@ -49,19 +49,9 @@ export function SchedulingModal({ open, onOpenChange }: SchedulingModalProps) {
       setSuccess(true);
       setFormData({ name: "", email: "", phone: "", patrimony: "", objective: "" });
       // Track conversion events
-      if (typeof window !== 'undefined') {
-        // Google Analytics 4
-        if ((window as any).gtag) {
-          (window as any).gtag('event', 'generate_lead', {
-            event_category: 'engagement',
-            event_label: 'scheduling_form',
-          });
-        }
-        // Meta Pixel
-        if ((window as any).fbq) {
-          (window as any).fbq('track', 'Lead', { content_name: 'Agendamento' });
-        }
-      }
+      import('@/lib/analytics').then(({ trackLead }) => {
+        trackLead('Agendamento');
+      });
     },
   });
 

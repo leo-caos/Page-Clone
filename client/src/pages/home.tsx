@@ -593,8 +593,8 @@ export default function Home() {
              <div>
                <h4 className="font-bold mb-6 text-sm uppercase tracking-wider">Legal</h4>
                <ul className="space-y-4 text-sm text-gray-500">
-                 <li><a href="#" className="hover:text-primary transition-colors">Política de Privacidade</a></li>
-                 <li><a href="#" className="hover:text-primary transition-colors">Termos de Uso</a></li>
+                 <li><Link href="/privacidade" data-testid="link-footer-privacidade" className="hover:text-primary transition-colors">Política de Privacidade</Link></li>
+                 <li><Link href="/termos" data-testid="link-footer-termos" className="hover:text-primary transition-colors">Termos de Uso</Link></li>
                </ul>
              </div>
           </div>
