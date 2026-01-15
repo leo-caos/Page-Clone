@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   ChevronRight, 
   Menu, 
-  Search, 
   Star, 
   Briefcase, 
   Building2, 
@@ -33,6 +32,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
+import { SchedulingModal } from "@/components/scheduling-modal";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 
 // Import images
 import heroImage from "@assets/generated_images/professional_male_cpa_portrait_dark_background.png";
@@ -59,6 +60,7 @@ const staggerContainer = {
 
 export default function Home() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isSchedulingModalOpen, setIsSchedulingModalOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-white font-sans text-slate-900">
@@ -77,10 +79,15 @@ export default function Home() {
           </div>
 
           <div className="hidden md:flex items-center gap-3">
-            <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white rounded-md px-5 py-2 h-auto text-sm font-medium bg-transparent">
-              Materiais Gratuitos
-            </Button>
-            <Button className="bg-primary hover:bg-primary/90 text-white rounded-md px-5 py-2 h-auto text-sm font-medium">
+            <Link href="/materiais">
+              <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white rounded-md px-5 py-2 h-auto text-sm font-medium bg-transparent">
+                Materiais Gratuitos
+              </Button>
+            </Link>
+            <Button 
+              onClick={() => setIsSchedulingModalOpen(true)}
+              className="bg-primary hover:bg-primary/90 text-white rounded-md px-5 py-2 h-auto text-sm font-medium"
+            >
               Agendar Reunião
             </Button>
           </div>
@@ -113,7 +120,11 @@ export default function Home() {
               </motion.p>
               
               <motion.div variants={fadeIn} initial="initial" animate="animate" transition={{ delay: 0.4 }} className="flex pt-4">
-                <Button size="lg" className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 h-14 text-lg font-medium shadow-[0_0_20px_rgba(52,211,153,0.3)]">
+                <Button 
+                  size="lg" 
+                  onClick={() => setIsSchedulingModalOpen(true)}
+                  className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 h-14 text-lg font-medium shadow-[0_0_20px_rgba(52,211,153,0.3)]"
+                >
                   Agende uma reunião confidencial <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </motion.div>
@@ -349,7 +360,10 @@ export default function Home() {
                  </div>
                </div>
 
-               <Button className="bg-[#28bd76] hover:bg-[#28bd76]/90 text-white rounded-full px-8 h-12">
+               <Button 
+                 onClick={() => setIsSchedulingModalOpen(true)}
+                 className="bg-[#28bd76] hover:bg-[#28bd76]/90 text-white rounded-full px-8 h-12"
+               >
                  Vamos conversar sobre seu futuro financeiro <ArrowRight className="ml-2 w-4 h-4" />
                </Button>
             </div>
@@ -518,7 +532,10 @@ export default function Home() {
                  <p className="text-gray-300 max-w-md leading-relaxed">
                    Vamos conversar sobre seus objetivos, seus desafios e o que podemos construir juntos com inteligência financeira, proteção e visão de longo prazo.
                  </p>
-                 <Button className="bg-white text-[#0A2A28] hover:bg-gray-100 rounded-full px-8 py-6 h-auto w-fit mt-4 text-base font-medium">
+                 <Button 
+                   onClick={() => setIsSchedulingModalOpen(true)}
+                   className="bg-white text-[#0A2A28] hover:bg-gray-100 rounded-full px-8 py-6 h-auto w-fit mt-4 text-base font-medium"
+                 >
                    Agendar conversa estratégica <ArrowRight className="ml-2 w-4 h-4" />
                  </Button>
                </div>
@@ -563,8 +580,8 @@ export default function Home() {
                  <li><a href="#" className="hover:text-primary transition-colors">Início</a></li>
                  <li><a href="#about" className="hover:text-primary transition-colors">Sobre</a></li>
                  <li><a href="#services" className="hover:text-primary transition-colors">Serviços</a></li>
-                 <li><a href="#materials" className="hover:text-primary transition-colors">Materiais Gratuitos</a></li>
-                 <li><a href="#contact" className="hover:text-primary transition-colors">Agendar Reunião</a></li>
+                 <li><Link href="/materiais" className="hover:text-primary transition-colors">Materiais Gratuitos</Link></li>
+                 <li><button onClick={() => setIsSchedulingModalOpen(true)} className="hover:text-primary transition-colors">Agendar Reunião</button></li>
                </ul>
              </div>
 
@@ -583,6 +600,9 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      <SchedulingModal open={isSchedulingModalOpen} onOpenChange={setIsSchedulingModalOpen} />
+      <WhatsAppButton />
     </div>
   );
 }
