@@ -44,11 +44,17 @@ const fadeInRight = {
 };
 
 const staggerContainer = {
+  initial: {},
   animate: {
     transition: {
       staggerChildren: 0.1
     }
   }
+};
+
+const cardVariant = {
+  initial: { opacity: 0, y: 40 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.6 } }
 };
 
 const values = [
@@ -220,7 +226,7 @@ export default function About() {
             className="grid md:grid-cols-2 lg:grid-cols-4 gap-8"
           >
             {values.map((value, index) => (
-              <motion.div key={index} variants={fadeInUp}>
+              <motion.div key={index} variants={cardVariant}>
                 <Card className="h-full border-0 shadow-lg hover:shadow-xl transition-shadow">
                   <CardContent className="p-8 text-center">
                     <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
