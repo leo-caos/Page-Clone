@@ -122,6 +122,80 @@ export default function Home() {
             <Menu className="w-6 h-6" />
           </Button>
         </div>
+
+        {/* Mobile Menu */}
+        {isMobileMenuOpen && (
+          <div className="md:hidden bg-[#0A2A28] border-t border-white/10 py-4">
+            <div className="container mx-auto px-4 flex flex-col gap-4">
+              <a 
+                href="#" 
+                data-testid="link-mobile-inicio"
+                className="text-gray-300 hover:text-white transition-colors py-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Início
+              </a>
+              <Link href="/sobre">
+                <span 
+                  data-testid="link-mobile-sobre"
+                  className="text-gray-300 hover:text-white transition-colors py-2 block"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Sobre
+                </span>
+              </Link>
+              <Link href="/servicos">
+                <span 
+                  data-testid="link-mobile-servicos"
+                  className="text-gray-300 hover:text-white transition-colors py-2 block"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Serviços
+                </span>
+              </Link>
+              <Link href="/calculadora">
+                <span 
+                  data-testid="link-mobile-calculadora"
+                  className="text-gray-300 hover:text-white transition-colors py-2 block"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Calculadora
+                </span>
+              </Link>
+              <a 
+                href="https://leonardodesousa.substack.com/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                data-testid="link-mobile-newsletter"
+                className="text-gray-300 hover:text-white transition-colors py-2"
+              >
+                Newsletter
+              </a>
+              <div className="border-t border-white/10 pt-4 mt-2 flex flex-col gap-3">
+                <Link href="/materiais">
+                  <Button 
+                    data-testid="button-mobile-materiais"
+                    variant="outline" 
+                    className="w-full border-primary text-primary hover:bg-primary hover:text-white"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Materiais Gratuitos
+                  </Button>
+                </Link>
+                <Button 
+                  data-testid="button-mobile-agendar"
+                  className="w-full bg-primary hover:bg-primary/90 text-white"
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setIsSchedulingModalOpen(true);
+                  }}
+                >
+                  Agendar Reunião
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* Hero Section */}
