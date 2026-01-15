@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertSchedulingLeadSchema, insertMaterialLeadSchema } from "@shared/schema";
+import { sendSchedulingLeadEmail, sendMaterialLeadEmail } from "./email";
 
 const RECAPTCHA_SECRET_KEY = process.env.RECAPTCHA_SECRET_KEY;
 
@@ -50,6 +51,18 @@ export async function registerRoutes(
         return res.status(400).json({ error: "Dados inválidos", details: parsed.error.errors });
       }
       const lead = await storage.createSchedulingLead(parsed.data);
+      
+      // Send email notification
+      sendSchedulingLeadEmail({
+        name: parsed.data.name,
+        email: parsed.data.email,
+        phone: parsed.data.phone,
+        patrimony: parsed.data.patrimony || 'Não informado',
+        objective: parsed.data.objective || 'Não informado'
+      }).catch(err => 
+        console.error('Failed to send scheduling email:', err)
+      );
+      
       res.status(201).json({ success: true, lead });
     } catch (error) {
       console.error("Error creating scheduling lead:", error);
@@ -73,6 +86,12 @@ export async function registerRoutes(
         return res.status(400).json({ error: "Dados inválidos", details: parsed.error.errors });
       }
       const lead = await storage.createMaterialLead(parsed.data);
+      
+      // Send email notification
+      sendMaterialLeadEmail(parsed.data).catch(err => 
+        console.error('Failed to send material email:', err)
+      );
+      
       res.status(201).json({ success: true, lead });
     } catch (error) {
       console.error("Error creating material lead:", error);

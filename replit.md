@@ -56,6 +56,10 @@ The server handles:
 - **Drizzle Kit**: Database migrations and schema management
 
 ### Third-Party Integrations
+- **Resend Email**: Transactional emails for lead notifications
+  - Sends email to contato@leonardosousa.com.br when leads are captured
+  - Templates: Scheduling lead notification, Material download notification
+  - API key managed via Replit Connectors
 - **WhatsApp**: Floating contact button linking to `wa.me/5511989505174`
 - **Google Analytics 4**: Event tracking for lead conversions (gtag)
 - **Meta Pixel**: Facebook conversion tracking (fbq)
