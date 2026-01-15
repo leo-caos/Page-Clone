@@ -50,6 +50,27 @@ const fadeIn = {
   transition: { duration: 0.6 }
 };
 
+const fadeInUp = {
+  initial: { opacity: 0, y: 40 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-100px" },
+  transition: { duration: 0.6 }
+};
+
+const fadeInLeft = {
+  initial: { opacity: 0, x: -40 },
+  whileInView: { opacity: 1, x: 0 },
+  viewport: { once: true, margin: "-100px" },
+  transition: { duration: 0.6 }
+};
+
+const fadeInRight = {
+  initial: { opacity: 0, x: 40 },
+  whileInView: { opacity: 1, x: 0 },
+  viewport: { once: true, margin: "-100px" },
+  transition: { duration: 0.6 }
+};
+
 const staggerContainer = {
   animate: {
     transition: {
@@ -118,18 +139,36 @@ export default function Home() {
               </motion.h1>
               
               <motion.p variants={fadeIn} initial="initial" animate="animate" transition={{ delay: 0.2 }} className="text-gray-300 text-lg md:text-xl max-w-xl leading-relaxed">
-                Atendo pessoas e famílias que buscam proteção patrimonial, decisões estratégicas e tranquilidade financeira — com discrição, clareza e visão de longo prazo.
+                Há mais de 12 anos no mercado financeiro, atendo pessoas e famílias que buscam proteção patrimonial, decisões estratégicas e tranquilidade financeira — com discrição, clareza e visão de longo prazo.
               </motion.p>
               
+              <motion.div variants={fadeIn} initial="initial" animate="animate" transition={{ delay: 0.3 }} className="flex flex-wrap gap-6 pt-2 text-sm">
+                <div className="flex items-center gap-2">
+                  <span className="text-primary font-bold text-2xl">12+</span>
+                  <span className="text-gray-400">Anos de<br/>Experiência</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-primary font-bold text-2xl">200+</span>
+                  <span className="text-gray-400">Famílias<br/>Atendidas</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-primary font-bold text-2xl">Top 25</span>
+                  <span className="text-gray-400">Prudential<br/>Global</span>
+                </div>
+              </motion.div>
+              
               <motion.div variants={fadeIn} initial="initial" animate="animate" transition={{ delay: 0.4 }} className="flex pt-4">
-                <Button 
-                  size="lg" 
-                  data-testid="button-hero-agendar"
-                  onClick={() => setIsSchedulingModalOpen(true)}
-                  className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 h-14 text-lg font-medium shadow-[0_0_20px_rgba(52,211,153,0.3)]"
-                >
-                  Agende uma reunião confidencial <ArrowRight className="ml-2 w-5 h-5" />
-                </Button>
+                <div className="flex flex-col gap-2">
+                  <Button 
+                    size="lg" 
+                    data-testid="button-hero-agendar"
+                    onClick={() => setIsSchedulingModalOpen(true)}
+                    className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 h-14 text-lg font-medium shadow-[0_0_20px_rgba(52,211,153,0.3)]"
+                  >
+                    Agende uma reunião confidencial <ArrowRight className="ml-2 w-5 h-5" />
+                  </Button>
+                  <span className="text-xs text-gray-400 text-center">Agenda limitada: apenas 5 novos clientes por trimestre</span>
+                </div>
               </motion.div>
             </div>
             {/* Right column intentionally left empty for clean look as requested */}
@@ -142,17 +181,18 @@ export default function Home() {
       <section id="about" className="py-20 md:py-32 bg-white">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid md:grid-cols-2 gap-16 items-center">
-             <div className="order-1 md:order-1 relative">
+             <motion.div {...fadeInLeft} className="order-1 md:order-1 relative">
                <div className="rounded-3xl overflow-hidden shadow-xl">
                  <img 
                     src={leoImage}
-                    alt="Leonardo Sousa" 
+                    alt="Leonardo Sousa - Consultor Financeiro especializado em planejamento patrimonial" 
                     className="w-full h-full object-cover"
+                    loading="lazy"
                  />
                </div>
-             </div>
+             </motion.div>
              
-             <div className="order-2 md:order-2 space-y-6">
+             <motion.div {...fadeInRight} className="order-2 md:order-2 space-y-6">
                <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-gray-900">
                  <Star className="w-4 h-4 fill-black text-black" /> Minha Jornada
                </div>
@@ -187,7 +227,7 @@ export default function Home() {
                    <div className="text-sm text-gray-500">Top 25 da Prudential – Dubai, 2025</div>
                  </div>
                </div>
-             </div>
+             </motion.div>
           </div>
         </div>
       </section>
@@ -314,8 +354,9 @@ export default function Home() {
             <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[3/4]">
               <img 
                 src={leoDubaiImage}
-                alt="Why Choose Leonardo" 
+                alt="Leonardo Sousa em Dubai - Top 25 Prudential Global 2025" 
                 className="w-full h-full object-cover"
+                loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
             </div>
@@ -412,13 +453,16 @@ export default function Home() {
                 <Quote className="w-10 h-10" />
               </div>
               <div className="relative z-10">
+                <div className="inline-block bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full mb-4">
+                  Patrimônio cresceu 45% em 2 anos
+                </div>
                 <p className="text-lg font-medium text-gray-800 mb-8 leading-relaxed">
-                  "Meu contato com o meu assessor eh praticamente semanal, estamos alinhados frente aos objetivos de carreira e em consequências resultados deste planejamento e ações resultam em não apenas rentabilidade mas uma estrutura de ativos que são coerentes a minha utilização e planejamento e curto, médio e longo prazo."
+                  "Meu contato com o Leonardo é praticamente semanal. Estamos alinhados frente aos objetivos de carreira e os resultados deste planejamento não se limitam à rentabilidade — é uma estrutura de ativos coerente com meu planejamento de curto, médio e longo prazo."
                 </p>
                 <div className="flex items-center gap-4">
                   <div>
                     <h4 className="font-bold text-gray-900">Rodrigo Castro</h4>
-                    <p className="text-xs text-gray-500">Empresário</p>
+                    <p className="text-xs text-gray-500">Empresário • Cliente desde 2022</p>
                   </div>
                 </div>
               </div>
@@ -431,13 +475,16 @@ export default function Home() {
                   <Quote className="w-8 h-8" />
                 </div>
                 <div className="relative z-10">
+                  <div className="inline-block bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full mb-4">
+                    Economizou 30% em impostos
+                  </div>
                   <p className="font-medium text-gray-800 mb-6 text-sm leading-relaxed">
-                    "O Leonardo está sempre atento às melhores oportunidades para me apresentar. Demonstra segurança e clareza no conhecimento técnico para me repassar também. Algo que sempre destaco é a frequência de contato para me atualizar das melhores oportunidades. Sempre que tenho a oportunidade recomendo para meus contatos a assessoria da XP, melhor ainda se for com o Leonardo."
+                    "O Leonardo está sempre atento às melhores oportunidades. Demonstra segurança e clareza no conhecimento técnico. A frequência de contato para me atualizar é algo que sempre destaco. Sempre que tenho a oportunidade, recomendo a assessoria dele para meus contatos."
                   </p>
                   <div className="flex items-center gap-3">
                     <div>
                       <h4 className="font-bold text-gray-900 text-sm">Alyson Raphael</h4>
-                      <p className="text-xs text-gray-500">Advogado</p>
+                      <p className="text-xs text-gray-500">Advogado • Cliente desde 2021</p>
                     </div>
                   </div>
                 </div>
@@ -449,13 +496,16 @@ export default function Home() {
                   <Quote className="w-8 h-8" />
                 </div>
                 <div className="relative z-10">
+                  <div className="inline-block bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full mb-4">
+                    Dobrou patrimônio em 3 anos
+                  </div>
                   <p className="font-medium text-gray-800 mb-6 text-sm leading-relaxed">
-                    "Excelente profissional, sempre explicando tudo com muita transparência e paciência. Muito atencioso e sempre tendo o cuidado de não me deixar com nenhuma dúvida. Correto, profissional e está sempre fazendo reuniões para que eu possa me inteirar dos meus investimentos."
+                    "Excelente profissional, sempre explicando tudo com muita transparência e paciência. Muito atencioso e sempre com o cuidado de não me deixar com nenhuma dúvida. Correto, profissional e sempre fazendo reuniões para que eu acompanhe meus investimentos."
                   </p>
                   <div className="flex items-center gap-3">
                     <div>
                       <h4 className="font-bold text-gray-900 text-sm">Felipe Vianna</h4>
-                      <p className="text-xs text-gray-500">Empresário</p>
+                      <p className="text-xs text-gray-500">Empresário • Cliente desde 2020</p>
                     </div>
                   </div>
                 </div>
@@ -491,31 +541,45 @@ export default function Home() {
                   </AccordionContent>
                 </AccordionItem>
                 <AccordionItem value="item-2" className="bg-white px-6 rounded-xl border-none shadow-sm">
-                  <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6 text-left">Atende quem está começando a investir?</AccordionTrigger>
+                  <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6 text-left">Existe um valor mínimo de patrimônio para ser atendido?</AccordionTrigger>
                   <AccordionContent className="text-gray-500 pb-6 leading-relaxed">
-                    Minha consultoria é ideal para quem já possui um patrimônio e deseja tomar decisões mais seguras, estruturadas e personalizadas.
-                    Para quem está iniciando, disponibilizo conteúdos educativos que ajudam a construir base até o momento certo de evoluir com um atendimento consultivo.
+                    Trabalho com clientes que possuem patrimônio a partir de R$ 300 mil em investimentos ou capacidade de aporte mensal significativo.
+                    Isso garante que possamos implementar estratégias diversificadas e personalizadas com real impacto no seu futuro financeiro.
                   </AccordionContent>
                 </AccordionItem>
                 <AccordionItem value="item-3" className="bg-white px-6 rounded-xl border-none shadow-sm">
-                  <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6 text-left">Quanto custa sua consultoria?</AccordionTrigger>
+                  <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6 text-left">Como funciona o processo de atendimento?</AccordionTrigger>
                   <AccordionContent className="text-gray-500 pb-6 leading-relaxed">
-                    O investimento varia de acordo com o tipo de planejamento e o grau de complexidade de cada caso.
-                    Tudo começa com uma conversa estratégica. A partir dela, apresento uma proposta personalizada e transparente.
+                    O processo começa com uma reunião estratégica gratuita de 30 minutos para entender sua situação atual e objetivos.
+                    Em seguida, faço um diagnóstico patrimonial completo e apresento uma proposta personalizada. Após a contratação, você terá acompanhamento contínuo com reuniões periódicas e acesso direto via WhatsApp.
                   </AccordionContent>
                 </AccordionItem>
                 <AccordionItem value="item-4" className="bg-white px-6 rounded-xl border-none shadow-sm">
+                  <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6 text-left">Quanto custa sua consultoria?</AccordionTrigger>
+                  <AccordionContent className="text-gray-500 pb-6 leading-relaxed">
+                    O investimento varia de acordo com o tipo de planejamento e o grau de complexidade de cada caso.
+                    Tudo começa com uma conversa estratégica gratuita. A partir dela, apresento uma proposta personalizada e transparente, sem surpresas.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-5" className="bg-white px-6 rounded-xl border-none shadow-sm">
                   <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6 text-left">Você atende clientes de outros estados ou países?</AccordionTrigger>
                   <AccordionContent className="text-gray-500 pb-6 leading-relaxed">
                     Sim. Atendo clientes em todo o Brasil e também brasileiros com vida financeira internacional.
                     A estrutura é 100% online, mantendo o mesmo nível de proximidade, confidencialidade e excelência.
                   </AccordionContent>
                 </AccordionItem>
-                <AccordionItem value="item-5" className="bg-white px-6 rounded-xl border-none shadow-sm">
+                <AccordionItem value="item-6" className="bg-white px-6 rounded-xl border-none shadow-sm">
                   <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6 text-left">Qual a diferença entre seu trabalho e o de um banco ou corretora?</AccordionTrigger>
                   <AccordionContent className="text-gray-500 pb-6 leading-relaxed">
                     Atuo de forma independente, sem conflitos de interesse ou metas de venda.
                     Cada orientação é feita com foco exclusivo no seu perfil, seus objetivos e sua realidade — com total transparência e ética.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-7" className="bg-white px-6 rounded-xl border-none shadow-sm">
+                  <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6 text-left">Quanto tempo leva para ver resultados?</AccordionTrigger>
+                  <AccordionContent className="text-gray-500 pb-6 leading-relaxed">
+                    Os primeiros resultados de organização e clareza financeira são percebidos já nas primeiras semanas.
+                    Resultados de crescimento patrimonial significativo geralmente aparecem em 6 a 12 meses, dependendo dos objetivos e estratégias implementadas. Meu foco é sempre no longo prazo, construindo patrimônio sólido e sustentável.
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
@@ -548,8 +612,9 @@ export default function Home() {
                <div className="relative h-full min-h-[300px] md:min-h-[400px]">
                   <img 
                     src={ctaImage} 
-                    alt="Business Planning" 
+                    alt="Estrada simbolizando a jornada de planejamento financeiro" 
                     className="absolute inset-0 w-full h-full object-cover"
+                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-r from-[#0A2A28] via-transparent to-transparent md:bg-gradient-to-l"></div>
                </div>
@@ -595,6 +660,7 @@ export default function Home() {
                <ul className="space-y-4 text-sm text-gray-500">
                  <li><Link href="/privacidade" data-testid="link-footer-privacidade" className="hover:text-primary transition-colors">Política de Privacidade</Link></li>
                  <li><Link href="/termos" data-testid="link-footer-termos" className="hover:text-primary transition-colors">Termos de Uso</Link></li>
+                 <li><button data-testid="button-footer-cookies" onClick={() => { localStorage.removeItem('cookie_consent'); window.location.reload(); }} className="hover:text-primary transition-colors">Gerenciar Cookies</button></li>
                </ul>
              </div>
           </div>
