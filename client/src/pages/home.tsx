@@ -231,7 +231,7 @@ export default function Home() {
       {/* Services Section */}
       <section id="services" className="py-20 bg-gray-50/50">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="max-w-2xl mb-12">
+          <motion.div {...fadeInUp} className="max-w-2xl mb-12">
              <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-gray-900 mb-4">
                <Star className="w-4 h-4 fill-black text-black" /> Serviços
              </div>
@@ -241,105 +241,123 @@ export default function Home() {
              <p className="text-gray-600">
                Soluções financeiras completas adaptadas às suas necessidades e objetivos únicos.
              </p>
-          </div>
+          </motion.div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <motion.div 
+            variants={staggerContainer}
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true, margin: "-100px" }}
+            className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
             {/* Service 1 */}
-            <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary">
-              <CardContent className="p-8 space-y-4">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
-                  <Users className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Consultoria Personalizada</div>
-                  <h3 className="text-xl font-bold group-hover:text-white">Atendimento Individualizado</h3>
-                </div>
-                <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
-                  Soluções sob medida com acompanhamento direto e discrição total.
-                </p>
-              </CardContent>
-            </Card>
+            <motion.div variants={fadeIn}>
+              <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary h-full">
+                <CardContent className="p-8 space-y-4">
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
+                    <Users className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Consultoria Personalizada</div>
+                    <h3 className="text-xl font-bold group-hover:text-white">Atendimento Individualizado</h3>
+                  </div>
+                  <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
+                    Soluções sob medida com acompanhamento direto e discrição total.
+                  </p>
+                </CardContent>
+              </Card>
+            </motion.div>
 
             {/* Service 2 */}
-            <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary">
-              <CardContent className="p-8 space-y-4">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
-                  <Calculator className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Diagnóstico Patrimonial</div>
-                  <h3 className="text-xl font-bold group-hover:text-white">Mapeamento de Patrimônio</h3>
-                </div>
-                <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
-                  Visão completa da sua vida financeira para orientar decisões estratégicas.
-                </p>
-              </CardContent>
-            </Card>
+            <motion.div variants={fadeIn}>
+              <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary h-full">
+                <CardContent className="p-8 space-y-4">
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
+                    <Calculator className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Diagnóstico Patrimonial</div>
+                    <h3 className="text-xl font-bold group-hover:text-white">Mapeamento de Patrimônio</h3>
+                  </div>
+                  <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
+                    Visão completa da sua vida financeira para orientar decisões estratégicas.
+                  </p>
+                </CardContent>
+              </Card>
+            </motion.div>
 
             {/* Service 3 */}
-            <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary">
-              <CardContent className="p-8 space-y-4">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-piggy-bank w-6 h-6"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2.5V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg>
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Planejamento Financeiro Pessoal</div>
-                  <h3 className="text-xl font-bold group-hover:text-white">Organização Financeira</h3>
-                </div>
-                <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
-                  Clareza, metas reais e liberdade para tomar decisões com inteligência.
-                </p>
-              </CardContent>
-            </Card>
+            <motion.div variants={fadeIn}>
+              <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary h-full">
+                <CardContent className="p-8 space-y-4">
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-piggy-bank w-6 h-6"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2.5V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg>
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Planejamento Financeiro Pessoal</div>
+                    <h3 className="text-xl font-bold group-hover:text-white">Organização Financeira</h3>
+                  </div>
+                  <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
+                    Clareza, metas reais e liberdade para tomar decisões com inteligência.
+                  </p>
+                </CardContent>
+              </Card>
+            </motion.div>
 
             {/* Service 4 */}
-            <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary">
-              <CardContent className="p-8 space-y-4">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
-                  <Briefcase className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Gestão de Investimentos</div>
-                  <h3 className="text-xl font-bold group-hover:text-white">Portfólios Estratégicos</h3>
-                </div>
-                <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
-                  Personalização absoluta com foco em proteção, performance e longo prazo.
-                </p>
-              </CardContent>
-            </Card>
+            <motion.div variants={fadeIn}>
+              <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary h-full">
+                <CardContent className="p-8 space-y-4">
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
+                    <Briefcase className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Gestão de Investimentos</div>
+                    <h3 className="text-xl font-bold group-hover:text-white">Portfólios Estratégicos</h3>
+                  </div>
+                  <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
+                    Personalização absoluta com foco em proteção, performance e longo prazo.
+                  </p>
+                </CardContent>
+              </Card>
+            </motion.div>
 
             {/* Service 5 */}
-            <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary">
-              <CardContent className="p-8 space-y-4">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
-                  <ShieldCheck className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Sucessão e Tributação</div>
-                  <h3 className="text-xl font-bold group-hover:text-white">Planejamento Sucessório</h3>
-                </div>
-                <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
-                  Transforme patrimônio em legado com estratégias jurídicas e fiscais sob medida.
-                </p>
-              </CardContent>
-            </Card>
+            <motion.div variants={fadeIn}>
+              <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary h-full">
+                <CardContent className="p-8 space-y-4">
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
+                    <ShieldCheck className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Sucessão e Tributação</div>
+                    <h3 className="text-xl font-bold group-hover:text-white">Planejamento Sucessório</h3>
+                  </div>
+                  <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
+                    Transforme patrimônio em legado com estratégias jurídicas e fiscais sob medida.
+                  </p>
+                </CardContent>
+              </Card>
+            </motion.div>
 
             {/* Service 6 */}
-            <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary">
-              <CardContent className="p-8 space-y-4">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
-                  <FileText className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Educação Financeira</div>
-                  <h3 className="text-xl font-bold group-hover:text-white">Conteúdos Exclusivos</h3>
-                </div>
-                <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
-                  Materiais estratégicos para quem busca investir com mais consciência e clareza.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
+            <motion.div variants={fadeIn}>
+              <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary h-full">
+                <CardContent className="p-8 space-y-4">
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
+                    <FileText className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Educação Financeira</div>
+                    <h3 className="text-xl font-bold group-hover:text-white">Conteúdos Exclusivos</h3>
+                  </div>
+                  <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
+                    Materiais estratégicos para quem busca investir com mais consciência e clareza.
+                  </p>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
@@ -347,7 +365,7 @@ export default function Home() {
       <section className="py-20 md:py-32 bg-white">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid md:grid-cols-2 gap-16 items-center">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[3/4]">
+            <motion.div {...fadeInLeft} className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[3/4]">
               <img 
                 src={leoDubaiImage}
                 alt="Leonardo Sousa em Dubai - Top 25 Prudential Global 2025" 
@@ -355,9 +373,9 @@ export default function Home() {
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-            </div>
+            </motion.div>
 
-            <div className="space-y-10">
+            <motion.div {...fadeInRight} className="space-y-10">
                <div className="space-y-4">
                   <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-gray-900">
                     <Star className="w-4 h-4 fill-black text-black" /> Diferenciais
@@ -407,7 +425,7 @@ export default function Home() {
                >
                  Vamos conversar sobre seu futuro financeiro <ArrowRight className="ml-2 w-4 h-4" />
                </Button>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -432,7 +450,7 @@ export default function Home() {
       {/* Testimonials */}
       <section id="testimonials" className="py-20 bg-white">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="text-center mb-16">
+          <motion.div {...fadeInUp} className="text-center mb-16">
             <div className="flex items-center justify-center gap-2 text-sm font-bold uppercase tracking-wider text-gray-900 mb-4">
                <Star className="w-4 h-4 fill-black text-black" /> Depoimentos
              </div>
@@ -440,11 +458,17 @@ export default function Home() {
                Resultados que constroem <span className="text-primary">confiança</span>
              </h2>
              <p className="text-gray-600 mt-4">Depoimentos reais de quem vive o impacto de um planejamento feito com propósito.</p>
-          </div>
+          </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <motion.div 
+            variants={staggerContainer}
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true, margin: "-100px" }}
+            className="grid md:grid-cols-2 gap-8"
+          >
             {/* Testimonial 1 */}
-            <div className="bg-gray-50 p-8 rounded-3xl relative flex flex-col justify-between">
+            <motion.div variants={fadeIn} className="bg-gray-50 p-8 rounded-3xl relative flex flex-col justify-between">
               <div className="text-primary/20 mb-6">
                 <Quote className="w-10 h-10" />
               </div>
@@ -462,9 +486,9 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="space-y-8">
+            <motion.div variants={fadeIn} className="space-y-8">
               {/* Testimonial 2 */}
               <div className="bg-gray-50 p-8 rounded-3xl relative">
                 <div className="text-primary/20 mb-6">
@@ -506,8 +530,8 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
@@ -515,7 +539,7 @@ export default function Home() {
       <section className="py-20 bg-[#F8FAFC]">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid md:grid-cols-12 gap-12">
-            <div className="md:col-span-4">
+            <motion.div {...fadeInLeft} className="md:col-span-4">
                <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-gray-900 mb-4">
                  <Star className="w-4 h-4 fill-black text-black" /> Dúvidas
                </div>
@@ -525,9 +549,9 @@ export default function Home() {
                <p className="text-gray-600 mb-8">
                  Tire suas dúvidas sobre como funciona a consultoria e o acompanhamento personalizado.
                </p>
-            </div>
+            </motion.div>
 
-            <div className="md:col-span-8">
+            <motion.div {...fadeInRight} className="md:col-span-8">
               <Accordion type="single" collapsible className="w-full space-y-4">
                 <AccordionItem value="item-1" className="bg-white px-6 rounded-xl border-none shadow-sm">
                   <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6 text-left">Qual é o perfil ideal para contar com sua consultoria?</AccordionTrigger>
@@ -579,7 +603,7 @@ export default function Home() {
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -587,7 +611,10 @@ export default function Home() {
       {/* CTA Banner */}
       <section className="py-12">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="bg-[#0A2A28] rounded-3xl overflow-hidden relative">
+          <motion.div 
+            {...fadeInUp}
+            className="bg-[#0A2A28] rounded-3xl overflow-hidden relative"
+          >
              <div className="grid md:grid-cols-2 relative z-10 h-full">
                <div className="p-10 md:p-16 space-y-6 flex flex-col justify-center">
                  <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight">
@@ -615,7 +642,7 @@ export default function Home() {
                   <div className="absolute inset-0 bg-gradient-to-r from-[#0A2A28] via-transparent to-transparent md:bg-gradient-to-l"></div>
                </div>
              </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 

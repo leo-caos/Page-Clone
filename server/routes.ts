@@ -3,6 +3,32 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertSchedulingLeadSchema, insertMaterialLeadSchema } from "@shared/schema";
 
+const RECAPTCHA_SECRET_KEY = process.env.RECAPTCHA_SECRET_KEY;
+
+async function verifyRecaptcha(token: string | null): Promise<boolean> {
+  if (!RECAPTCHA_SECRET_KEY) {
+    return true;
+  }
+  
+  if (!token) {
+    return false;
+  }
+  
+  try {
+    const response = await fetch('https://www.google.com/recaptcha/api/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `secret=${RECAPTCHA_SECRET_KEY}&response=${token}`,
+    });
+    
+    const data = await response.json();
+    return data.success && data.score >= 0.5;
+  } catch (error) {
+    console.error('reCAPTCHA verification error:', error);
+    return false;
+  }
+}
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
@@ -10,7 +36,16 @@ export async function registerRoutes(
   
   app.post("/api/leads/scheduling", async (req, res) => {
     try {
-      const parsed = insertSchedulingLeadSchema.safeParse(req.body);
+      const { recaptchaToken, ...formData } = req.body;
+      
+      if (RECAPTCHA_SECRET_KEY) {
+        const isValid = await verifyRecaptcha(recaptchaToken);
+        if (!isValid) {
+          return res.status(400).json({ error: "Verificação de segurança falhou. Tente novamente." });
+        }
+      }
+      
+      const parsed = insertSchedulingLeadSchema.safeParse(formData);
       if (!parsed.success) {
         return res.status(400).json({ error: "Dados inválidos", details: parsed.error.errors });
       }
@@ -24,7 +59,16 @@ export async function registerRoutes(
 
   app.post("/api/leads/materials", async (req, res) => {
     try {
-      const parsed = insertMaterialLeadSchema.safeParse(req.body);
+      const { recaptchaToken, ...formData } = req.body;
+      
+      if (RECAPTCHA_SECRET_KEY) {
+        const isValid = await verifyRecaptcha(recaptchaToken);
+        if (!isValid) {
+          return res.status(400).json({ error: "Verificação de segurança falhou. Tente novamente." });
+        }
+      }
+      
+      const parsed = insertMaterialLeadSchema.safeParse(formData);
       if (!parsed.success) {
         return res.status(400).json({ error: "Dados inválidos", details: parsed.error.errors });
       }

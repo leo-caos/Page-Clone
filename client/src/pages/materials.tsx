@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import { loadRecaptcha, getRecaptchaToken, RECAPTCHA_SITE_KEY } from "@/lib/analytics";
 
 const fadeIn = {
   initial: { opacity: 0, y: 20 },
@@ -19,12 +20,22 @@ export default function Materials() {
   const [formData, setFormData] = useState({ name: "", email: "" });
   const [success, setSuccess] = useState(false);
 
+  useEffect(() => {
+    if (RECAPTCHA_SITE_KEY) {
+      loadRecaptcha();
+    }
+  }, []);
+
   const mutation = useMutation({
     mutationFn: async (data: typeof formData) => {
+      let recaptchaToken: string | null = null;
+      if (RECAPTCHA_SITE_KEY) {
+        recaptchaToken = await getRecaptchaToken('materials_form');
+      }
       const response = await fetch("/api/leads/materials", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, recaptchaToken }),
       });
       if (!response.ok) throw new Error("Erro ao enviar");
       return response.json();

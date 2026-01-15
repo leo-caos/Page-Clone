@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useMutation } from "@tanstack/react-query";
 import {
   Dialog,
@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { CheckCircle2, Loader2 } from "lucide-react";
+import { loadRecaptcha, getRecaptchaToken, RECAPTCHA_SITE_KEY } from "@/lib/analytics";
 
 interface SchedulingModalProps {
   open: boolean;
@@ -35,12 +36,22 @@ export function SchedulingModal({ open, onOpenChange }: SchedulingModalProps) {
   });
   const [success, setSuccess] = useState(false);
 
+  useEffect(() => {
+    if (open && RECAPTCHA_SITE_KEY) {
+      loadRecaptcha();
+    }
+  }, [open]);
+
   const mutation = useMutation({
     mutationFn: async (data: typeof formData) => {
+      let recaptchaToken: string | null = null;
+      if (RECAPTCHA_SITE_KEY) {
+        recaptchaToken = await getRecaptchaToken('scheduling_form');
+      }
       const response = await fetch("/api/leads/scheduling", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, recaptchaToken }),
       });
       if (!response.ok) throw new Error("Erro ao enviar");
       return response.json();

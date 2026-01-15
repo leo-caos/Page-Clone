@@ -120,3 +120,24 @@ Métricas-alvo após otimizações:
 2. Adicione a propriedade com URL: https://leonardosousa.replit.app/
 3. Verifique via tag HTML ou arquivo de verificação
 4. Submeta o sitemap: https://leonardosousa.replit.app/sitemap.xml
+
+## Phase 3 - Conversion Optimization (Jan 2026)
+
+### Animations
+- Framer Motion scroll animations on all sections
+- Staggered animations for service cards and testimonials
+- fadeInUp, fadeInLeft, fadeInRight variants
+
+### Analytics & Tracking
+- **Microsoft Clarity**: Set `VITE_CLARITY_ID` env var with your Clarity project ID
+  - Get ID at https://clarity.microsoft.com
+- **reCAPTCHA v3**: Set `VITE_RECAPTCHA_SITE_KEY` env var
+  - Create at https://www.google.com/recaptcha/admin (choose v3)
+  - Also need `RECAPTCHA_SECRET_KEY` for backend verification
+
+### Required Environment Variables (Phase 3)
+```
+VITE_CLARITY_ID=your-clarity-id
+VITE_RECAPTCHA_SITE_KEY=your-recaptcha-site-key
+RECAPTCHA_SECRET_KEY=your-recaptcha-secret-key
+```
