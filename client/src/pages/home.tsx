@@ -671,7 +671,7 @@ export default function Home() {
             <div className="grid md:grid-cols-[40%_1fr] gap-8 items-stretch">
               <div className="hidden md:block">
                 <img 
-                  src="/attached_assets/foto-leo-dubai_1764953529943.jpeg" 
+                  src="https://leonardodesousa.com.br/images/leonardo-sousa-invest.jpeg" 
                   alt="Leonardo Sousa - Top 25 Prudential Global em Dubai" 
                   className="w-full h-full object-cover rounded-2xl"
                   data-testid="img-dubai-trophy"
@@ -680,7 +680,7 @@ export default function Home() {
               <div>
                 <h3 className="text-2xl font-bold text-[#1e3a34] mb-6">O que você recebe como cliente</h3>
                 <img 
-                  src="/attached_assets/foto-leo-dubai_1764953529943.jpeg" 
+                  src="https://leonardodesousa.com.br/images/leonardo-sousa-invest.jpeg" 
                   alt="Leonardo Sousa - Top 25 Prudential Global em Dubai" 
                   className="md:hidden w-full h-64 object-cover rounded-2xl mb-6"
                   data-testid="img-dubai-trophy-mobile"
