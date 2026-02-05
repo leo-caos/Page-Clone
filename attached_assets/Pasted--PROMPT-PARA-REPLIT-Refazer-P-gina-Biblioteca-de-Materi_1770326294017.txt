@@ -1,0 +1,502 @@
+# PROMPT PARA REPLIT — Refazer Página "Biblioteca de Materiais"
+
+## CONTEXTO
+
+A página atual de "Materiais Gratuitos para Investidores" precisa ser atualizada com a coleção completa de 10 materiais educativos em PDF. A estrutura visual atual (screenshot em anexo) já está boa e deve ser mantida como referência — o que muda é o conteúdo dos cards, a organização e alguns ajustes de UX.
+
+---
+
+## O QUE MANTER DA PÁGINA ATUAL
+
+1. **Layout geral**: fundo escuro (#1B2B23), cards com borda sutil, grid responsivo
+2. **Header da seção**: badge "Biblioteca de Materiais" + título grande + subtítulo
+3. **Estrutura dos cards**: ícone + badge de tipo + nº de páginas + título + descrição + botão CTA
+4. **Botão CTA**: "Baixar gratuitamente" com ícone de download, fundo verde/amarelo (#10B981 ou variação)
+5. **Responsividade**: 3 colunas em desktop, 2 em tablet, 1 em mobile
+
+---
+
+## O QUE MUDAR / MELHORAR
+
+### 1. Atualizar os materiais para os 10 definitivos (lista completa abaixo)
+### 2. Adicionar sistema de filtro por categoria (5 áreas V.I.D.A.)
+### 3. Adicionar badge visual de "NOVO" nos 4 materiais mais recentes
+### 4. Remover a "Planilha de Controle Financeiro" (Excel) — não faz mais parte da coleção
+### 5. Ordenar os cards por relevância estratégica (ordem definida abaixo)
+
+---
+
+## CATEGORIAS PARA FILTRO
+
+Adicionar uma barra de filtro acima do grid com as seguintes opções (estilo toggle/pill buttons):
+
+| FILTRO         | COR DO ÍCONE DO CARD |
+|----------------|----------------------|
+| Todos          | — (mostra todos)     |
+| Liquidez       | Verde (#10B981)      |
+| Proteção       | Azul (#3B82F6)       |
+| Investimentos  | Âmbar (#F59E0B)      |
+| Aposentadoria  | Roxo (#8B5CF6)       |
+| Sucessão       | Teal (#14B8A6)       |
+| Consultoria    | Vermelho (#EF4444)   |
+
+O filtro "Todos" vem selecionado por padrão. Ao clicar em uma categoria, mostra apenas os cards daquela categoria. Animação suave de fade in/out nos cards.
+
+---
+
+## OS 10 MATERIAIS — DADOS COMPLETOS PARA OS CARDS
+
+Cada card precisa de: **ícone** (usar Lucide icons ou similar), **cor do ícone**, **tipo** (badge), **nº de páginas**, **título**, **descrição curta**, **categoria** (para o filtro), **arquivo PDF** (para o link de download), **ordem de exibição**.
+
+---
+
+### Card 1 — Checklist das 5 Áreas da Vida Financeira
+- **Ícone**: ClipboardCheck (ou CheckSquare)
+- **Cor do ícone**: Verde (#10B981)
+- **Badge**: `PDF` · `10 páginas`
+- **Título**: Checklist das 5 Áreas da Vida Financeira
+- **Descrição**: Autodiagnóstico rápido para avaliar sua situação em liquidez, proteção, investimentos, aposentadoria e sucessão.
+- **Categoria**: Todas (coringa — aparece em todos os filtros)
+- **Arquivo**: checklist_5_areas_vida_financeira.pdf
+- **Badge extra**: `⭐ MAIS BAIXADO` (destaque visual)
+- **Ordem**: 1 (primeiro card — é o material de entrada do funil)
+
+---
+
+### Card 2 — Guia da Reserva de Emergência
+- **Ícone**: Shield (ou Umbrella)
+- **Cor do ícone**: Verde (#10B981)
+- **Badge**: `PDF` · `10 páginas`
+- **Título**: Guia da Reserva de Emergência
+- **Descrição**: Passo a passo para construir e manter uma reserva de emergência que realmente funciona.
+- **Categoria**: Liquidez
+- **Arquivo**: guia_reserva_emergencia.pdf
+- **Ordem**: 2
+
+---
+
+### Card 3 — Checklist de Proteção Patrimonial
+- **Ícone**: ShieldCheck (ou Lock)
+- **Cor do ícone**: Azul (#3B82F6)
+- **Badge**: `PDF` · `10 páginas`
+- **Título**: Checklist de Proteção Patrimonial
+- **Descrição**: Lista completa de seguros e coberturas que todo investidor deveria ter — e como avaliar se você está protegido.
+- **Categoria**: Proteção
+- **Arquivo**: checklist_protecao_patrimonial.pdf
+- **Ordem**: 3
+
+---
+
+### Card 4 — 7 Erros que Destroem o Patrimônio de Alta Renda
+- **Ícone**: AlertTriangle (ou TrendingDown)
+- **Cor do ícone**: Âmbar (#F59E0B)
+- **Badge**: `PDF` · `10 páginas`
+- **Título**: 7 Erros que Destroem o Patrimônio de Alta Renda
+- **Descrição**: Os erros mais comuns que empresários e profissionais de alta renda cometem — e como evitá-los.
+- **Categoria**: Investimentos
+- **Arquivo**: 7_erros_patrimonio_alta_renda.pdf
+- **Ordem**: 4
+
+---
+
+### Card 5 — Descubra Seu Perfil de Investidor
+- **Ícone**: UserCheck (ou Target)
+- **Cor do ícone**: Âmbar (#F59E0B)
+- **Badge**: `PDF` · `10 páginas`
+- **Título**: Descubra Seu Perfil de Investidor
+- **Descrição**: Entenda seu perfil de risco, veja qual alocação faz sentido para você e descubra se sua carteira está alinhada.
+- **Categoria**: Investimentos
+- **Badge extra**: `NOVO`
+- **Arquivo**: descubra_seu_perfil_investidor.pdf
+- **Ordem**: 5
+
+---
+
+### Card 6 — Guia de Diversificação Internacional
+- **Ícone**: Globe (ou Map)
+- **Cor do ícone**: Âmbar (#F59E0B)
+- **Badge**: `PDF` · `10 páginas`
+- **Título**: Guia de Diversificação Internacional
+- **Descrição**: Por que, como e quanto investir fora do Brasil — um guia prático para proteger e acelerar a construção do patrimônio.
+- **Categoria**: Investimentos
+- **Badge extra**: `NOVO`
+- **Arquivo**: guia_diversificacao_internacional.pdf
+- **Ordem**: 6
+
+---
+
+### Card 7 — PGBL vs. VGBL: Qual Escolher?
+- **Ícone**: BookOpen (ou Scale)
+- **Cor do ícone**: Roxo (#8B5CF6)
+- **Badge**: `PDF` · `10 páginas`
+- **Título**: PGBL vs. VGBL: Qual Escolher?
+- **Descrição**: Entenda as diferenças e saiba qual é a melhor opção para o seu perfil tributário e seus objetivos de aposentadoria.
+- **Categoria**: Aposentadoria
+- **Arquivo**: pgbl_vs_vgbl_qual_escolher.pdf
+- **Ordem**: 7
+
+---
+
+### Card 8 — Quanto Você Precisa para se Aposentar?
+- **Ícone**: Calculator (ou PiggyBank)
+- **Cor do ícone**: Roxo (#8B5CF6)
+- **Badge**: `PDF` · `10 páginas`
+- **Título**: Quanto Você Precisa para se Aposentar?
+- **Descrição**: A fórmula, as contas e a planilha prática para calcular seu número e montar um plano real de aposentadoria.
+- **Categoria**: Aposentadoria
+- **Badge extra**: `NOVO`
+- **Arquivo**: quanto_precisa_aposentar.pdf
+- **Ordem**: 8
+
+---
+
+### Card 9 — Planejamento Sucessório: Por Onde Começar?
+- **Ícone**: FileText (ou ScrollText)
+- **Cor do ícone**: Teal (#14B8A6)
+- **Badge**: `PDF` · `10 páginas`
+- **Título**: Planejamento Sucessório: Por Onde Começar?
+- **Descrição**: O guia essencial para proteger sua família e garantir que seu patrimônio chegue a quem importa — com o menor custo possível.
+- **Categoria**: Sucessão
+- **Badge extra**: `NOVO`
+- **Arquivo**: planejamento_sucessorio_por_onde_comecar.pdf
+- **Ordem**: 9
+
+---
+
+### Card 10 — Como Escolher um Consultor Financeiro
+- **Ícone**: Search (ou UserSearch)
+- **Cor do ícone**: Vermelho (#EF4444)
+- **Badge**: `PDF` · `10 páginas`
+- **Título**: Como Escolher um Consultor Financeiro
+- **Descrição**: Os 7 critérios que separam um bom profissional de alguém que pode custar caro ao seu patrimônio.
+- **Categoria**: Consultoria
+- **Arquivo**: como_escolher_consultor_financeiro.pdf
+- **Ordem**: 10 (último — é o material de fundo de funil)
+
+---
+
+## LAYOUT DO GRID
+
+### Desktop (≥1024px): 3 colunas × 4 linhas (última linha com 1 card centralizado)
+```
+[Checklist 5 Áreas ⭐] [Reserva Emergência]  [Proteção Patrimonial]
+[7 Erros Alta Renda]   [Perfil Investidor 🆕] [Diversif. Intl. 🆕]
+[PGBL vs VGBL]         [Aposentadoria 🆕]     [Sucessório 🆕]
+                  [Escolher Consultor]
+```
+
+### Tablet (≥640px): 2 colunas × 5 linhas
+### Mobile (<640px): 1 coluna × 10 linhas
+
+---
+
+## ESPECIFICAÇÕES VISUAIS DOS CARDS
+
+### Estrutura do card:
+```
+┌─────────────────────────────────────┐
+│  [Ícone colorido]   PDF · 10 págs  │  ← header do card
+│                     🆕 NOVO         │  ← badge opcional
+│                                     │
+│  Título do Material (bold)          │  ← título
+│                                     │
+│  Descrição curta do conteúdo em     │  ← descrição (max 2 linhas)
+│  duas linhas no máximo.             │
+│                                     │
+│  ┌─────────────────────────────┐    │
+│  │  ↓  Baixar gratuitamente   │    │  ← botão CTA
+│  └─────────────────────────────┘    │
+└─────────────────────────────────────┘
+```
+
+### Cores:
+- **Fundo do card**: #1F2F27 (verde escuro sutil, ligeiramente mais claro que o fundo)
+- **Borda do card**: #2D3D35 (borda sutil, 1px)
+- **Hover do card**: borda muda para #10B981 (verde accent), leve sombra
+- **Título**: branco (#FFFFFF)
+- **Descrição**: cinza claro (#9CA3AF)
+- **Badge PDF**: fundo #2D3D35, texto #9CA3AF
+- **Badge NOVO**: fundo #10B981, texto branco, font-size pequeno
+- **Badge MAIS BAIXADO**: fundo #F59E0B, texto #1B2B23, font-size pequeno
+- **Botão CTA**: fundo #10B981 (ou gradiente sutil), texto branco, border-radius 8px
+- **Botão hover**: fundo #0D9668
+
+### Ícone do card:
+- Tamanho: 40x40px
+- Fundo: círculo com cor de fundo suave (10% opacity da cor do ícone)
+- Ícone: cor sólida correspondente à categoria
+
+---
+
+## BARRA DE FILTROS
+
+```
+[ Todos ] [ Liquidez ] [ Proteção ] [ Investimentos ] [ Aposentadoria ] [ Sucessão ] [ Consultoria ]
+```
+
+- Estilo: pill buttons horizontais
+- Estado ativo: fundo #10B981, texto branco
+- Estado inativo: fundo transparente, borda #2D3D35, texto #9CA3AF
+- Hover inativo: borda #10B981
+- Responsivo: scroll horizontal em mobile com indicador visual de scroll
+
+---
+
+## FUNCIONALIDADE DE DOWNLOAD
+
+Cada botão "Baixar gratuitamente" deve:
+
+1. **Abrir um modal simples** pedindo nome e e-mail (lead capture)
+2. **Campos do modal**: Nome (obrigatório), E-mail (obrigatório), WhatsApp (opcional)
+3. **Após submit**: salvar o lead (integração existente) + iniciar download do PDF + mostrar mensagem de sucesso
+4. **Se o usuário já baixou algum material** (verificar por e-mail no localStorage): pular o modal e fazer download direto
+5. **Tracking**: registrar qual material foi baixado (para analytics)
+
+### Modal de captura:
+```
+┌──────────────────────────────────────┐
+│                                    ✕ │
+│    📥 Material gratuito              │
+│                                      │
+│    [Título do material selecionado]  │
+│                                      │
+│    Nome *                            │
+│    [________________________]        │
+│                                      │
+│    E-mail *                          │
+│    [________________________]        │
+│                                      │
+│    WhatsApp (opcional)               │
+│    [________________________]        │
+│                                      │
+│    ┌────────────────────────────┐    │
+│    │  Baixar agora              │    │
+│    └────────────────────────────┘    │
+│                                      │
+│    🔒 Seus dados estão seguros.      │
+│    Não enviamos spam.                │
+└──────────────────────────────────────┘
+```
+
+---
+
+## HEADER DA SEÇÃO (AJUSTE DE COPY)
+
+**Badge**: `📥 Biblioteca de Materiais`
+
+**Título**:
+```
+Materiais Gratuitos para
+Investidores
+```
+(A palavra "Investidores" em cor verde #10B981, itálico)
+
+**Subtítulo**:
+```
+10 guias práticos desenvolvidos para quem leva patrimônio a sério.
+Baixe gratuitamente e comece a aplicar hoje.
+```
+
+---
+
+## SEÇÃO ADICIONAL ABAIXO DO GRID (OPCIONAL MAS RECOMENDADO)
+
+Após o grid de cards, adicionar uma seção CTA:
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                                                         │
+│   Quer um diagnóstico personalizado?                    │
+│                                                         │
+│   Os materiais são o primeiro passo. O Diagnóstico      │
+│   V.I.D.A. analisa suas 5 áreas e monta um plano       │
+│   sob medida para o seu momento.                        │
+│                                                         │
+│   [ Fazer meu Diagnóstico Gratuito → ]                  │
+│                                                         │
+└─────────────────────────────────────────────────────────┘
+```
+
+- Fundo: gradiente sutil de #1B2B23 para #0D3320
+- Botão: estilo diferente do grid (outline branco ou verde accent)
+- Link: direciona para a página/seção do diagnóstico
+
+---
+
+## DADOS ESTRUTURADOS PARA O COMPONENTE
+
+Para facilitar a implementação, aqui está o array de dados pronto para uso:
+
+```javascript
+const materiais = [
+  {
+    id: 1,
+    titulo: "Checklist das 5 Áreas da Vida Financeira",
+    descricao: "Autodiagnóstico rápido para avaliar sua situação em liquidez, proteção, investimentos, aposentadoria e sucessão.",
+    tipo: "PDF",
+    paginas: 10,
+    categoria: "todas",
+    icone: "ClipboardCheck",
+    corIcone: "#10B981",
+    arquivo: "checklist_5_areas_vida_financeira.pdf",
+    badge: "MAIS BAIXADO",
+    ordem: 1
+  },
+  {
+    id: 2,
+    titulo: "Guia da Reserva de Emergência",
+    descricao: "Passo a passo para construir e manter uma reserva de emergência que realmente funciona.",
+    tipo: "PDF",
+    paginas: 10,
+    categoria: "liquidez",
+    icone: "Shield",
+    corIcone: "#10B981",
+    arquivo: "guia_reserva_emergencia.pdf",
+    badge: null,
+    ordem: 2
+  },
+  {
+    id: 3,
+    titulo: "Checklist de Proteção Patrimonial",
+    descricao: "Lista completa de seguros e coberturas que todo investidor deveria ter — e como avaliar se você está protegido.",
+    tipo: "PDF",
+    paginas: 10,
+    categoria: "protecao",
+    icone: "ShieldCheck",
+    corIcone: "#3B82F6",
+    arquivo: "checklist_protecao_patrimonial.pdf",
+    badge: null,
+    ordem: 3
+  },
+  {
+    id: 4,
+    titulo: "7 Erros que Destroem o Patrimônio de Alta Renda",
+    descricao: "Os erros mais comuns que empresários e profissionais de alta renda cometem — e como evitá-los.",
+    tipo: "PDF",
+    paginas: 10,
+    categoria: "investimentos",
+    icone: "AlertTriangle",
+    corIcone: "#F59E0B",
+    arquivo: "7_erros_patrimonio_alta_renda.pdf",
+    badge: null,
+    ordem: 4
+  },
+  {
+    id: 5,
+    titulo: "Descubra Seu Perfil de Investidor",
+    descricao: "Entenda seu perfil de risco, veja qual alocação faz sentido para você e descubra se sua carteira está alinhada.",
+    tipo: "PDF",
+    paginas: 10,
+    categoria: "investimentos",
+    icone: "UserCheck",
+    corIcone: "#F59E0B",
+    arquivo: "descubra_seu_perfil_investidor.pdf",
+    badge: "NOVO",
+    ordem: 5
+  },
+  {
+    id: 6,
+    titulo: "Guia de Diversificação Internacional",
+    descricao: "Por que, como e quanto investir fora do Brasil — um guia prático para proteger e acelerar a construção do patrimônio.",
+    tipo: "PDF",
+    paginas: 10,
+    categoria: "investimentos",
+    icone: "Globe",
+    corIcone: "#F59E0B",
+    arquivo: "guia_diversificacao_internacional.pdf",
+    badge: "NOVO",
+    ordem: 6
+  },
+  {
+    id: 7,
+    titulo: "PGBL vs. VGBL: Qual Escolher?",
+    descricao: "Entenda as diferenças e saiba qual é a melhor opção para o seu perfil tributário e seus objetivos de aposentadoria.",
+    tipo: "PDF",
+    paginas: 10,
+    categoria: "aposentadoria",
+    icone: "BookOpen",
+    corIcone: "#8B5CF6",
+    arquivo: "pgbl_vs_vgbl_qual_escolher.pdf",
+    badge: null,
+    ordem: 7
+  },
+  {
+    id: 8,
+    titulo: "Quanto Você Precisa para se Aposentar?",
+    descricao: "A fórmula, as contas e a planilha prática para calcular seu número e montar um plano real de aposentadoria.",
+    tipo: "PDF",
+    paginas: 10,
+    categoria: "aposentadoria",
+    icone: "Calculator",
+    corIcone: "#8B5CF6",
+    arquivo: "quanto_precisa_aposentar.pdf",
+    badge: "NOVO",
+    ordem: 8
+  },
+  {
+    id: 9,
+    titulo: "Planejamento Sucessório: Por Onde Começar?",
+    descricao: "O guia essencial para proteger sua família e garantir que seu patrimônio chegue a quem importa — com o menor custo possível.",
+    tipo: "PDF",
+    paginas: 10,
+    categoria: "sucessao",
+    icone: "ScrollText",
+    corIcone: "#14B8A6",
+    arquivo: "planejamento_sucessorio_por_onde_comecar.pdf",
+    badge: "NOVO",
+    ordem: 9
+  },
+  {
+    id: 10,
+    titulo: "Como Escolher um Consultor Financeiro",
+    descricao: "Os 7 critérios que separam um bom profissional de alguém que pode custar caro ao seu patrimônio.",
+    tipo: "PDF",
+    paginas: 10,
+    categoria: "consultoria",
+    icone: "Search",
+    corIcone: "#EF4444",
+    arquivo: "como_escolher_consultor_financeiro.pdf",
+    badge: null,
+    ordem: 10
+  }
+];
+
+const categorias = [
+  { id: "todas", label: "Todos", cor: null },
+  { id: "liquidez", label: "Liquidez", cor: "#10B981" },
+  { id: "protecao", label: "Proteção", cor: "#3B82F6" },
+  { id: "investimentos", label: "Investimentos", cor: "#F59E0B" },
+  { id: "aposentadoria", label: "Aposentadoria", cor: "#8B5CF6" },
+  { id: "sucessao", label: "Sucessão", cor: "#14B8A6" },
+  { id: "consultoria", label: "Consultoria", cor: "#EF4444" }
+];
+```
+
+---
+
+## RESUMO DAS MUDANÇAS
+
+| ITEM | ANTES | DEPOIS |
+|------|-------|--------|
+| Nº de materiais | 7 (misturados) | 10 (curados e organizados) |
+| Planilha Excel | Sim | Removida |
+| Filtro por categoria | Não | Sim (7 categorias) |
+| Badge "NOVO" | Não | Sim (4 materiais) |
+| Badge "MAIS BAIXADO" | Não | Sim (1 material) |
+| Nº de páginas | Variava | Todos com 10 páginas |
+| CTA pós-grid | Não | Sim (Diagnóstico V.I.D.A.) |
+| Modal de captura | Básico | Com nome + email + WhatsApp |
+| Cores por categoria | Não | Sim (codificação visual) |
+| Array de dados | Hardcoded | Estruturado e pronto para uso |
+
+---
+
+## PRIORIDADES DE IMPLEMENTAÇÃO
+
+1. **P0 (obrigatório)**: Atualizar os 10 cards com dados corretos
+2. **P0 (obrigatório)**: Manter layout responsivo 3/2/1 colunas
+3. **P1 (importante)**: Adicionar filtro por categoria
+4. **P1 (importante)**: Badges "NOVO" e "MAIS BAIXADO"
+5. **P2 (nice to have)**: CTA pós-grid para Diagnóstico V.I.D.A.
+6. **P2 (nice to have)**: Animação de fade nos filtros
+7. **P3 (futuro)**: Melhorar modal de captura com WhatsApp opcional

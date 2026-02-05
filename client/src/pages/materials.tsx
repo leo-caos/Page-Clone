@@ -1,8 +1,12 @@
 import { useState, useEffect } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Link } from "wouter";
-import { motion } from "framer-motion";
-import { ArrowLeft, CheckCircle2, Download, Loader2, FileText, Shield, TrendingUp, Clock, BookOpen, Calculator, PiggyBank, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { 
+  ArrowLeft, ArrowRight, CheckCircle2, Download, Loader2, 
+  ClipboardCheck, Shield, ShieldCheck, AlertTriangle, UserCheck, 
+  Globe, BookOpen, Calculator, FileText, Search, Lock, X
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -22,90 +26,187 @@ const staggerContainer = {
   animate: { transition: { staggerChildren: 0.1 } }
 };
 
-const materials = [
+type Category = "todos" | "liquidez" | "protecao" | "investimentos" | "aposentadoria" | "sucessao" | "consultoria";
+
+interface Material {
+  id: string;
+  title: string;
+  description: string;
+  icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
+  format: string;
+  pages: string;
+  color: string;
+  category: Category[];
+  fileName: string;
+  badge?: "novo" | "mais_baixado";
+  order: number;
+}
+
+const materials: Material[] = [
   {
-    id: "erros-patrimonio",
-    title: "7 Erros que Destroem o Patrimônio de Alta Renda",
-    description: "Os erros mais comuns que empresários e profissionais de alta renda cometem — e como evitá-los.",
-    icon: Shield,
+    id: "checklist-5-areas",
+    title: "Checklist das 5 Áreas da Vida Financeira",
+    description: "Autodiagnóstico rápido para avaliar sua situação em liquidez, proteção, investimentos, aposentadoria e sucessão.",
+    icon: ClipboardCheck,
     format: "PDF",
-    pages: "15 páginas",
-    color: "#EF4444"
+    pages: "10 páginas",
+    color: "#10B981",
+    category: ["todos", "liquidez", "protecao", "investimentos", "aposentadoria", "sucessao"],
+    fileName: "checklist_5_areas_vida_financeira.pdf",
+    badge: "mais_baixado",
+    order: 1
   },
   {
     id: "guia-reserva",
     title: "Guia da Reserva de Emergência",
     description: "Passo a passo para construir e manter uma reserva de emergência que realmente funciona.",
-    icon: PiggyBank,
-    format: "PDF",
-    pages: "12 páginas",
-    color: "#3B82F6"
-  },
-  {
-    id: "checklist-seguros",
-    title: "Checklist de Proteção Patrimonial",
-    description: "Lista completa de seguros e coberturas que todo investidor deveria ter.",
     icon: Shield,
     format: "PDF",
-    pages: "8 páginas",
-    color: "#10B981"
+    pages: "10 páginas",
+    color: "#10B981",
+    category: ["liquidez"],
+    fileName: "guia_reserva_emergencia.pdf",
+    order: 2
+  },
+  {
+    id: "checklist-protecao",
+    title: "Checklist de Proteção Patrimonial",
+    description: "Lista completa de seguros e coberturas que todo investidor deveria ter — e como avaliar se você está protegido.",
+    icon: ShieldCheck,
+    format: "PDF",
+    pages: "10 páginas",
+    color: "#3B82F6",
+    category: ["protecao"],
+    fileName: "checklist_protecao_patrimonial.pdf",
+    order: 3
+  },
+  {
+    id: "7-erros-patrimonio",
+    title: "7 Erros que Destroem o Patrimônio de Alta Renda",
+    description: "Os erros mais comuns que empresários e profissionais de alta renda cometem — e como evitá-los.",
+    icon: AlertTriangle,
+    format: "PDF",
+    pages: "10 páginas",
+    color: "#F59E0B",
+    category: ["investimentos"],
+    fileName: "7_erros_patrimonio_alta_renda.pdf",
+    order: 4
+  },
+  {
+    id: "perfil-investidor",
+    title: "Descubra Seu Perfil de Investidor",
+    description: "Entenda seu perfil de risco, veja qual alocação faz sentido para você e descubra se sua carteira está alinhada.",
+    icon: UserCheck,
+    format: "PDF",
+    pages: "10 páginas",
+    color: "#F59E0B",
+    category: ["investimentos"],
+    fileName: "descubra_seu_perfil_investidor.pdf",
+    badge: "novo",
+    order: 5
+  },
+  {
+    id: "diversificacao-internacional",
+    title: "Guia de Diversificação Internacional",
+    description: "Por que, como e quanto investir fora do Brasil — um guia prático para proteger e acelerar a construção do patrimônio.",
+    icon: Globe,
+    format: "PDF",
+    pages: "10 páginas",
+    color: "#F59E0B",
+    category: ["investimentos"],
+    fileName: "guia_diversificacao_internacional.pdf",
+    badge: "novo",
+    order: 6
   },
   {
     id: "pgbl-vgbl",
     title: "PGBL vs. VGBL: Qual Escolher?",
-    description: "Entenda as diferenças e saiba qual é a melhor opção para o seu perfil tributário.",
+    description: "Entenda as diferenças e saiba qual é a melhor opção para o seu perfil tributário e seus objetivos de aposentadoria.",
     icon: BookOpen,
     format: "PDF",
     pages: "10 páginas",
-    color: "#8B5CF6"
+    color: "#8B5CF6",
+    category: ["aposentadoria"],
+    fileName: "pgbl_vs_vgbl_qual_escolher.pdf",
+    order: 7
   },
   {
-    id: "diversificacao",
-    title: "Guia de Diversificação Internacional",
-    description: "Como alocar parte do seu patrimônio no exterior com segurança e eficiência.",
-    icon: TrendingUp,
-    format: "PDF",
-    pages: "14 páginas",
-    color: "#F59E0B"
-  },
-  {
-    id: "planilha-financeira",
-    title: "Planilha de Controle Financeiro",
-    description: "Template completo para organizar suas finanças e acompanhar seus investimentos.",
+    id: "quanto-aposentar",
+    title: "Quanto Você Precisa para se Aposentar?",
+    description: "A fórmula, as contas e a planilha prática para calcular seu número e montar um plano real de aposentadoria.",
     icon: Calculator,
-    format: "Excel",
-    pages: "5 abas",
-    color: "#06B6D4"
+    format: "PDF",
+    pages: "10 páginas",
+    color: "#8B5CF6",
+    category: ["aposentadoria"],
+    fileName: "quanto_precisa_aposentar.pdf",
+    badge: "novo",
+    order: 8
   },
   {
     id: "planejamento-sucessorio",
-    title: "Introdução ao Planejamento Sucessório",
-    description: "O que você precisa saber para começar a estruturar a transferência do seu patrimônio.",
+    title: "Planejamento Sucessório: Por Onde Começar?",
+    description: "O guia essencial para proteger sua família e garantir que seu patrimônio chegue a quem importa — com o menor custo possível.",
     icon: FileText,
     format: "PDF",
-    pages: "18 páginas",
-    color: "#EC4899"
+    pages: "10 páginas",
+    color: "#14B8A6",
+    category: ["sucessao"],
+    fileName: "planejamento_sucessorio_por_onde_comecar.pdf",
+    badge: "novo",
+    order: 9
+  },
+  {
+    id: "escolher-consultor",
+    title: "Como Escolher um Consultor Financeiro",
+    description: "Os 7 critérios que separam um bom profissional de alguém que pode custar caro ao seu patrimônio.",
+    icon: Search,
+    format: "PDF",
+    pages: "10 páginas",
+    color: "#EF4444",
+    category: ["consultoria"],
+    fileName: "como_escolher_consultor_financeiro.pdf",
+    order: 10
   }
 ];
 
+const categories: { id: Category; label: string; color?: string }[] = [
+  { id: "todos", label: "Todos" },
+  { id: "liquidez", label: "Liquidez", color: "#10B981" },
+  { id: "protecao", label: "Proteção", color: "#3B82F6" },
+  { id: "investimentos", label: "Investimentos", color: "#F59E0B" },
+  { id: "aposentadoria", label: "Aposentadoria", color: "#8B5CF6" },
+  { id: "sucessao", label: "Sucessão", color: "#14B8A6" },
+  { id: "consultoria", label: "Consultoria", color: "#EF4444" }
+];
+
 export default function Materials() {
-  const [selectedMaterial, setSelectedMaterial] = useState<typeof materials[0] | null>(null);
-  const [formData, setFormData] = useState({ name: "", email: "" });
+  const [selectedMaterial, setSelectedMaterial] = useState<Material | null>(null);
+  const [formData, setFormData] = useState({ name: "", email: "", whatsapp: "" });
   const [downloadedMaterials, setDownloadedMaterials] = useState<Set<string>>(new Set());
+  const [userEmail, setUserEmail] = useState<string | null>(null);
+  const [activeFilter, setActiveFilter] = useState<Category>("todos");
 
   useEffect(() => {
     if (RECAPTCHA_SITE_KEY) {
       loadRecaptcha();
     }
-    // Load downloaded materials from localStorage
     const saved = localStorage.getItem("downloaded_materials");
     if (saved) {
       setDownloadedMaterials(new Set(JSON.parse(saved)));
     }
+    const savedEmail = localStorage.getItem("material_user_email");
+    if (savedEmail) {
+      setUserEmail(savedEmail);
+    }
   }, []);
 
+  const filteredMaterials = materials
+    .filter(m => activeFilter === "todos" || m.category.includes(activeFilter))
+    .sort((a, b) => a.order - b.order);
+
   const mutation = useMutation({
-    mutationFn: async (data: { name: string; email: string; materialId: string; materialTitle: string }) => {
+    mutationFn: async (data: { name: string; email: string; whatsapp?: string; materialId: string; materialTitle: string }) => {
       let recaptchaToken: string | null = null;
       if (RECAPTCHA_SITE_KEY) {
         recaptchaToken = await getRecaptchaToken('materials_form');
@@ -116,6 +217,7 @@ export default function Materials() {
         body: JSON.stringify({ 
           name: data.name, 
           email: data.email,
+          phone: data.whatsapp,
           materialId: data.materialId,
           materialTitle: data.materialTitle,
           recaptchaToken 
@@ -129,8 +231,9 @@ export default function Materials() {
       newDownloaded.add(variables.materialId);
       setDownloadedMaterials(newDownloaded);
       localStorage.setItem("downloaded_materials", JSON.stringify(Array.from(newDownloaded)));
-      setFormData({ name: "", email: "" });
-      // Track conversion events
+      localStorage.setItem("material_user_email", variables.email);
+      setUserEmail(variables.email);
+      setFormData({ name: "", email: "", whatsapp: "" });
       import('@/lib/analytics').then(({ trackLead }) => {
         trackLead('Material Gratuito - ' + variables.materialTitle);
       });
@@ -147,9 +250,15 @@ export default function Materials() {
     });
   };
 
-  const handleMaterialClick = (material: typeof materials[0]) => {
-    if (downloadedMaterials.has(material.id)) {
-      // Already downloaded - could trigger re-download
+  const handleMaterialClick = (material: Material) => {
+    if (userEmail) {
+      const newDownloaded = new Set(downloadedMaterials);
+      newDownloaded.add(material.id);
+      setDownloadedMaterials(newDownloaded);
+      localStorage.setItem("downloaded_materials", JSON.stringify(Array.from(newDownloaded)));
+      import('@/lib/analytics').then(({ trackLead }) => {
+        trackLead('Material Gratuito (Retorno) - ' + material.title);
+      });
       return;
     }
     setSelectedMaterial(material);
@@ -161,8 +270,8 @@ export default function Materials() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0A2A28]">
-      <nav className="bg-[#0A2A28] text-white py-4 border-b border-white/10 sticky top-0 z-50">
+    <div className="min-h-screen bg-[#1B2B23]">
+      <nav className="bg-[#1B2B23] text-white py-4 border-b border-white/10 sticky top-0 z-50">
         <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
           <Link href="/">
             <div className="font-bold text-2xl tracking-tighter font-sans italic text-primary cursor-pointer">
@@ -178,105 +287,142 @@ export default function Materials() {
       </nav>
 
       <div className="container mx-auto px-4 md:px-6 py-16 md:py-24">
-        <motion.div {...fadeIn} className="text-center max-w-3xl mx-auto mb-16">
+        <motion.div {...fadeIn} className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 bg-primary/20 text-primary px-4 py-2 rounded-full text-sm font-medium mb-6">
             <Download className="w-4 h-4" /> Biblioteca de Materiais
           </div>
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight mb-4">
-            Materiais Gratuitos para <span className="text-primary">Investidores</span>
+            Materiais Gratuitos para{" "}
+            <span className="text-primary italic">Investidores</span>
           </h1>
           <p className="text-gray-300 text-lg leading-relaxed">
-            Conteúdos exclusivos desenvolvidos para quem leva patrimônio a sério. 
-            Baixe gratuitamente e comece a aplicar hoje.
+            10 guias práticos desenvolvidos para quem leva patrimônio a sério.
+            <br />Baixe gratuitamente e comece a aplicar hoje.
           </p>
+        </motion.div>
+
+        <motion.div {...fadeIn} className="flex flex-wrap justify-center gap-2 mb-12 max-w-4xl mx-auto">
+          {categories.map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => setActiveFilter(cat.id)}
+              data-testid={`filter-${cat.id}`}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                activeFilter === cat.id
+                  ? "bg-primary text-white"
+                  : "bg-transparent border border-[#2D3D35] text-gray-400 hover:border-primary hover:text-white"
+              }`}
+            >
+              {cat.label}
+            </button>
+          ))}
         </motion.div>
 
         <motion.div 
-          variants={staggerContainer}
-          initial="initial"
-          animate="animate"
+          layout
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto"
         >
-          {materials.map((material) => {
-            const Icon = material.icon;
-            const isDownloaded = downloadedMaterials.has(material.id);
-            
-            return (
-              <motion.div key={material.id} variants={fadeIn}>
-                <Card 
-                  className={`bg-white/5 border-white/10 hover:border-primary/50 transition-all duration-300 cursor-pointer h-full ${isDownloaded ? 'ring-2 ring-primary/50' : ''}`}
-                  onClick={() => handleMaterialClick(material)}
-                  data-testid={`card-material-${material.id}`}
+          <AnimatePresence mode="popLayout">
+            {filteredMaterials.map((material) => {
+              const Icon = material.icon;
+              const isDownloaded = downloadedMaterials.has(material.id);
+              
+              return (
+                <motion.div 
+                  key={material.id} 
+                  layout
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.3 }}
                 >
-                  <CardContent className="p-6">
-                    <div className="flex items-start gap-4 mb-4">
-                      <div 
-                        className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-                        style={{ backgroundColor: `${material.color}20` }}
-                      >
-                        <Icon className="w-6 h-6" style={{ color: material.color }} />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-white/10 text-white/70">
-                            {material.format}
-                          </span>
-                          <span className="text-xs text-white/50">{material.pages}</span>
+                  <Card 
+                    className="bg-[#1F2F27] border-[#2D3D35] hover:border-primary/50 transition-all duration-300 cursor-pointer h-full hover:shadow-lg hover:shadow-primary/5"
+                    onClick={() => handleMaterialClick(material)}
+                    data-testid={`card-material-${material.id}`}
+                  >
+                    <CardContent className="p-6">
+                      <div className="flex items-start gap-4 mb-4">
+                        <div 
+                          className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
+                          style={{ backgroundColor: `${material.color}15` }}
+                        >
+                          <Icon className="w-6 h-6" style={{ color: material.color }} />
                         </div>
-                        {isDownloaded && (
-                          <span className="text-xs font-medium text-primary flex items-center gap-1">
-                            <CheckCircle2 className="w-3 h-3" /> Baixado
-                          </span>
-                        )}
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-1 flex-wrap">
+                            <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-[#2D3D35] text-gray-400">
+                              {material.format}
+                            </span>
+                            <span className="text-xs text-gray-500">{material.pages}</span>
+                          </div>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            {material.badge === "mais_baixado" && (
+                              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[#F59E0B] text-[#1B2B23]">
+                                MAIS BAIXADO
+                              </span>
+                            )}
+                            {material.badge === "novo" && (
+                              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-primary text-white">
+                                NOVO
+                              </span>
+                            )}
+                            {isDownloaded && (
+                              <span className="text-xs font-medium text-primary flex items-center gap-1">
+                                <CheckCircle2 className="w-3 h-3" /> Baixado
+                              </span>
+                            )}
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                    <h3 className="text-lg font-bold text-white mb-2 leading-tight">
-                      {material.title}
-                    </h3>
-                    <p className="text-gray-400 text-sm leading-relaxed">
-                      {material.description}
-                    </p>
-                    <Button 
-                      className="w-full mt-4 bg-white/10 hover:bg-white/20 text-white border-0"
-                      disabled={isDownloaded}
-                    >
-                      {isDownloaded ? (
-                        <>
-                          <CheckCircle2 className="w-4 h-4 mr-2" />
-                          Material enviado
-                        </>
-                      ) : (
-                        <>
-                          <Download className="w-4 h-4 mr-2" />
-                          Baixar gratuitamente
-                        </>
-                      )}
-                    </Button>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            );
-          })}
+                      <h3 className="text-lg font-bold text-white mb-2 leading-tight">
+                        {material.title}
+                      </h3>
+                      <p className="text-gray-400 text-sm leading-relaxed line-clamp-2">
+                        {material.description}
+                      </p>
+                      <Button 
+                        className="w-full mt-4 bg-primary hover:bg-primary/90 text-white border-0 rounded-lg"
+                        data-testid={`button-download-${material.id}`}
+                      >
+                        <Download className="w-4 h-4 mr-2" />
+                        Baixar gratuitamente
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
         </motion.div>
 
-        <motion.div {...fadeIn} className="text-center mt-16">
-          <p className="text-gray-400 mb-4">
-            Quer receber novos materiais diretamente no seu e-mail?
+        <motion.div 
+          {...fadeIn} 
+          className="mt-20 max-w-4xl mx-auto bg-[#1F2F27] border border-[#2D3D35] rounded-2xl p-8 md:p-12 text-center"
+        >
+          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
+            Quer um diagnóstico personalizado?
+          </h2>
+          <p className="text-gray-400 mb-8 max-w-2xl mx-auto">
+            Os materiais são o primeiro passo. O Diagnóstico V.I.D.A. analisa suas 5 áreas e monta um plano sob medida para o seu momento.
           </p>
-          <Link href="/newsletter">
-            <Button className="bg-primary hover:bg-primary/90 text-white">
-              Assinar a Newsletter
+          <Link href="/diagnostico">
+            <Button 
+              data-testid="button-cta-diagnostico"
+              className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 h-12 text-base font-medium"
+            >
+              Fazer meu Diagnóstico Gratuito <ArrowRight className="ml-2 w-4 h-4" />
             </Button>
           </Link>
         </motion.div>
       </div>
 
-      {/* Download Modal */}
       <Dialog open={!!selectedMaterial} onOpenChange={() => closeModal()}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold">
-              {mutation.isSuccess ? "Material Enviado!" : "Baixar Material"}
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Download className="w-5 h-5 text-primary" />
+              {mutation.isSuccess ? "Material Enviado!" : "Material gratuito"}
             </DialogTitle>
           </DialogHeader>
           
@@ -338,6 +484,18 @@ export default function Materials() {
                     className="h-11"
                   />
                 </div>
+                <div className="space-y-2">
+                  <Label htmlFor="whatsapp">WhatsApp (opcional)</Label>
+                  <Input
+                    id="whatsapp"
+                    type="tel"
+                    data-testid="input-modal-whatsapp"
+                    value={formData.whatsapp}
+                    onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
+                    placeholder="(11) 99999-9999"
+                    className="h-11"
+                  />
+                </div>
                 <Button
                   type="submit"
                   data-testid="button-submit-modal"
@@ -352,7 +510,7 @@ export default function Materials() {
                   ) : (
                     <>
                       <Download className="w-4 h-4 mr-2" />
-                      Receber no meu e-mail
+                      Baixar agora
                     </>
                   )}
                 </Button>
@@ -361,8 +519,8 @@ export default function Materials() {
                     Ocorreu um erro. Por favor, tente novamente.
                   </p>
                 )}
-                <p className="text-xs text-gray-500 text-center">
-                  Seus dados estão seguros. Não enviamos spam.
+                <p className="text-xs text-gray-500 text-center flex items-center justify-center gap-1">
+                  <Lock className="w-3 h-3" /> Seus dados estão seguros. Não enviamos spam.
                 </p>
               </form>
             </>
