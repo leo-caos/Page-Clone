@@ -307,20 +307,51 @@ export default function Home() {
                  Atendi mais de 200 famílias. Protegi patrimônios em crises que fizeram muita gente perder o sono. E entendi que o que separa um bom consultor de um consultor excepcional não é o conhecimento técnico — é a consistência de estar presente, reunião após reunião, ano após ano, mesmo quando o mercado não dá manchete.
                </p>
                
-               <div className="grid grid-cols-2 gap-6 pt-8 border-gray-100 mt-8">
-                 <div className="bg-gray-50 p-6 rounded-2xl">
-                   <div className="text-gray-900 mb-3">
-                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-graduation-cap"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-8 border-gray-100 mt-8">
+                 <div className="bg-gray-50 p-5 rounded-2xl flex items-start gap-4">
+                   <div className="text-primary flex-shrink-0">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                    </div>
-                   <div className="font-bold text-gray-900 mb-1">Formação Técnica</div>
-                   <div className="text-sm text-gray-500">Pós-graduação em Finanças, Investimentos e Banking — PUC-RS | Gestão de Ativos — Universidade de Genebra | Planejamento Patrimonial e Holdings</div>
+                   <div>
+                     <div className="font-bold text-gray-900 text-sm">CEA – ANBIMA</div>
+                     <div className="text-xs text-gray-500">Certificação de Especialista em Investimentos</div>
+                   </div>
                  </div>
-                 <div className="bg-gray-50 p-6 rounded-2xl">
-                   <div className="text-gray-900 mb-3">
-                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-trophy"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                 <div className="bg-gray-50 p-5 rounded-2xl flex items-start gap-4">
+                   <div className="text-primary flex-shrink-0">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                    </div>
-                   <div className="font-bold text-gray-900 mb-1">Reconhecimento Internacional</div>
-                   <div className="text-sm text-gray-500">Top 25 Prudential Global — premiado em Dubai, 2025</div>
+                   <div>
+                     <div className="font-bold text-gray-900 text-sm">Pós-graduação PUC-RS</div>
+                     <div className="text-xs text-gray-500">Finanças, Investimentos e Banking</div>
+                   </div>
+                 </div>
+                 <div className="bg-gray-50 p-5 rounded-2xl flex items-start gap-4">
+                   <div className="text-primary flex-shrink-0">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                   </div>
+                   <div>
+                     <div className="font-bold text-gray-900 text-sm">Universidade de Genebra</div>
+                     <div className="text-xs text-gray-500">Especialização em Gestão de Ativos</div>
+                   </div>
+                 </div>
+                 <div className="bg-gray-50 p-5 rounded-2xl flex items-start gap-4">
+                   <div className="text-primary flex-shrink-0">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                   </div>
+                   <div>
+                     <div className="font-bold text-gray-900 text-sm">Planejamento Patrimonial</div>
+                     <div className="text-xs text-gray-500">Formação em Holdings e Estruturas</div>
+                   </div>
+                 </div>
+                 <div className="bg-gray-50 p-5 rounded-2xl flex items-start gap-4 md:col-span-2">
+                   <div className="text-primary flex-shrink-0">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                   </div>
+                   <div>
+                     <div className="font-bold text-gray-900 text-sm">Top 25 Prudential Global</div>
+                     <div className="text-xs text-gray-500">Premiado em Dubai, 2025 — reconhecimento internacional por excelência</div>
+                   </div>
                  </div>
                </div>
              </motion.div>
@@ -585,7 +616,12 @@ export default function Home() {
                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-graduation-cap w-5 h-5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                    </div>
                    <h4 className="font-bold text-lg mb-2 text-slate-900">Formação Técnica de Ponta</h4>
-                   <p className="text-xs text-gray-500 leading-relaxed">CEA – ANBIMA, pós-graduação em Finanças e Banking pela PUC-RS, especialização em Gestão de Ativos pela Universidade de Genebra e formação em Planejamento Patrimonial e Holdings. Conhecimento profundo combinado com 12 anos de mercado.</p>
+                   <div className="text-xs text-gray-500 leading-relaxed space-y-1">
+                     <div>• CEA – ANBIMA (Especialista em Investimentos)</div>
+                     <div>• Pós-graduação em Finanças — PUC-RS</div>
+                     <div>• Gestão de Ativos — Universidade de Genebra</div>
+                     <div>• Planejamento Patrimonial e Holdings</div>
+                   </div>
                  </div>
 
                  <div className="bg-gray-50 p-6 rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300 border border-transparent hover:border-gray-100">
