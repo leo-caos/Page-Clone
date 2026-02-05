@@ -54,7 +54,7 @@ export async function sendSchedulingLeadEmail(lead: {
     
     await client.emails.send({
       from: fromEmail,
-      to: 'contato@leonardosousa.com.br',
+      to: 'leonardo@leonardodesousa.com.br',
       subject: `🗓️ Novo Agendamento: ${lead.name}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -115,7 +115,7 @@ export async function sendMaterialLeadEmail(lead: {
     
     await client.emails.send({
       from: fromEmail,
-      to: 'contato@leonardosousa.com.br',
+      to: 'leonardo@leonardodesousa.com.br',
       subject: `📚 Novo Download de Material: ${lead.name}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">

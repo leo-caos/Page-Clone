@@ -57,7 +57,7 @@ The server handles:
 
 ### Third-Party Integrations
 - **Resend Email**: Transactional emails for lead notifications
-  - Sends email to contato@leonardosousa.com.br when leads are captured
+  - Sends email to leonardo@leonardodesousa.com.br when leads are captured
   - Templates: Scheduling lead notification, Material download notification
   - API key managed via Replit Connectors
 - **WhatsApp**: Floating contact button linking to `wa.me/5511989505174`
