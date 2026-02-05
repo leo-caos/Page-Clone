@@ -1,0 +1,1004 @@
+# PRD — Evolução do Site Leonardo Sousa
+
+## Documento de Requisitos para Implementação no Replit
+
+**Versão:** 1.0  
+**Data:** 05/02/2026  
+**Projeto:** page-clone--leonardodesous1.replit.app  
+**Stack detectada:** React + Tailwind CSS + Radix UI + Replit Hosting
+
+---
+
+## SUMÁRIO
+
+1. Contexto e Objetivo
+2. Design System Atual (manter)
+3. Alteração 1 — Nova Seção "Método V.I.D.A." na Home
+4. Alteração 2 — Reformulação da Seção de Serviços
+5. Alteração 3 — Novas Perguntas no FAQ
+6. Alteração 4 — Correção da Página Newsletter (404)
+7. Alteração 5 — Captura de Email nas Calculadoras
+8. Nova Página 1 — Diagnóstico V.I.D.A. (Ferramenta Interativa)
+9. Nova Página 2 — Quiz "Perfil de Investidor"
+10. Nova Página 3 — Biblioteca de Materiais Gratuitos
+11. Atualização da Navegação
+12. Mapa de Rotas Final
+
+---
+
+## 1. CONTEXTO E OBJETIVO
+
+Este PRD descreve as alterações e adições necessárias no site de consultoria financeira de Leonardo Sousa. O objetivo central é integrar o **Método V.I.D.A.** — metodologia proprietária de consultoria financeira — ao site, além de criar ferramentas interativas de captura de leads e expandir a biblioteca de materiais gratuitos.
+
+**Regras gerais para todas as implementações:**
+
+- Manter 100% da identidade visual existente (cores, fontes, espaçamentos, componentes Radix UI).
+- Todas as novas seções e páginas devem ser responsivas (mobile-first).
+- Botões de CTA mantêm o padrão verde (#10B981 ou similar ao já usado).
+- Ícones seguem o mesmo padrão já utilizado no site (Lucide React ou similar).
+- Animações sutis de entrada (fade-in on scroll) no mesmo padrão das seções atuais.
+- Toda captura de dados (formulários) deve armazenar: nome, email, timestamp, e a origem (qual ferramenta/material gerou o lead).
+
+---
+
+## 2. DESIGN SYSTEM ATUAL (MANTER)
+
+Estas são as referências visuais extraídas do site atual. **Todas as novas implementações devem seguir este padrão.**
+
+| Elemento | Valor |
+|----------|-------|
+| Cor de fundo principal (hero, seções escuras) | `#0A2A28` (dark green/teal) |
+| Cor de fundo seções claras | `#FFFFFF` e `#F8FAFC` |
+| Cor de fundo seções accent | `#EAFBF4` |
+| Cor de destaque / CTA | Verde (classe `primary`, ~`#10B981`) |
+| Fonte dos títulos | Mesma já configurada no Tailwind (provavelmente Inter ou similar) |
+| Cards | Fundo branco, border sutil, rounded-lg, shadow suave |
+| Seção label (tag acima do título) | ★ + texto uppercase, tracking-wide, text-sm, cor neutra |
+| Botões primários | bg-primary, text-white, rounded-full, px-8 py-4, com seta → |
+| Botões secundários (outline) | border-primary, text-primary, rounded-full |
+| Espaçamento entre seções | `py-20 md:py-32` |
+| Ícones nos cards | Dentro de círculo/quadrado com fundo suave, estilo outline |
+
+---
+
+## 3. ALTERAÇÃO 1 — NOVA SEÇÃO "MÉTODO V.I.D.A." NA HOME
+
+### Posição
+
+Inserir **entre a seção "Serviços" (id="services") e a seção "Diferenciais" (Por que escolher Leonardo Sousa?)**.
+
+### Estrutura
+
+```
+[Seção: fundo #0A2A28 (escuro) — mesmo do hero]
+
+★ METODOLOGIA
+# Método V.I.D.A.
+## O caminho que seus investimentos percorrem.
+
+[Subtexto]
+"Uma metodologia proprietária em 4 fases que cobre todo o ciclo 
+da sua vida financeira — do primeiro diagnóstico ao acompanhamento 
+contínuo."
+
+[4 cards em linha horizontal (desktop) / empilhados (mobile)]
+[Conectados por uma linha/seta visual entre eles, estilo timeline]
+
+Card 1:
+  Letra grande: "V"
+  Título: "Visão"
+  Texto: "Antes de qualquer reunião, você preenche um diagnóstico 
+  completo sobre sua vida financeira. Eu já chego sabendo 
+  exatamente onde você está."
+  Ícone: olho ou lupa
+
+Card 2:
+  Letra grande: "I"
+  Título: "Investimentos"
+  Texto: "Em duas reuniões estratégicas, analisamos juntos sua 
+  situação, seus objetivos e definimos se faz sentido 
+  trabalharmos."
+  Ícone: gráfico de barras ou handshake
+
+Card 3:
+  Letra grande: "D"
+  Título: "Diagnóstico"
+  Texto: "Após a decisão, montamos seu plano personalizado 
+  cobrindo as 5 áreas da sua vida financeira: liquidez, 
+  proteção, investimentos, aposentadoria e sucessão."
+  Ícone: clipboard ou checklist
+
+Card 4:
+  Letra grande: "A"
+  Título: "Acompanhamento"
+  Texto: "12 reuniões por ano — entre encontros mensais, 
+  trimestrais e uma revisão anual completa. Você nunca mais 
+  vai se sentir sozinho com seu dinheiro."
+  Ícone: calendário ou ciclo
+
+[CTA abaixo dos cards]
+Botão primário: "Faça seu diagnóstico gratuito →"
+Link: /diagnostico
+
+[Texto pequeno abaixo do botão]
+"Leva menos de 5 minutos"
+```
+
+### Especificações Visuais dos Cards V.I.D.A.
+
+- Fundo dos cards: semi-transparente, algo como `bg-white/5` ou `bg-white/10` sobre o fundo escuro.
+- A letra (V, I, D, A) deve ser grande e em destaque na cor verde primary, estilo display/bold, ~48-64px.
+- Título em branco, bold, ~20px.
+- Texto em branco com opacidade reduzida (`text-white/70`), ~14-16px.
+- Ícone posicionado no canto superior direito do card, cor verde com opacidade, ~24px.
+- Entre os cards, uma linha horizontal (desktop) ou vertical (mobile) com seta, criando a sensação de fluxo/jornada. Pode ser uma borda tracejada ou uma linha sólida fina na cor verde com opacidade.
+
+### Responsividade
+
+- **Desktop (md+):** 4 cards em grid horizontal (`grid-cols-4`), com linha conectora entre eles.
+- **Tablet (sm):** 2x2 grid.
+- **Mobile:** Stack vertical, cards empilhados com linha vertical entre eles.
+
+---
+
+## 4. ALTERAÇÃO 2 — REFORMULAÇÃO DA SEÇÃO DE SERVIÇOS
+
+### O que mudar
+
+Substituir os **6 cards atuais** da seção "Minhas Soluções" (id="services") por **5 cards** baseados nas 5 Áreas do Método V.I.D.A.
+
+### Novo conteúdo da seção
+
+```
+★ SERVIÇOS
+# As 5 Áreas da Sua Vida Financeira
+
+"Cada cliente é único, mas toda vida financeira saudável 
+precisa de equilíbrio nestas 5 dimensões."
+
+[5 cards — desktop: 3 + 2 centralizados / mobile: empilhados]
+```
+
+### Cards (substituem os 6 atuais)
+
+| # | Tag (verde, uppercase) | Título | Texto | Ícone sugerido |
+|---|----------------------|--------|-------|----------------|
+| 1 | LIQUIDEZ E RESERVA | Reserva de Emergência | Sua tranquilidade começa com dinheiro acessível. Estruturamos sua reserva com inteligência para que imprevistos não afetem seus planos. | Shield / Umbrella |
+| 2 | PROTEÇÃO PATRIMONIAL | Seguros Estratégicos | Seguros certos, na medida certa. Protegemos o que você levou anos para construir — vida, saúde e patrimônio. | Lock / Shield-check |
+| 3 | GESTÃO DE INVESTIMENTOS | Portfólios Personalizados | Alocação estratégica derivada do seu perfil real de risco. Diversificação inteligente com acompanhamento contínuo. | TrendingUp / BarChart |
+| 4 | APOSENTADORIA | Independência Financeira | PGBL, VGBL e estratégias de acumulação para que você viva dos seus investimentos — no seu tempo, do seu jeito. | Sunset / Target |
+| 5 | PLANEJAMENTO SUCESSÓRIO | Patrimônio Vira Legado | Holding, testamento, tributação e planejamento familiar. Seu patrimônio é transferido com eficiência — não com burocracia. | Users / GitBranch |
+
+### Layout dos cards
+
+- Mesmo estilo visual dos cards atuais (fundo branco, rounded, shadow).
+- **Desktop:** primeira linha com 3 cards, segunda linha com 2 cards centralizados.
+- **Mobile:** empilhados verticalmente.
+- Cada card deve ter: ícone no topo (dentro de círculo com fundo suave), tag verde, título bold, texto descritivo.
+
+---
+
+## 5. ALTERAÇÃO 3 — NOVAS PERGUNTAS NO FAQ
+
+### O que mudar
+
+Adicionar **2 novas perguntas** ao accordion do FAQ existente. Inserir como as **duas primeiras perguntas** (antes de "Qual é o perfil ideal...").
+
+### Novas perguntas
+
+**Pergunta 1:**
+```
+Pergunta: "O que é o Método V.I.D.A.?"
+Resposta: "O Método V.I.D.A. é minha metodologia proprietária de 
+consultoria financeira, desenvolvida ao longo de mais de 12 anos 
+de experiência. Ele cobre todo o ciclo do relacionamento com você 
+em 4 fases: Visão (diagnóstico inicial), Investimentos (reuniões 
+estratégicas), Diagnóstico (plano personalizado) e Acompanhamento 
+(12 reuniões por ano). O objetivo é que sua vida financeira seja 
+gerida de forma completa, cobrindo 5 áreas essenciais: liquidez, 
+proteção, investimentos, aposentadoria e sucessão."
+```
+
+**Pergunta 2:**
+```
+Pergunta: "Com que frequência terei acompanhamento?"
+Resposta: "No meu modelo de trabalho, você tem 12 pontos de 
+contato por ano: 8 reuniões mensais rápidas (30 minutos) para 
+check-in e atualizações, 3 reuniões trimestrais aprofundadas 
+(60 minutos) com análise de mercado e rebalanceamento, e 1 
+reunião anual completa (90 minutos) para revisão patrimonial 
+e planejamento do próximo ano. Além disso, tenho um protocolo 
+de comunicação proativa em dias de crise no mercado — eu ligo 
+para você antes que você precise me procurar."
+```
+
+---
+
+## 6. ALTERAÇÃO 4 — CORREÇÃO DA PÁGINA NEWSLETTER
+
+### Problema
+
+A rota `/newsletter` retorna **404 Page Not Found**. O link existe no menu de navegação principal.
+
+### Solução
+
+Criar a página `/newsletter` com a seguinte estrutura:
+
+```
+[Header: mesmo das páginas Calculadora e Materiais — 
+logo + "← Voltar ao site"]
+
+[Seção: fundo escuro #0A2A28]
+
+★ NEWSLETTER
+# Visão de Mercado
+## Semanalmente no seu e-mail.
+
+"Receba minha análise de mercado, insights estratégicos e 
+conteúdos que compartilho apenas com clientes e assinantes. 
+Sem spam. Sem enrolação. Apenas o que importa para quem leva 
+patrimônio a sério."
+
+[Ícones/badges de benefícios — 3 itens em linha]
+📊 Análise macro semanal
+💡 Insights de alocação
+🔒 Conteúdo exclusivo
+
+[Formulário — fundo branco, card centralizado]
+Título: "Assine gratuitamente"
+Subtexto: "Junte-se a mais de [X] investidores que já recebem."
+
+Campos:
+- Nome * (placeholder: "Seu nome")
+- E-mail * (placeholder: "seu@email.com")
+
+Botão: "Quero receber →" (verde primary, full-width)
+
+Texto legal: "Seus dados estão seguros. Você pode cancelar 
+a qualquer momento."
+
+[Footer simplificado: © 2026 Leonardo Sousa. Política de 
+Privacidade | Termos de Uso]
+```
+
+### Comportamento do formulário
+
+- Ao submeter: exibir mensagem de sucesso ("Inscrição confirmada! Verifique seu e-mail.").
+- Armazenar dados: nome, email, data/hora, origem="newsletter".
+- Se já houver integração com serviço de email (Mailchimp, ConvertKit, etc.), conectar. Caso contrário, armazenar localmente ou via Supabase (se o projeto usar).
+
+---
+
+## 7. ALTERAÇÃO 5 — CAPTURA DE EMAIL NAS CALCULADORAS
+
+### Problema
+
+As calculadoras (Simulador de Investimentos e Planejador de Aposentadoria) em `/calculadora` funcionam perfeitamente, mas **não capturam nenhum dado do visitante**. O resultado é exibido gratuitamente sem contrapartida.
+
+### Solução
+
+Adicionar um **gate de captura após o resultado**, sem bloquear o resultado principal (que continua visível). O gate oferece um benefício adicional em troca do email.
+
+### Implementação
+
+Após o card de resultado verde (que mostra "Patrimônio Estimado em X anos: R$ X"), adicionar um novo componente:
+
+```
+[Card — fundo branco, border verde, rounded-lg, shadow]
+
+📄 Receba este planejamento em PDF
+
+"Enviamos uma versão completa com gráfico de evolução 
+patrimonial, comparativo com CDI e recomendações 
+personalizadas."
+
+[Campos em linha (desktop) / empilhados (mobile)]
+- Nome (placeholder: "Seu nome")
+- E-mail (placeholder: "seu@email.com")
+
+[Botão] "Enviar para meu e-mail →" (verde primary)
+
+[Texto pequeno] "Seus dados estão seguros. Não enviamos spam."
+```
+
+### Comportamento
+
+- O resultado principal da calculadora **continua visível** (não bloquear).
+- O formulário é um **upsell**: oferece a versão PDF com informações extras.
+- Ao submeter: exibir confirmação ("Enviado! Verifique seu e-mail.").
+- Armazenar: nome, email, dados da simulação (valor inicial, aporte, prazo, rentabilidade, resultado), data/hora, origem="calculadora-investimentos" ou "calculadora-aposentadoria".
+
+### Adicional: Nova aba na calculadora
+
+Adicionar uma **terceira aba** ao seletor existente (que hoje tem "Simulador de Investimentos" e "Planejador de Aposentadoria"):
+
+```
+Aba 3: "🔄 CDI vs. Alocação Estratégica"
+```
+
+**Campos:**
+- Patrimônio atual (R$)
+- Há quanto tempo investe (slider: 1-20 anos)
+
+**Resultado:**
+Mostrar dois cenários lado a lado:
+
+| | Tudo em CDI | Alocação Estratégica |
+|---|---|---|
+| Rentabilidade média a.a. | 11% | 14% |
+| Patrimônio estimado hoje | R$ X | R$ Y |
+| **Diferença** | | **R$ Z a mais** |
+
+**Disclaimer:** "Simulação ilustrativa baseada em médias históricas. Rentabilidade passada não garante resultados futuros."
+
+**Nota técnica:** Para o cálculo da "Alocação Estratégica", usar 14% a.a. como proxy (média ponderada considerando renda fixa + variável + internacional). Para o CDI, usar 11% a.a. como proxy. Estes valores podem ser ajustados posteriormente.
+
+---
+
+## 8. NOVA PÁGINA 1 — DIAGNÓSTICO V.I.D.A. (FERRAMENTA INTERATIVA)
+
+### Rota: `/diagnostico`
+
+### Conceito
+
+Uma versão pública e simplificada do questionário Pré-IPS (12 blocos), reduzida para **15 perguntas distribuídas nas 5 áreas**. O visitante responde, recebe um **Score de Saúde Financeira de 0 a 100** com classificação, e para ver o resultado detalhado por área precisa informar nome, email e telefone.
+
+### Layout da página
+
+```
+[Header: logo + "← Voltar ao site"]
+
+[Hero: fundo escuro]
+★ DIAGNÓSTICO GRATUITO
+# Descubra a Saúde da Sua Vida Financeira
+"Responda 15 perguntas e receba um score personalizado 
+baseado nas 5 áreas essenciais do planejamento financeiro."
+
+⏱️ Leva menos de 5 minutos
+🔒 Seus dados estão protegidos
+
+[Área do questionário: fundo branco]
+```
+
+### Estrutura do questionário
+
+**Formato:** Wizard multi-step com barra de progresso no topo. Uma pergunta por tela (mobile-friendly). Navegação com botões "Anterior" e "Próxima".
+
+**Barra de progresso:** Dividida em 5 segmentos coloridos representando as 5 áreas. Cada segmento se preenche conforme o usuário avança.
+
+### As 15 Perguntas
+
+**ÁREA 1 — LIQUIDEZ (3 perguntas)**
+
+```
+Pergunta 1:
+"Você tem uma reserva de emergência?"
+( ) Não tenho reserva de emergência → 0 pts
+( ) Tenho, mas cobre menos de 3 meses de despesas → 5 pts
+( ) Tenho, cobre de 3 a 6 meses → 15 pts
+( ) Tenho, cobre mais de 6 meses → 20 pts
+
+Pergunta 2:
+"Onde está sua reserva de emergência?"
+( ) Não tenho reserva → 0 pts
+( ) Poupança → 3 pts
+( ) CDB de liquidez diária ou Tesouro Selic → 5 pts
+( ) Conta corrente → 1 pt
+
+Pergunta 3:
+"Se você perdesse sua renda hoje, por quantos meses 
+conseguiria manter seu padrão de vida?"
+( ) Menos de 1 mês → 0 pts
+( ) 1 a 3 meses → 3 pts
+( ) 3 a 6 meses → 7 pts
+( ) 6 a 12 meses → 10 pts
+( ) Mais de 12 meses → 15 pts
+```
+
+**ÁREA 2 — PROTEÇÃO (3 perguntas)**
+
+```
+Pergunta 4:
+"Você tem seguro de vida?"
+( ) Não → 0 pts
+( ) Sim, fornecido pela empresa → 5 pts
+( ) Sim, contratei por conta própria → 10 pts
+( ) Sim, com cobertura revisada nos últimos 2 anos → 15 pts
+
+Pergunta 5:
+"Você tem plano de saúde?"
+( ) Não → 0 pts
+( ) Sim, básico → 5 pts
+( ) Sim, com boa cobertura → 10 pts
+
+Pergunta 6:
+"Seu patrimônio (imóveis, veículos) está segurado?"
+( ) Não tenho seguros patrimoniais → 0 pts
+( ) Parcialmente (só o carro, por exemplo) → 5 pts
+( ) Sim, tudo segurado e revisado → 10 pts
+```
+
+**ÁREA 3 — INVESTIMENTOS (3 perguntas)**
+
+```
+Pergunta 7:
+"Como estão seus investimentos hoje?"
+( ) Não tenho investimentos → 0 pts
+( ) Tenho, mas só em poupança/CDB → 3 pts
+( ) Tenho investimentos diversificados no Brasil → 10 pts
+( ) Tenho investimentos diversificados no Brasil e exterior → 15 pts
+
+Pergunta 8:
+"Você sabe qual é seu perfil de investidor?"
+( ) Não sei / nunca fiz o teste → 0 pts
+( ) Fiz o teste do banco, mas não lembro → 3 pts
+( ) Sei meu perfil e invisto de acordo → 10 pts
+
+Pergunta 9:
+"Com que frequência você revisa sua carteira de investimentos?"
+( ) Nunca revisei → 0 pts
+( ) Uma vez por ano ou menos → 3 pts
+( ) A cada trimestre → 7 pts
+( ) Mensalmente com um profissional → 10 pts
+```
+
+**ÁREA 4 — APOSENTADORIA (3 perguntas)**
+
+```
+Pergunta 10:
+"Você tem previdência privada (PGBL ou VGBL)?"
+( ) Não → 0 pts
+( ) Sim, mas não sei os detalhes → 3 pts
+( ) Sim, e sei que está alinhada com meu perfil → 10 pts
+
+Pergunta 11:
+"Você já calculou quanto precisa acumular para se aposentar?"
+( ) Nunca pensei nisso → 0 pts
+( ) Tenho uma ideia vaga → 3 pts
+( ) Sim, tenho um número-alvo definido → 10 pts
+
+Pergunta 12:
+"Qual sua principal estratégia para aposentadoria?"
+( ) Estou contando com o INSS → 0 pts
+( ) Tenho imóveis para renda → 5 pts
+( ) Tenho investimentos específicos para isso → 10 pts
+( ) Tenho um plano completo com previdência + investimentos → 15 pts
+```
+
+**ÁREA 5 — SUCESSÃO (3 perguntas)**
+
+```
+Pergunta 13:
+"Você tem testamento ou planejamento sucessório?"
+( ) Não → 0 pts
+( ) Estou pensando em fazer → 3 pts
+( ) Sim, tenho testamento → 7 pts
+( ) Sim, tenho holding/testamento/planejamento completo → 15 pts
+
+Pergunta 14:
+"Seus herdeiros sabem da sua situação patrimonial?"
+( ) Não, ninguém sabe dos detalhes → 0 pts
+( ) Parcialmente → 5 pts
+( ) Sim, está tudo documentado e compartilhado → 10 pts
+
+Pergunta 15:
+"Você já pensou na tributação sobre a transferência 
+do seu patrimônio?"
+( ) Nunca pensei nisso → 0 pts
+( ) Sei que existe ITCMD, mas não planejei → 3 pts
+( ) Sim, tenho estratégia para minimizar impostos → 10 pts
+```
+
+### Cálculo do Score
+
+**Score máximo possível:** Somar o valor máximo de cada pergunta:
+- Liquidez: 20 + 5 + 15 = 40 pts max
+- Proteção: 15 + 10 + 10 = 35 pts max
+- Investimentos: 15 + 10 + 10 = 35 pts max
+- Aposentadoria: 10 + 10 + 15 = 35 pts max
+- Sucessão: 15 + 10 + 10 = 35 pts max
+- **Total máximo: 180 pts**
+
+**Normalizar para 0-100:** `Score = (pontos_obtidos / 180) * 100`, arredondado.
+
+**Score por área (0-100 cada):** Mesma lógica, normalizado pelo máximo da área.
+
+### Classificação do Score Geral
+
+| Score | Classificação | Cor | Emoji |
+|-------|--------------|-----|-------|
+| 0-25 | Crítico | Vermelho (#EF4444) | 🔴 |
+| 26-45 | Preocupante | Laranja (#F59E0B) | 🟠 |
+| 46-65 | Moderado | Amarelo (#EAB308) | 🟡 |
+| 66-85 | Saudável | Verde claro (#22C55E) | 🟢 |
+| 86-100 | Excelente | Verde (#10B981) | ✅ |
+
+### Tela de Resultado — Parte 1 (visível sem cadastro)
+
+```
+[Fundo escuro]
+
+"Sua Saúde Financeira"
+
+[Score grande, centralizado, estilo gauge/medidor circular]
+72/100
+Classificação: Saudável 🟢
+
+[5 barras horizontais — uma por área — mostrando o score parcial]
+Liquidez:        ████████░░  78/100
+Proteção:        █████░░░░░  50/100
+Investimentos:   ████████░░  80/100
+Aposentadoria:   ██████░░░░  60/100
+Sucessão:        ████████░░  75/100
+```
+
+### Tela de Resultado — Parte 2 (gate de captura)
+
+Abaixo do score visível, a área de detalhamento fica **desfocada/borrada (blur)** com um overlay de captura:
+
+```
+[Área borrada com overlay semi-transparente]
+
+🔓 Desbloqueie seu diagnóstico completo
+
+"Veja recomendações personalizadas para cada uma das 5 áreas 
+e descubra exatamente o que fazer para melhorar seu score."
+
+[Formulário]
+- Nome * (placeholder: "Seu nome completo")
+- E-mail * (placeholder: "seu@email.com")  
+- WhatsApp (placeholder: "(00) 00000-0000") [opcional, 
+  mas indicar "para receber o PDF"]
+
+[Botão] "Ver meu diagnóstico completo →" (verde primary, 
+full-width)
+
+[Texto] "Seus dados estão seguros. Não enviamos spam."
+```
+
+### Tela de Resultado — Parte 3 (após cadastro, conteúdo desbloqueado)
+
+Para cada área, mostrar:
+
+```
+[Card por área]
+
+Liquidez — 78/100 🟢
+
+O que está bom:
+✅ Você tem reserva de emergência cobrindo mais de 6 meses.
+✅ Sua reserva está bem alocada (CDB liquidez diária).
+
+O que pode melhorar:
+⚠️ Considere diversificar a reserva entre 2-3 instituições 
+   para proteção do FGC.
+
+[Repetir para cada área]
+```
+
+Ao final de todas as áreas:
+
+```
+[CTA final — card destacado com fundo verde]
+
+"Quer transformar este diagnóstico em um plano de ação?"
+
+"Agende uma reunião confidencial e comigo e vamos 
+construir juntos a estratégia para sua vida financeira."
+
+[Botão] "Agendar minha reunião →" (branco sobre verde)
+
+[Texto] "Agenda limitada: apenas 5 novos clientes por trimestre"
+```
+
+### Dados armazenados
+
+Para cada diagnóstico completo, salvar:
+- nome, email, whatsapp
+- respostas individuais (pergunta_1 a pergunta_15)
+- score por área (5 valores)
+- score geral
+- classificação
+- data/hora
+- origem = "diagnostico-vida"
+
+### Lógica das recomendações por área
+
+As recomendações exibidas após o cadastro devem ser **dinâmicas**, baseadas nas respostas. Seguem as regras:
+
+**LIQUIDEZ:**
+- Se pergunta 1 = "Não tenho" → "Prioridade máxima: construir reserva de emergência equivalente a 6-12 meses de despesas."
+- Se pergunta 2 = "Poupança" → "Sua reserva rende abaixo da inflação. Migrar para CDB de liquidez diária ou Tesouro Selic pode dobrar o rendimento sem perder acesso."
+- Se pergunta 2 = "Conta corrente" → "Dinheiro parado em conta corrente perde valor todo dia. Considere aplicar em CDB liquidez diária — o dinheiro continua acessível, mas rende."
+- Se pergunta 3 >= "6 a 12 meses" → "✅ Excelente cobertura de liquidez."
+
+**PROTEÇÃO:**
+- Se pergunta 4 = "Não" → "Sem seguro de vida, sua família fica desprotegida em caso de imprevistos. Este é um gap crítico."
+- Se pergunta 4 = "fornecido pela empresa" → "Seguro corporativo é limitado e você perde ao sair da empresa. Considere uma apólice individual complementar."
+- Se pergunta 5 = "Não" → "A ausência de plano de saúde é um risco financeiro relevante. Uma emergência médica pode comprometer meses de economia."
+- Se pergunta 6 = "Não" → "Imóveis e veículos sem seguro representam risco patrimonial significativo."
+
+**INVESTIMENTOS:**
+- Se pergunta 7 = "Não tenho" ou "só poupança/CDB" → "Seus recursos estão concentrados em aplicações de baixo rendimento. Diversificação é essencial para crescimento real do patrimônio."
+- Se pergunta 7 = "diversificados Brasil e exterior" → "✅ Boa diversificação geográfica."
+- Se pergunta 8 = "Não sei" → "Investir sem conhecer seu perfil de risco é como dirigir sem GPS. Faça uma análise de perfil antes de tomar decisões."
+- Se pergunta 9 = "Nunca revisei" → "Carteira sem revisão tende a ficar desbalanceada com o tempo. Rebalanceamento periódico é fundamental."
+
+**APOSENTADORIA:**
+- Se pergunta 10 = "Não" → "Previdência privada oferece benefícios fiscais relevantes (até 12% de dedução no IR via PGBL). Vale avaliar."
+- Se pergunta 11 = "Nunca pensei" → "Sem um número-alvo, é impossível saber se você está no caminho certo. Calcular o patrimônio necessário é o primeiro passo."
+- Se pergunta 12 = "contando com INSS" → "O INSS sozinho provavelmente não manterá seu padrão de vida. Diversificar as fontes de renda na aposentadoria é essencial."
+
+**SUCESSÃO:**
+- Se pergunta 13 = "Não" → "Sem planejamento sucessório, o ITCMD pode consumir de 4% a 8% do patrimônio, além de meses de inventário judicial."
+- Se pergunta 14 = "ninguém sabe" → "Se algo acontecer, seus herdeiros podem ter dificuldade para localizar e acessar seus bens. Documentação mínima é essencial."
+- Se pergunta 15 = "Nunca pensei" → "O ITCMD varia de 4% a 8% dependendo do estado e há propostas para aumentar. Planejamento antecipado pode gerar economia significativa."
+
+**Regra geral:** Se o score da área for >= 80, adicionar no início: "✅ Esta área está bem cuidada. Veja o que pode ser refinado:" antes das recomendações específicas.
+
+---
+
+## 9. NOVA PÁGINA 2 — QUIZ "PERFIL DE INVESTIDOR"
+
+### Rota: `/quiz-perfil`
+
+### Conceito
+
+Quiz interativo de 10 perguntas que determina o perfil de investidor do visitante (Conservador a Arrojado) e mostra a alocação recomendada por classe de ativo. Gate de captura antes da alocação detalhada.
+
+### Layout
+
+```
+[Header: logo + "← Voltar ao site"]
+
+[Hero: fundo escuro]
+★ QUIZ GRATUITO
+# Qual é o Seu Perfil de Investidor?
+"Descubra em 3 minutos como seus investimentos deveriam 
+estar distribuídos — baseado no seu momento de vida, 
+seus objetivos e sua tolerância a risco."
+
+⏱️ 10 perguntas, 3 minutos
+📊 Resultado com alocação personalizada
+
+[Botão] "Começar o quiz →"
+```
+
+### As 10 Perguntas (baseadas nas 5 dimensões do Pré-IPS)
+
+**DIMENSÃO 1 — Tolerância a Perdas (peso 30%)**
+
+```
+Pergunta 1:
+"Se seus investimentos caíssem 20% em um mês, o que você faria?"
+( ) Venderia tudo imediatamente → 1 pt
+( ) Venderia parte para reduzir o risco → 2 pts
+( ) Não faria nada, esperaria recuperar → 3 pts
+( ) Compraria mais, aproveitando o preço baixo → 4 pts
+
+Pergunta 2:
+"Qual frase mais combina com você?"
+( ) Prefiro ganhar pouco mas nunca perder → 1 pt
+( ) Aceito pequenas oscilações por um retorno melhor → 2 pts
+( ) Aceito oscilações relevantes para buscar retornos altos → 3 pts
+( ) Estou disposto a grandes oscilações por máximo retorno → 4 pts
+```
+
+**DIMENSÃO 2 — Horizonte de Investimento (peso 25%)**
+
+```
+Pergunta 3:
+"Quando você pretende usar a maior parte desse dinheiro?"
+( ) Em menos de 2 anos → 1 pt
+( ) Entre 2 e 5 anos → 2 pts
+( ) Entre 5 e 10 anos → 3 pts
+( ) Mais de 10 anos → 4 pts
+
+Pergunta 4:
+"Qual sua idade?"
+( ) Mais de 60 anos → 1 pt
+( ) 46-60 anos → 2 pts
+( ) 31-45 anos → 3 pts
+( ) Até 30 anos → 4 pts
+```
+
+**DIMENSÃO 3 — Necessidade de Liquidez (peso 20%)**
+
+```
+Pergunta 5:
+"Qual porcentagem do seu patrimônio você pode precisar 
+acessar nos próximos 12 meses?"
+( ) Mais de 50% → 1 pt
+( ) Entre 25% e 50% → 2 pts
+( ) Entre 10% e 25% → 3 pts
+( ) Menos de 10% → 4 pts
+
+Pergunta 6:
+"Sua renda mensal cobre suas despesas com folga?"
+( ) Não, frequentemente falta → 1 pt
+( ) Cobre, mas sem sobra → 2 pts
+( ) Sobra um pouco todo mês → 3 pts
+( ) Sobra bastante, consigo poupar mais de 20% → 4 pts
+```
+
+**DIMENSÃO 4 — Experiência com Investimentos (peso 15%)**
+
+```
+Pergunta 7:
+"Há quanto tempo você investe?"
+( ) Nunca investi além da poupança → 1 pt
+( ) Menos de 2 anos → 2 pts
+( ) 2 a 5 anos → 3 pts
+( ) Mais de 5 anos → 4 pts
+
+Pergunta 8:
+"Quais desses produtos você já investiu? (marque o mais avançado)"
+( ) Apenas poupança/CDB → 1 pt
+( ) Fundos de investimento ou Tesouro Direto → 2 pts
+( ) Ações, FIIs ou ETFs → 3 pts
+( ) Investimentos internacionais, derivativos ou alternativos → 4 pts
+```
+
+**DIMENSÃO 5 — Estabilidade de Renda (peso 10%)**
+
+```
+Pergunta 9:
+"Qual a principal fonte da sua renda?"
+( ) Autônomo/informal, renda variável → 1 pt
+( ) Empresário com faturamento oscilante → 2 pts
+( ) CLT ou servidor público → 3 pts
+( ) Renda diversificada (CLT + aluguéis + investimentos) → 4 pts
+
+Pergunta 10:
+"Como você descreveria a previsibilidade da sua renda 
+nos próximos 2 anos?"
+( ) Muito incerta → 1 pt
+( ) Razoavelmente incerta → 2 pts
+( ) Razoavelmente previsível → 3 pts
+( ) Muito previsível e estável → 4 pts
+```
+
+### Cálculo do Perfil
+
+**Score ponderado (0-100):**
+
+```
+score_bruto = (
+  media_dim1 * 0.30 +
+  media_dim2 * 0.25 +
+  media_dim3 * 0.20 +
+  media_dim4 * 0.15 +
+  media_dim5 * 0.10
+)
+
+Onde media_dimN = média dos pontos das perguntas da dimensão / 4 (max possível por pergunta)
+
+score_final = score_bruto * 100
+```
+
+**Perfis:**
+
+| Score | Perfil | Cor |
+|-------|--------|-----|
+| 0-25 | Conservador | Azul (#3B82F6) |
+| 26-45 | Moderado-Conservador | Azul claro (#06B6D4) |
+| 46-60 | Moderado | Amarelo (#EAB308) |
+| 61-75 | Moderado-Arrojado | Laranja (#F59E0B) |
+| 76-100 | Arrojado | Vermelho (#EF4444) |
+
+### Tela de resultado — Parte 1 (visível)
+
+```
+"Seu perfil de investidor é:"
+
+[Badge grande com cor do perfil]
+MODERADO-ARROJADO
+Score: 68/100
+
+"Você tem boa tolerância a risco e horizonte de longo prazo. 
+Pode se beneficiar de uma alocação diversificada com exposição 
+relevante a renda variável e mercado internacional."
+```
+
+### Tela de resultado — Parte 2 (gate de captura)
+
+```
+[Área borrada com overlay]
+
+📊 Veja sua alocação recomendada por classe de ativo
+
+"Descubra exatamente como distribuir seus investimentos 
+entre renda fixa, ações, fundos, internacional e alternativos."
+
+[Formulário: Nome + Email]
+[Botão] "Ver minha alocação →"
+```
+
+### Tela de resultado — Parte 3 (após cadastro)
+
+Mostrar a **alocação por classe de ativo** usando os templates do Método V.I.D.A.:
+
+| Classe | Conservador | Mod-Cons | Moderado | Mod-Arroj | Arrojado |
+|--------|------------|----------|----------|-----------|----------|
+| Liquidez | 15% | 10% | 5% | 5% | 5% |
+| Renda Fixa | 60% | 50% | 35% | 25% | 15% |
+| Fundos | 15% | 20% | 25% | 25% | 20% |
+| Renda Variável | 5% | 10% | 20% | 25% | 30% |
+| Internacional | 5% | 10% | 10% | 15% | 20% |
+| Alternativos | 0% | 0% | 5% | 5% | 10% |
+
+**Exibição visual:** Gráfico de pizza/donut com as porcentagens do perfil do usuário. Abaixo, listagem em cards com cada classe, sua porcentagem e uma breve descrição.
+
+```
+[CTA final]
+"Este é o ponto de partida. A alocação ideal depende 
+de fatores que só uma análise personalizada pode revelar."
+
+[Botão] "Agendar minha análise personalizada →"
+```
+
+### Dados armazenados
+
+- nome, email
+- respostas (pergunta_1 a pergunta_10)
+- score por dimensão (5 valores)
+- score geral
+- perfil resultante
+- data/hora
+- origem = "quiz-perfil"
+
+---
+
+## 10. NOVA PÁGINA 3 — BIBLIOTECA DE MATERIAIS GRATUITOS
+
+### Rota: `/materiais` (substituir a página atual)
+
+### Conceito
+
+A página atual de `/materiais` tem apenas 1 lead magnet ("7 Erros que Destroem o Patrimônio de Alta Renda"). Transformar em uma **biblioteca/vitrine** que exibe múltiplos materiais, cada um com seu próprio card e formulário de download.
+
+### Layout
+
+```
+[Header: logo + "← Voltar ao site"]
+
+[Hero: fundo escuro]
+★ MATERIAIS GRATUITOS
+# Biblioteca de Conteúdos Estratégicos
+"Materiais exclusivos para quem leva patrimônio a sério. 
+Sem enrolação — apenas estratégias aplicáveis."
+
+[Grid de cards — 3 colunas desktop, 2 tablet, 1 mobile]
+```
+
+### Cards dos materiais
+
+Cada card segue esta estrutura:
+
+```
+[Card: fundo branco, rounded-lg, shadow, hover:shadow-md]
+
+[Tag de categoria — cor da área V.I.D.A. correspondente]
+Ex: "LIQUIDEZ" ou "PROTEÇÃO" ou "GERAL"
+
+[Ícone do tipo de material]
+📄 PDF  |  📊 Planilha  |  📧 Mini-curso
+
+[Título do material — bold, 18-20px]
+
+[Descrição curta — 2-3 linhas, text-muted]
+
+[Botão] "Baixar gratuitamente →" (outline verde)
+```
+
+### Materiais a exibir (ordenados por prioridade)
+
+| # | Tag | Tipo | Título | Descrição |
+|---|-----|------|--------|-----------|
+| 1 | GERAL | 📄 PDF | 7 Erros que Destroem o Patrimônio de Alta Renda | Descubra os erros mais comuns que empresários e profissionais de alta renda cometem — e como evitá-los. *(já existe)* |
+| 2 | GERAL | 📄 PDF | Checklist: As 5 Áreas da Sua Vida Financeira | Um checklist prático para avaliar rapidamente se sua vida financeira está equilibrada nas 5 dimensões essenciais. |
+| 3 | LIQUIDEZ | 📄 PDF | Como Montar Sua Reserva de Emergência em 90 Dias | Guia passo a passo para construir sua reserva, com recomendações de onde alocar e quanto guardar. |
+| 4 | INVESTIMENTOS | 📊 Planilha | Raio-X dos Seus Investimentos | Planilha para mapear todos os seus ativos, calcular concentração por classe e identificar gaps na alocação. |
+| 5 | APOSENTADORIA | 📄 PDF | PGBL vs. VGBL — Qual Escolher e Quanto Investir | Guia definitivo sobre previdência privada: quando cada tipo faz sentido, limites de dedução e estratégias de aporte. |
+| 6 | PROTEÇÃO | 📄 PDF | Blindagem Patrimonial — O Que Seu Corretor Não Te Conta | Como proteger patrimônio com seguros estratégicos, sem pagar por coberturas desnecessárias. |
+| 7 | SUCESSÃO | 📄 PDF | Planejamento Sucessório para Famílias | Holding, testamento, ITCMD e doação em vida. O guia essencial para quem quer transformar patrimônio em legado. |
+
+### Comportamento ao clicar "Baixar gratuitamente"
+
+Abrir um **modal** (não redirecionar para outra página) com:
+
+```
+[Modal — overlay escuro, card branco centralizado]
+
+[Título do material]
+[Descrição]
+
+[Formulário]
+- Nome *
+- E-mail *
+
+[Botão] "Quero receber o guia →" (verde, full-width)
+
+[Texto] "Seus dados estão seguros. Não enviamos spam."
+```
+
+Ao submeter: fechar modal, exibir toast de sucesso ("Material enviado para seu e-mail!").
+
+Armazenar: nome, email, material_id, data/hora, origem="materiais-[slug-do-material]".
+
+**Nota:** Os PDFs dos materiais 2-7 ainda serão produzidos. Por enquanto, criar a estrutura da página e dos cards. Os materiais que ainda não existem devem exibir o card normalmente, mas ao clicar, o formulário pode ter um texto adicional: "Este material está sendo finalizado. Você receberá no seu e-mail assim que estiver pronto."
+
+---
+
+## 11. ATUALIZAÇÃO DA NAVEGAÇÃO
+
+### Menu principal (header da home)
+
+Atualizar os itens de navegação:
+
+```
+Logo: Leonardo Sousa
+
+Links:
+- Início (âncora #hero)
+- Sobre (âncora #about) 
+- Método V.I.D.A. (âncora #metodo — nova seção)
+- Serviços (âncora #services)
+- Calculadora (/calculadora)
+
+Botões:
+- [Outline] Materiais Gratuitos → /materiais
+- [Outline] Diagnóstico Gratuito → /diagnostico ← NOVO
+- [Solid] Agendar Reunião → link externo/WhatsApp
+```
+
+**Nota:** O item "Newsletter" sai do menu principal. O acesso à newsletter passa a ser via footer e via CTAs dentro dos materiais/diagnóstico.
+
+### Footer
+
+Atualizar a seção "NAVEGAÇÃO" do footer:
+
+```
+NAVEGAÇÃO          FERRAMENTAS         LEGAL
+Início             Diagnóstico V.I.D.A. Política de Privacidade
+Sobre              Quiz de Perfil       Termos de Uso
+Método V.I.D.A.    Calculadora          Gerenciar Cookies
+Serviços           Newsletter
+Materiais
+```
+
+---
+
+## 12. MAPA DE ROTAS FINAL
+
+| Rota | Status | Descrição |
+|------|--------|-----------|
+| `/` | Existente — atualizar | Home com nova seção V.I.D.A. + serviços reformulados + FAQ atualizado + navegação |
+| `/calculadora` | Existente — atualizar | Adicionar captura de email + nova aba CDI vs. Alocação |
+| `/materiais` | Existente — reformular | Biblioteca de materiais (substituir página do e-book único) |
+| `/diagnostico` | **NOVA** | Diagnóstico V.I.D.A. — ferramenta interativa de 15 perguntas |
+| `/quiz-perfil` | **NOVA** | Quiz de Perfil de Investidor — 10 perguntas |
+| `/newsletter` | **NOVA** | Landing page de newsletter (corrigir 404) |
+
+---
+
+## OBSERVAÇÕES FINAIS PARA IMPLEMENTAÇÃO
+
+1. **Armazenamento de dados:** Todos os formulários de captura (diagnóstico, quiz, materiais, newsletter, calculadora) devem salvar os dados em uma estrutura persistente. Se o projeto já usa Supabase, criar tabelas específicas. Caso contrário, ao menos salvar em localStorage ou em um JSON acessível.
+
+2. **Ordem de implementação sugerida:**
+   - Primeiro: Seção V.I.D.A. na home + reformulação serviços + FAQ (alterações na home)
+   - Segundo: Correção Newsletter + captura nas calculadoras (quick wins)
+   - Terceiro: Página de Diagnóstico V.I.D.A. (feature principal)
+   - Quarto: Quiz de Perfil + Biblioteca de Materiais
+   - Quinto: Atualização da navegação (quando todas as páginas existirem)
+
+3. **Não alterar:** Seções de Hero, Sobre/Jornada, Diferenciais, Depoimentos, "Quem confia" e CTA final. Estas seções estão bem resolvidas e não precisam de mudança.
+
+4. **Performance:** As novas páginas (diagnóstico e quiz) envolvem lógica de cálculo. Manter o cálculo no client-side (JavaScript/React state) — não há necessidade de backend para isso.
+
+5. **WhatsApp:** O botão flutuante do WhatsApp no canto inferior direito deve ser mantido em todas as novas páginas.
+
+---
+
+*PRD v1.0 — Leonardo Sousa | Método V.I.D.A. — 05/02/2026*

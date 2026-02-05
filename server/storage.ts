@@ -2,12 +2,24 @@ import {
   users, 
   schedulingLeads, 
   materialLeads,
+  newsletterLeads,
+  calculatorLeads,
+  diagnosticoLeads,
+  quizLeads,
   type User, 
   type InsertUser,
   type SchedulingLead,
   type InsertSchedulingLead,
   type MaterialLead,
-  type InsertMaterialLead
+  type InsertMaterialLead,
+  type NewsletterLead,
+  type InsertNewsletterLead,
+  type CalculatorLead,
+  type InsertCalculatorLead,
+  type DiagnosticoLead,
+  type InsertDiagnosticoLead,
+  type QuizLead,
+  type InsertQuizLead
 } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
@@ -20,6 +32,10 @@ export interface IStorage {
   getSchedulingLeads(): Promise<SchedulingLead[]>;
   createMaterialLead(lead: InsertMaterialLead): Promise<MaterialLead>;
   getMaterialLeads(): Promise<MaterialLead[]>;
+  createNewsletterLead(lead: InsertNewsletterLead): Promise<NewsletterLead>;
+  createCalculatorLead(lead: InsertCalculatorLead): Promise<CalculatorLead>;
+  createDiagnosticoLead(lead: InsertDiagnosticoLead): Promise<DiagnosticoLead>;
+  createQuizLead(lead: InsertQuizLead): Promise<QuizLead>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -63,6 +79,38 @@ export class DatabaseStorage implements IStorage {
 
   async getMaterialLeads(): Promise<MaterialLead[]> {
     return await db.select().from(materialLeads);
+  }
+
+  async createNewsletterLead(lead: InsertNewsletterLead): Promise<NewsletterLead> {
+    const [newLead] = await db
+      .insert(newsletterLeads)
+      .values(lead)
+      .returning();
+    return newLead;
+  }
+
+  async createCalculatorLead(lead: InsertCalculatorLead): Promise<CalculatorLead> {
+    const [newLead] = await db
+      .insert(calculatorLeads)
+      .values(lead)
+      .returning();
+    return newLead;
+  }
+
+  async createDiagnosticoLead(lead: InsertDiagnosticoLead): Promise<DiagnosticoLead> {
+    const [newLead] = await db
+      .insert(diagnosticoLeads)
+      .values(lead)
+      .returning();
+    return newLead;
+  }
+
+  async createQuizLead(lead: InsertQuizLead): Promise<QuizLead> {
+    const [newLead] = await db
+      .insert(quizLeads)
+      .values(lead)
+      .returning();
+    return newLead;
   }
 }
 

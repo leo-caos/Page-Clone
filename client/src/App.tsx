@@ -13,6 +13,9 @@ import About from "@/pages/about";
 import Services from "@/pages/services";
 import Calculator from "@/pages/calculator";
 import Blog from "@/pages/blog";
+import Newsletter from "@/pages/newsletter";
+import Diagnostico from "@/pages/diagnostico";
+import QuizPerfil from "@/pages/quiz-perfil";
 
 function Router() {
   return (
@@ -25,6 +28,9 @@ function Router() {
       <Route path="/materiais" component={Materials} />
       <Route path="/privacidade" component={Privacy} />
       <Route path="/termos" component={Terms} />
+      <Route path="/newsletter" component={Newsletter} />
+      <Route path="/diagnostico" component={Diagnostico} />
+      <Route path="/quiz-perfil" component={QuizPerfil} />
       <Route component={NotFound} />
     </Switch>
   );

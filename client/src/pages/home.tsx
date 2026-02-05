@@ -19,7 +19,17 @@ import {
   Scale,
   BookOpen,
   MapPin,
-  Quote
+  Quote,
+  Eye,
+  Handshake,
+  ClipboardCheck,
+  Calendar,
+  Shield,
+  TrendingUp,
+  Sunset,
+  GitBranch,
+  Lock,
+  Umbrella
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -89,24 +99,29 @@ export default function Home() {
             <div className="font-bold text-2xl tracking-tighter font-sans italic text-primary">Leonardo Sousa</div>
           </div>
 
-          <div className="hidden md:flex items-center gap-10 text-sm font-medium">
+          <div className="hidden md:flex items-center gap-8 text-sm font-medium">
             <a href="#" data-testid="link-nav-inicio" className="text-gray-300 hover:text-white transition-colors">Início</a>
-            <Link href="/sobre"><span data-testid="link-nav-sobre" className="text-gray-300 hover:text-white transition-colors cursor-pointer">Sobre</span></Link>
-            <Link href="/servicos"><span data-testid="link-nav-servicos" className="text-gray-300 hover:text-white transition-colors cursor-pointer">Serviços</span></Link>
+            <a href="#about" data-testid="link-nav-sobre" className="text-gray-300 hover:text-white transition-colors">Sobre</a>
+            <a href="#metodo" data-testid="link-nav-metodo" className="text-gray-300 hover:text-white transition-colors">Método V.I.D.A.</a>
+            <a href="#services" data-testid="link-nav-servicos" className="text-gray-300 hover:text-white transition-colors">Serviços</a>
             <Link href="/calculadora"><span data-testid="link-nav-calculadora" className="text-gray-300 hover:text-white transition-colors cursor-pointer">Calculadora</span></Link>
-            <a href="https://leonardodesousa.substack.com/" target="_blank" rel="noopener noreferrer" data-testid="link-nav-newsletter" className="text-gray-300 hover:text-white transition-colors">Newsletter</a>
           </div>
 
           <div className="hidden md:flex items-center gap-3">
             <Link href="/materiais">
-              <Button data-testid="button-nav-materiais" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white rounded-md px-5 py-2 h-auto text-sm font-medium bg-transparent">
+              <Button data-testid="button-nav-materiais" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white rounded-md px-4 py-2 h-auto text-sm font-medium bg-transparent">
                 Materiais Gratuitos
+              </Button>
+            </Link>
+            <Link href="/diagnostico">
+              <Button data-testid="button-nav-diagnostico" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white rounded-md px-4 py-2 h-auto text-sm font-medium bg-transparent">
+                Diagnóstico Gratuito
               </Button>
             </Link>
             <Button 
               data-testid="button-nav-agendar"
               onClick={() => setIsSchedulingModalOpen(true)}
-              className="bg-primary hover:bg-primary/90 text-white rounded-md px-5 py-2 h-auto text-sm font-medium"
+              className="bg-primary hover:bg-primary/90 text-white rounded-md px-4 py-2 h-auto text-sm font-medium"
             >
               Agendar Reunião
             </Button>
@@ -135,24 +150,30 @@ export default function Home() {
               >
                 Início
               </a>
-              <Link href="/sobre">
-                <span 
-                  data-testid="link-mobile-sobre"
-                  className="text-gray-300 hover:text-white transition-colors py-2 block"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  Sobre
-                </span>
-              </Link>
-              <Link href="/servicos">
-                <span 
-                  data-testid="link-mobile-servicos"
-                  className="text-gray-300 hover:text-white transition-colors py-2 block"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  Serviços
-                </span>
-              </Link>
+              <a 
+                href="#about"
+                data-testid="link-mobile-sobre"
+                className="text-gray-300 hover:text-white transition-colors py-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Sobre
+              </a>
+              <a 
+                href="#metodo"
+                data-testid="link-mobile-metodo"
+                className="text-gray-300 hover:text-white transition-colors py-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Método V.I.D.A.
+              </a>
+              <a 
+                href="#services"
+                data-testid="link-mobile-servicos"
+                className="text-gray-300 hover:text-white transition-colors py-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Serviços
+              </a>
               <Link href="/calculadora">
                 <span 
                   data-testid="link-mobile-calculadora"
@@ -162,15 +183,6 @@ export default function Home() {
                   Calculadora
                 </span>
               </Link>
-              <a 
-                href="https://leonardodesousa.substack.com/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                data-testid="link-mobile-newsletter"
-                className="text-gray-300 hover:text-white transition-colors py-2"
-              >
-                Newsletter
-              </a>
               <div className="border-t border-white/10 pt-4 mt-2 flex flex-col gap-3">
                 <Link href="/materiais">
                   <Button 
@@ -180,6 +192,16 @@ export default function Home() {
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     Materiais Gratuitos
+                  </Button>
+                </Link>
+                <Link href="/diagnostico">
+                  <Button 
+                    data-testid="button-mobile-diagnostico"
+                    variant="outline" 
+                    className="w-full border-primary text-primary hover:bg-primary hover:text-white"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Diagnóstico Gratuito
                   </Button>
                 </Link>
                 <Button 
@@ -304,7 +326,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Services Section */}
+      {/* Services Section - 5 Áreas V.I.D.A. */}
       <section id="services" className="py-20 bg-gray-50/50">
         <div className="container mx-auto px-4 md:px-6">
           <motion.div {...fadeInUp} className="max-w-2xl mb-12">
@@ -312,10 +334,10 @@ export default function Home() {
                <Star className="w-4 h-4 fill-black text-black" /> Serviços
              </div>
              <h2 className="text-3xl md:text-4xl font-bold mb-4">
-               Minhas <span className="text-primary">Soluções</span>
+               As 5 Áreas da Sua <span className="text-primary">Vida Financeira</span>
              </h2>
              <p className="text-gray-600">
-               Soluções financeiras completas adaptadas às suas necessidades e objetivos únicos.
+               Cada cliente é único, mas toda vida financeira saudável precisa de equilíbrio nestas 5 dimensões.
              </p>
           </motion.div>
           
@@ -326,113 +348,200 @@ export default function Home() {
             viewport={{ once: true, margin: "-100px" }}
             className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
           >
-            {/* Service 1 */}
+            {/* Service 1 - Liquidez */}
             <motion.div variants={fadeIn}>
               <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary h-full">
                 <CardContent className="p-8 space-y-4">
                   <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
-                    <Users className="w-6 h-6" />
+                    <Shield className="w-6 h-6" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Consultoria Personalizada</div>
-                    <h3 className="text-xl font-bold group-hover:text-white">Atendimento Individualizado</h3>
+                    <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Liquidez e Reserva</div>
+                    <h3 className="text-xl font-bold group-hover:text-white">Reserva de Emergência</h3>
                   </div>
                   <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
-                    Soluções sob medida com acompanhamento direto e discrição total.
+                    Sua tranquilidade começa com dinheiro acessível. Estruturamos sua reserva com inteligência para que imprevistos não afetem seus planos.
                   </p>
                 </CardContent>
               </Card>
             </motion.div>
 
-            {/* Service 2 */}
+            {/* Service 2 - Proteção */}
             <motion.div variants={fadeIn}>
               <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary h-full">
                 <CardContent className="p-8 space-y-4">
                   <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
-                    <Calculator className="w-6 h-6" />
+                    <Lock className="w-6 h-6" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Diagnóstico Patrimonial</div>
-                    <h3 className="text-xl font-bold group-hover:text-white">Mapeamento de Patrimônio</h3>
+                    <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Proteção Patrimonial</div>
+                    <h3 className="text-xl font-bold group-hover:text-white">Seguros Estratégicos</h3>
                   </div>
                   <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
-                    Visão completa da sua vida financeira para orientar decisões estratégicas.
+                    Seguros certos, na medida certa. Protegemos o que você levou anos para construir — vida, saúde e patrimônio.
                   </p>
                 </CardContent>
               </Card>
             </motion.div>
 
-            {/* Service 3 */}
+            {/* Service 3 - Investimentos */}
             <motion.div variants={fadeIn}>
               <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary h-full">
                 <CardContent className="p-8 space-y-4">
                   <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-piggy-bank w-6 h-6"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2.5V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg>
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Planejamento Financeiro Pessoal</div>
-                    <h3 className="text-xl font-bold group-hover:text-white">Organização Financeira</h3>
-                  </div>
-                  <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
-                    Clareza, metas reais e liberdade para tomar decisões com inteligência.
-                  </p>
-                </CardContent>
-              </Card>
-            </motion.div>
-
-            {/* Service 4 */}
-            <motion.div variants={fadeIn}>
-              <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary h-full">
-                <CardContent className="p-8 space-y-4">
-                  <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
-                    <Briefcase className="w-6 h-6" />
+                    <TrendingUp className="w-6 h-6" />
                   </div>
                   <div>
                     <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Gestão de Investimentos</div>
-                    <h3 className="text-xl font-bold group-hover:text-white">Portfólios Estratégicos</h3>
+                    <h3 className="text-xl font-bold group-hover:text-white">Portfólios Personalizados</h3>
                   </div>
                   <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
-                    Personalização absoluta com foco em proteção, performance e longo prazo.
+                    Alocação estratégica derivada do seu perfil real de risco. Diversificação inteligente com acompanhamento contínuo.
                   </p>
                 </CardContent>
               </Card>
             </motion.div>
 
-            {/* Service 5 */}
-            <motion.div variants={fadeIn}>
+            {/* Service 4 - Aposentadoria */}
+            <motion.div variants={fadeIn} className="md:col-start-1 lg:col-start-auto">
               <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary h-full">
                 <CardContent className="p-8 space-y-4">
                   <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
-                    <ShieldCheck className="w-6 h-6" />
+                    <Sunset className="w-6 h-6" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Sucessão e Tributação</div>
-                    <h3 className="text-xl font-bold group-hover:text-white">Planejamento Sucessório</h3>
+                    <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Aposentadoria</div>
+                    <h3 className="text-xl font-bold group-hover:text-white">Independência Financeira</h3>
                   </div>
                   <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
-                    Transforme patrimônio em legado com estratégias jurídicas e fiscais sob medida.
+                    PGBL, VGBL e estratégias de acumulação para que você viva dos seus investimentos — no seu tempo, do seu jeito.
                   </p>
                 </CardContent>
               </Card>
             </motion.div>
 
-            {/* Service 6 */}
+            {/* Service 5 - Sucessão */}
             <motion.div variants={fadeIn}>
               <Card className="border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white group hover:bg-primary h-full">
                 <CardContent className="p-8 space-y-4">
                   <div className="w-10 h-10 rounded-full flex items-center justify-center text-primary group-hover:text-white transition-colors">
-                    <FileText className="w-6 h-6" />
+                    <GitBranch className="w-6 h-6" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Educação Financeira</div>
-                    <h3 className="text-xl font-bold group-hover:text-white">Conteúdos Exclusivos</h3>
+                    <div className="text-xs font-bold text-primary mb-1 uppercase tracking-wider group-hover:text-white/80">Planejamento Sucessório</div>
+                    <h3 className="text-xl font-bold group-hover:text-white">Patrimônio Vira Legado</h3>
                   </div>
                   <p className="text-sm text-gray-500 leading-relaxed group-hover:text-white/90">
-                    Materiais estratégicos para quem busca investir com mais consciência e clareza.
+                    Holding, testamento, tributação e planejamento familiar. Seu patrimônio é transferido com eficiência — não com burocracia.
                   </p>
                 </CardContent>
               </Card>
             </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Método V.I.D.A. Section */}
+      <section id="metodo" className="py-20 md:py-32 bg-[#0A2A28] text-white">
+        <div className="container mx-auto px-4 md:px-6">
+          <motion.div {...fadeInUp} className="text-center max-w-3xl mx-auto mb-16">
+            <div className="flex items-center justify-center gap-2 text-sm font-bold uppercase tracking-wider text-primary mb-4">
+              <Star className="w-4 h-4 fill-primary" /> Metodologia
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              Método <span className="text-primary">V.I.D.A.</span>
+            </h2>
+            <p className="text-xl text-white/80 mb-2">O caminho que seus investimentos percorrem.</p>
+            <p className="text-white/60 leading-relaxed">
+              Uma metodologia proprietária em 4 fases que cobre todo o ciclo da sua vida financeira — do primeiro diagnóstico ao acompanhamento contínuo.
+            </p>
+          </motion.div>
+
+          <motion.div 
+            variants={staggerContainer}
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true, margin: "-100px" }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative"
+          >
+            {/* Timeline connector line - desktop only */}
+            <div className="hidden lg:block absolute top-1/2 left-[12.5%] right-[12.5%] h-0.5 bg-gradient-to-r from-primary/30 via-primary/50 to-primary/30 -translate-y-1/2 z-0"></div>
+
+            {/* Card V - Visão */}
+            <motion.div variants={fadeIn} className="relative z-10">
+              <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 h-full hover:bg-white/10 transition-all duration-300">
+                <div className="flex justify-between items-start mb-6">
+                  <span className="text-5xl font-bold text-primary">V</span>
+                  <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+                    <Eye className="w-5 h-5 text-primary" />
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold text-white mb-3">Visão</h3>
+                <p className="text-white/70 text-sm leading-relaxed">
+                  Antes de qualquer reunião, você preenche um diagnóstico completo sobre sua vida financeira. Eu já chego sabendo exatamente onde você está.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Card I - Investimentos */}
+            <motion.div variants={fadeIn} className="relative z-10">
+              <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 h-full hover:bg-white/10 transition-all duration-300">
+                <div className="flex justify-between items-start mb-6">
+                  <span className="text-5xl font-bold text-primary">I</span>
+                  <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+                    <Handshake className="w-5 h-5 text-primary" />
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold text-white mb-3">Investimentos</h3>
+                <p className="text-white/70 text-sm leading-relaxed">
+                  Em duas reuniões estratégicas, analisamos juntos sua situação, seus objetivos e definimos se faz sentido trabalharmos.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Card D - Diagnóstico */}
+            <motion.div variants={fadeIn} className="relative z-10">
+              <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 h-full hover:bg-white/10 transition-all duration-300">
+                <div className="flex justify-between items-start mb-6">
+                  <span className="text-5xl font-bold text-primary">D</span>
+                  <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+                    <ClipboardCheck className="w-5 h-5 text-primary" />
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold text-white mb-3">Diagnóstico</h3>
+                <p className="text-white/70 text-sm leading-relaxed">
+                  Após a decisão, montamos seu plano personalizado cobrindo as 5 áreas da sua vida financeira: liquidez, proteção, investimentos, aposentadoria e sucessão.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Card A - Acompanhamento */}
+            <motion.div variants={fadeIn} className="relative z-10">
+              <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 h-full hover:bg-white/10 transition-all duration-300">
+                <div className="flex justify-between items-start mb-6">
+                  <span className="text-5xl font-bold text-primary">A</span>
+                  <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+                    <Calendar className="w-5 h-5 text-primary" />
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold text-white mb-3">Acompanhamento</h3>
+                <p className="text-white/70 text-sm leading-relaxed">
+                  12 reuniões por ano — entre encontros mensais, trimestrais e uma revisão anual completa. Você nunca mais vai se sentir sozinho com seu dinheiro.
+                </p>
+              </div>
+            </motion.div>
+          </motion.div>
+
+          <motion.div {...fadeInUp} className="text-center mt-12">
+            <Link href="/diagnostico">
+              <Button 
+                data-testid="button-metodo-diagnostico"
+                className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 h-14 text-lg font-medium shadow-[0_0_20px_rgba(52,211,153,0.3)]"
+              >
+                Faça seu diagnóstico gratuito <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+            </Link>
+            <p className="text-white/50 text-sm mt-4">Leva menos de 5 minutos</p>
           </motion.div>
         </div>
       </section>
@@ -629,6 +738,18 @@ export default function Home() {
 
             <motion.div {...fadeInRight} className="md:col-span-8">
               <Accordion type="single" collapsible className="w-full space-y-4">
+                <AccordionItem value="item-0" className="bg-white px-6 rounded-xl border-none shadow-sm">
+                  <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6 text-left">O que é o Método V.I.D.A.?</AccordionTrigger>
+                  <AccordionContent className="text-gray-500 pb-6 leading-relaxed">
+                    O Método V.I.D.A. é minha metodologia proprietária de consultoria financeira, desenvolvida ao longo de mais de 12 anos de experiência. Ele cobre todo o ciclo do relacionamento com você em 4 fases: Visão (diagnóstico inicial), Investimentos (reuniões estratégicas), Diagnóstico (plano personalizado) e Acompanhamento (12 reuniões por ano). O objetivo é que sua vida financeira seja gerida de forma completa, cobrindo 5 áreas essenciais: liquidez, proteção, investimentos, aposentadoria e sucessão.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-01" className="bg-white px-6 rounded-xl border-none shadow-sm">
+                  <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6 text-left">Com que frequência terei acompanhamento?</AccordionTrigger>
+                  <AccordionContent className="text-gray-500 pb-6 leading-relaxed">
+                    No meu modelo de trabalho, você tem 12 pontos de contato por ano: 8 reuniões mensais rápidas (30 minutos) para check-in e atualizações, 3 reuniões trimestrais aprofundadas (60 minutos) com análise de mercado e rebalanceamento, e 1 reunião anual completa (90 minutos) para revisão patrimonial e planejamento do próximo ano. Além disso, tenho um protocolo de comunicação proativa em dias de crise no mercado — eu ligo para você antes que você precise me procurar.
+                  </AccordionContent>
+                </AccordionItem>
                 <AccordionItem value="item-1" className="bg-white px-6 rounded-xl border-none shadow-sm">
                   <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6 text-left">Qual é o perfil ideal para contar com sua consultoria?</AccordionTrigger>
                   <AccordionContent className="text-gray-500 pb-6 leading-relaxed">
@@ -748,9 +869,19 @@ export default function Home() {
                <ul className="space-y-4 text-sm text-gray-500">
                  <li><a href="#" className="hover:text-primary transition-colors">Início</a></li>
                  <li><a href="#about" className="hover:text-primary transition-colors">Sobre</a></li>
+                 <li><a href="#metodo" className="hover:text-primary transition-colors">Método V.I.D.A.</a></li>
                  <li><a href="#services" className="hover:text-primary transition-colors">Serviços</a></li>
-                 <li><Link href="/materiais" data-testid="link-footer-materiais" className="hover:text-primary transition-colors">Materiais Gratuitos</Link></li>
-                 <li><button data-testid="button-footer-agendar" onClick={() => setIsSchedulingModalOpen(true)} className="hover:text-primary transition-colors">Agendar Reunião</button></li>
+                 <li><Link href="/materiais" data-testid="link-footer-materiais" className="hover:text-primary transition-colors">Materiais</Link></li>
+               </ul>
+             </div>
+
+             <div>
+               <h4 className="font-bold mb-6 text-sm uppercase tracking-wider">Ferramentas</h4>
+               <ul className="space-y-4 text-sm text-gray-500">
+                 <li><Link href="/diagnostico" data-testid="link-footer-diagnostico" className="hover:text-primary transition-colors">Diagnóstico V.I.D.A.</Link></li>
+                 <li><Link href="/quiz-perfil" data-testid="link-footer-quiz" className="hover:text-primary transition-colors">Quiz de Perfil</Link></li>
+                 <li><Link href="/calculadora" data-testid="link-footer-calculadora" className="hover:text-primary transition-colors">Calculadora</Link></li>
+                 <li><Link href="/newsletter" data-testid="link-footer-newsletter" className="hover:text-primary transition-colors">Newsletter</Link></li>
                </ul>
              </div>
 
