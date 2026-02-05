@@ -217,10 +217,10 @@ export default function Diagnostico() {
                 ★ Diagnóstico Gratuito
               </div>
               <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-                Descubra a Saúde da Sua <span className="text-primary">Vida Financeira</span>
+                Descubra a Saúde Real do Seu <span className="text-primary">Patrimônio</span>
               </h1>
               <p className="text-white/70 text-lg mb-8">
-                Responda 15 perguntas e receba um score personalizado baseado nas 5 áreas essenciais do planejamento financeiro.
+                Responda 15 perguntas e descubra exatamente onde seu patrimônio está vulnerável — e o que fazer para protegê-lo.
               </p>
               <div className="flex flex-wrap justify-center gap-4 mb-8">
                 <div className="flex items-center gap-2 text-white/70">
@@ -359,11 +359,11 @@ export default function Diagnostico() {
                       disabled={isSubmitting}
                       data-testid="button-unlock-diagnostico"
                     >
-                      {isSubmitting ? "Processando..." : "Ver meu diagnóstico completo →"}
+                      {isSubmitting ? "Processando..." : "Receber meu diagnóstico em PDF →"}
                     </Button>
                   </form>
                   <p className="text-xs text-gray-500 text-center mt-4">
-                    Seus dados estão seguros. Não enviamos spam.
+                    Seus dados estão seguros. Não enviamos spam. Após o diagnóstico, entraremos em contato para agendar uma conversa estratégica — sem compromisso.
                   </p>
                 </CardContent>
               </Card>
