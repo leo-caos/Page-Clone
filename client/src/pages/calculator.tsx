@@ -202,7 +202,7 @@ function InvestmentCalculator({ onSaveSimulation }: { onSaveSimulation: (data: R
         <div className="space-y-6">
           <div className="space-y-3">
             <Label htmlFor="initial" className="text-base font-medium">
-              Investimento Inicial
+              Quanto você tem hoje para investir?
             </Label>
             <Input
               id="initial"
@@ -216,7 +216,7 @@ function InvestmentCalculator({ onSaveSimulation }: { onSaveSimulation: (data: R
 
           <div className="space-y-3">
             <Label htmlFor="monthly" className="text-base font-medium">
-              Aporte Mensal
+              Quanto consegue aportar por mês?
             </Label>
             <Input
               id="monthly"
@@ -230,7 +230,7 @@ function InvestmentCalculator({ onSaveSimulation }: { onSaveSimulation: (data: R
 
           <div className="space-y-3">
             <div className="flex justify-between">
-              <Label className="text-base font-medium">Prazo: {years} anos</Label>
+              <Label className="text-base font-medium">Em quantos anos quer alcançar o resultado? {years} anos</Label>
             </div>
             <Slider
               data-testid="slider-years"
@@ -245,7 +245,7 @@ function InvestmentCalculator({ onSaveSimulation }: { onSaveSimulation: (data: R
 
           <div className="space-y-3">
             <div className="flex justify-between">
-              <Label className="text-base font-medium">Rentabilidade: {annualRate}% a.a.</Label>
+              <Label className="text-base font-medium">Rentabilidade estimada ao ano: {annualRate}%</Label>
             </div>
             <Slider
               data-testid="slider-rate"
@@ -262,7 +262,7 @@ function InvestmentCalculator({ onSaveSimulation }: { onSaveSimulation: (data: R
         <Card className="bg-gradient-to-br from-primary to-primary/80 text-white border-0">
           <CardHeader>
             <CardTitle className="text-lg font-medium text-white/80">
-              Patrimônio Estimado em {years} anos
+              Seu patrimônio estimado em {years} anos
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -272,15 +272,15 @@ function InvestmentCalculator({ onSaveSimulation }: { onSaveSimulation: (data: R
 
             <div className="space-y-4 pt-4 border-t border-white/20">
               <div className="flex justify-between items-center">
-                <span className="text-white/80">Total Investido</span>
+                <span className="text-white/80">O que você colocou</span>
                 <span className="font-semibold">{formatCurrency(totalInvested)}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-white/80">Rendimentos</span>
+                <span className="text-white/80">O que o tempo e os juros fizeram</span>
                 <span className="font-semibold text-green-300">{formatCurrency(totalEarnings)}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-white/80">Multiplicador</span>
+                <span className="text-white/80">Seu dinheiro se multiplicou</span>
                 <span className="font-semibold">{totalInvested > 0 ? (futureValue / totalInvested).toFixed(1) : "0"}x</span>
               </div>
             </div>
@@ -300,9 +300,7 @@ function InvestmentCalculator({ onSaveSimulation }: { onSaveSimulation: (data: R
       <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start gap-3">
         <Info className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
         <p className="text-sm text-amber-800">
-          Esta simulação é apenas ilustrativa e não representa garantia de rentabilidade. 
-          Os resultados reais dependem de diversos fatores de mercado. 
-          Consulte um profissional para uma análise personalizada.
+          Simulação ilustrativa com base em juros compostos. Rentabilidade real depende da alocação, do cenário econômico e da disciplina de aporte. Para um planejamento com dados reais, converse com um consultor.
         </p>
       </div>
     </div>
@@ -668,10 +666,10 @@ export default function CalculatorPage() {
               <CalcIcon className="w-8 h-8 text-primary" />
             </div>
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Calculadora Financeira
+              Simulador Financeiro
             </h1>
             <p className="text-gray-300 text-lg">
-              Simule o crescimento do seu patrimônio e planeje sua independência financeira
+              Descubra quanto seu patrimônio pode crescer — e o que está deixando na mesa ao não ter uma estratégia
             </p>
           </motion.div>
         </div>
@@ -688,7 +686,7 @@ export default function CalculatorPage() {
                   className="text-sm data-[state=active]:bg-primary data-[state=active]:text-white"
                 >
                   <TrendingUp className="w-4 h-4 mr-2 hidden sm:block" />
-                  Investimentos
+                  Patrimônio
                 </TabsTrigger>
                 <TabsTrigger 
                   data-testid="tab-retirement"
@@ -728,11 +726,10 @@ export default function CalculatorPage() {
         <div className="container mx-auto px-4 md:px-6 text-center">
           <motion.div {...fadeInUp}>
             <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-              Quer um Plano Personalizado?
+              Números genéricos mostram possibilidades. Um plano mostra o caminho.
             </h2>
             <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
-              Estas calculadoras são apenas o primeiro passo. Agende uma consulta gratuita 
-              para uma análise completa da sua situação financeira.
+              Esta simulação usa médias. Um planejamento real considera o seu patrimônio, o seu perfil de risco e os seus objetivos. A diferença entre um e outro pode valer centenas de milhares de reais.
             </p>
             <Button 
               data-testid="button-calculator-agendar"
@@ -741,7 +738,7 @@ export default function CalculatorPage() {
               className="bg-white text-primary hover:bg-gray-100 text-lg px-8 py-6"
             >
               <Target className="w-5 h-5 mr-2" />
-              Agendar Consulta Gratuita
+              Quero um plano feito para mim
             </Button>
           </motion.div>
         </div>

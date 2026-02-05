@@ -1,0 +1,861 @@
+# COPY COMPLETA REESCRITA — Site Leonardo Sousa
+
+## Documento de Substituição de Textos para o Replit
+
+**Objetivo:** Substituir todos os textos do site por versões reescritas com técnicas profissionais de copywriting para web.
+
+**Instruções para o Replit:** Este documento contém TODOS os textos do site organizados por página e seção. Para cada bloco, o formato é:
+
+- **[ORIGINAL]** → Texto que existe atualmente no site
+- **[NOVO]** → Texto que deve substituir o original
+
+Substitua cada texto original pelo texto novo correspondente. Mantenha toda a estrutura HTML/React, classes, componentes e layout inalterados. Apenas o conteúdo textual deve mudar.
+
+---
+
+# PÁGINA 1: HOME (/)
+
+---
+
+## SEÇÃO: NAVEGAÇÃO (Header)
+
+Manter todos os itens de navegação iguais. Apenas um ajuste no botão:
+
+**[ORIGINAL]** Agendar Reunião  
+**[NOVO]** Agendar Reunião
+
+*(Sem alteração — o CTA do header já é direto e funcional.)*
+
+---
+
+## SEÇÃO: HERO (Topo da Home)
+
+### Headline Principal
+
+**[ORIGINAL]**  
+Consultoria financeira personalizada para quem exige mais do que o básico
+
+**[NOVO]**  
+Seu patrimônio merece mais do que um gerente de banco
+
+### Subtexto
+
+**[ORIGINAL]**  
+Há mais de 12 anos no mercado financeiro, atendo pessoas e famílias que buscam proteção patrimonial, decisões estratégicas e tranquilidade financeira — com discrição, clareza e visão de longo prazo.
+
+**[NOVO]**  
+Consultoria financeira independente para quem construiu patrimônio e não quer deixá-lo nas mãos de quem tem metas de venda para bater. Proteção, estratégia e acompanhamento real — com a discrição que você exige.
+
+### Métricas de Prova Social
+
+**[ORIGINAL]**  
+- 12+ Anos de Experiência  
+- 200+ Famílias Atendidas  
+- Top 25 Prudential Global  
+
+**[NOVO]**  
+- 12+ Anos no Mercado Financeiro  
+- 200+ Famílias Sob Consultoria  
+- Top 25 Prudential — Dubai 2025  
+
+### Botão CTA
+
+**[ORIGINAL]**  
+Agende uma reunião confidencial
+
+**[NOVO]**  
+Agendar conversa estratégica →
+
+### Texto abaixo do CTA
+
+**[ORIGINAL]**  
+Agenda limitada: apenas 5 novos clientes por trimestre
+
+**[NOVO]**  
+Vagas limitadas — aceito no máximo 5 novos clientes por trimestre
+
+---
+
+## SEÇÃO: MINHA JORNADA (Sobre)
+
+### Tag da Seção
+
+**[ORIGINAL]**  
+★ MINHA JORNADA
+
+**[NOVO]**  
+★ QUEM ESTÁ DO OUTRO LADO
+
+### Nome
+
+**[ORIGINAL]**  
+Leonardo Sousa
+
+**[NOVO]**  
+Leonardo Sousa
+
+*(Sem alteração.)*
+
+### Frase de Impacto
+
+**[ORIGINAL]**  
+Confiança se constrói com tempo, propósito e entrega.
+
+**[NOVO]**  
+Confiança não se promete. Se comprova.
+
+### Parágrafo 1
+
+**[ORIGINAL]**  
+Minha história no mercado financeiro nunca foi sobre vender produtos. Sempre foi sobre pessoas. Famílias que buscam mais do que rentabilidade: buscam segurança, tranquilidade e um legado com significado.
+
+**[NOVO]**  
+Comecei neste mercado há mais de 12 anos e, desde o primeiro dia, uma coisa ficou clara para mim: o problema nunca foi falta de produto financeiro. O problema sempre foi falta de alguém que olhasse para a vida inteira do cliente — não apenas para a carteira.
+
+### Parágrafo 2
+
+**[ORIGINAL]**  
+Comecei com um objetivo simples: democratizar o acesso à inteligência financeira, oferecendo um atendimento humano, educativo e alinhado ao perfil de cada cliente. Com o tempo, esse propósito amadureceu — e se fortaleceu a cada vida impactada, a cada patrimônio protegido com estratégia e sensibilidade.
+
+**[NOVO]**  
+Atendi mais de 200 famílias. Protegi patrimônios em crises que fizeram muita gente perder o sono. E entendi que o que separa um bom consultor de um consultor excepcional não é o conhecimento técnico — é a consistência de estar presente, reunião após reunião, ano após ano, mesmo quando o mercado não dá manchete.
+
+### Card "Especialização"
+
+**[ORIGINAL]**  
+Especialização  
+Finanças, Investimentos e Banking – PUC-RS
+
+**[NOVO]**  
+Formação Técnica  
+Pós-graduação em Finanças, Investimentos e Banking — PUC-RS
+
+### Card "Prêmio Global"
+
+**[ORIGINAL]**  
+Prêmio Global  
+Top 25 da Prudential – Dubai, 2025
+
+**[NOVO]**  
+Reconhecimento Internacional  
+Top 25 Prudential Global — premiado em Dubai, 2025
+
+---
+
+## SEÇÃO: SERVIÇOS (Minhas Soluções)
+
+### Tag da Seção
+
+**[ORIGINAL]**  
+★ SERVIÇOS
+
+**[NOVO]**  
+★ COMO POSSO TE AJUDAR
+
+### Título da Seção
+
+**[ORIGINAL]**  
+Minhas Soluções
+
+**[NOVO]**  
+Soluções sob medida
+
+### Subtexto da Seção
+
+**[ORIGINAL]**  
+Soluções financeiras completas adaptadas às suas necessidades e objetivos únicos.
+
+**[NOVO]**  
+Cada patrimônio tem uma história. O trabalho de um bom consultor é entendê-la antes de propor qualquer estratégia.
+
+---
+
+### Card 1
+
+**[ORIGINAL]**  
+Tag: CONSULTORIA PERSONALIZADA  
+Título: Atendimento Individualizado  
+Texto: Soluções sob medida com acompanhamento direto e discrição total.
+
+**[NOVO]**  
+Tag: CONSULTORIA EXCLUSIVA  
+Título: Atendimento Individual e Contínuo  
+Texto: Você não é um número de conta. Aqui, cada decisão é tomada com base no seu momento de vida, seus objetivos e seu perfil real de risco.
+
+---
+
+### Card 2
+
+**[ORIGINAL]**  
+Tag: DIAGNÓSTICO PATRIMONIAL  
+Título: Mapeamento de Patrimônio  
+Texto: Visão completa da sua vida financeira para orientar decisões estratégicas.
+
+**[NOVO]**  
+Tag: DIAGNÓSTICO COMPLETO  
+Título: Raio-X do Seu Patrimônio  
+Texto: Antes de mover qualquer centavo, mapeamos tudo: liquidez, dívidas, investimentos, seguros, previdência e sucessão. Decisão boa começa com diagnóstico bom.
+
+---
+
+### Card 3
+
+**[ORIGINAL]**  
+Tag: PLANEJAMENTO FINANCEIRO PESSOAL  
+Título: Organização Financeira  
+Texto: Clareza, metas reais e liberdade para tomar decisões com inteligência.
+
+**[NOVO]**  
+Tag: ORGANIZAÇÃO FINANCEIRA  
+Título: Clareza Antes de Tudo  
+Texto: Fluxo de caixa organizado, metas com prazo e um plano que você entende de verdade — sem jargão de mercado e sem planilhas que ninguém abre.
+
+---
+
+### Card 4
+
+**[ORIGINAL]**  
+Tag: GESTÃO DE INVESTIMENTOS  
+Título: Portfólios Estratégicos  
+Texto: Personalização absoluta com foco em proteção, performance e longo prazo.
+
+**[NOVO]**  
+Tag: GESTÃO DE INVESTIMENTOS  
+Título: Carteira Construída Para Você  
+Texto: Alocação estratégica com diversificação real — renda fixa, variável, internacional e alternativos. Montada para o seu perfil, não para uma meta de corretora.
+
+---
+
+### Card 5
+
+**[ORIGINAL]**  
+Tag: SUCESSÃO E TRIBUTAÇÃO  
+Título: Planejamento Sucessório  
+Texto: Transforme patrimônio em legado com estratégias jurídicas e fiscais sob medida.
+
+**[NOVO]**  
+Tag: SUCESSÃO E TRIBUTAÇÃO  
+Título: Patrimônio Que Vira Legado  
+Texto: Holding familiar, testamento, doação em vida e eficiência tributária. Para que seu patrimônio chegue a quem importa — sem burocracia, sem surpresas e sem ITCMD desnecessário.
+
+---
+
+### Card 6
+
+**[ORIGINAL]**  
+Tag: EDUCAÇÃO FINANCEIRA  
+Título: Conteúdos Exclusivos  
+Texto: Materiais estratégicos para quem busca investir com mais consciência e clareza.
+
+**[NOVO]**  
+Tag: EDUCAÇÃO E CONTEÚDO  
+Título: Conhecimento Que Protege  
+Texto: Materiais, relatórios e análises de mercado exclusivas para clientes e assinantes. Quem entende o jogo toma decisões melhores.
+
+---
+
+## SEÇÃO: DIFERENCIAIS (Por que escolher Leonardo Sousa?)
+
+### Tag da Seção
+
+**[ORIGINAL]**  
+★ DIFERENCIAIS
+
+**[NOVO]**  
+★ POR QUE SOU DIFERENTE
+
+### Título
+
+**[ORIGINAL]**  
+Por que escolher Leonardo Sousa?
+
+**[NOVO]**  
+O que muda quando você tem um consultor de verdade?
+
+### Subtexto
+
+**[ORIGINAL]**  
+Consultoria que vai além dos números — com estratégia, ética e compromisso real com o seu futuro financeiro.
+
+**[NOVO]**  
+A diferença entre ter um consultor e ter o consultor certo é o que acontece quando o mercado cai, quando surge uma oportunidade ou quando a vida muda de rumo.
+
+---
+
+### Card 1 — Reconhecimento Global
+
+**[ORIGINAL]**  
+Título: Reconhecimento Global  
+Texto: Entre os Top 25 da Prudential no mundo, com premiação internacional em Dubai — reconhecimento por excelência em planejamento patrimonial e entrega consistente.
+
+**[NOVO]**  
+Título: Reconhecido Entre os Melhores do Mundo  
+Texto: Premiado em Dubai como Top 25 Prudential Global. Não é título de gaveta — é resultado de anos de clientes satisfeitos, patrimônios protegidos e crescimento consistente.
+
+---
+
+### Card 2 — Especialização com Certificação de Mercado
+
+**[ORIGINAL]**  
+Título: Especialização com Certificação de Mercado  
+Texto: Especialista em Investimentos (CEA – ANBIMA) e pós-graduado em Finanças, Investimentos e Banking pela PUC-RS. Formação técnica aliada à experiência prática.
+
+**[NOVO]**  
+Título: Formação Técnica de Ponta  
+Texto: CEA – ANBIMA e pós-graduação em Finanças e Banking pela PUC-RS. Conhecimento profundo não substitui experiência — mas combinado com 12 anos de mercado, faz toda a diferença.
+
+---
+
+### Card 3 — Atendimento Sob Medida
+
+**[ORIGINAL]**  
+Título: Atendimento Sob Medida  
+Texto: Análise profunda do perfil, estratégias personalizadas e acompanhamento contínuo — tudo com foco na construção de patrimônio, proteção e legado.
+
+**[NOVO]**  
+Título: 12 Reuniões Por Ano. No Mínimo.  
+Texto: Reuniões mensais, trimestrais e uma revisão anual completa. Você sabe exatamente onde está, para onde vai e o que precisa ajustar. Eu ligo para você antes que você precise me procurar.
+
+---
+
+### Card 4 — Ética e Discrição
+
+**[ORIGINAL]**  
+Título: Ética e Discrição Incondicionais  
+Texto: Atuação transparente, sem conflito de interesses. Atendimento sigiloso, independente e guiado por princípios inegociáveis.
+
+**[NOVO]**  
+Título: Sem Conflito de Interesses. Ponto.  
+Texto: Não recebo comissão de produto. Não tenho meta de captação. Meu único compromisso é com o seu patrimônio — e a única pessoa que me paga é você. Isso muda tudo.
+
+### Botão CTA da seção
+
+**[ORIGINAL]**  
+Vamos conversar sobre seu futuro financeiro →
+
+**[NOVO]**  
+Vamos conversar sobre o que faz sentido para você →
+
+---
+
+## SEÇÃO: QUEM CONFIA NO MEU TRABALHO
+
+**[ORIGINAL]**  
+Quem confia no meu trabalho:
+
+**[NOVO]**  
+Perfil de quem eu atendo:
+
+### Tags (badges)
+
+**[ORIGINAL]**  
+- Empresários e Donos de Negócios  
+- Profissionais Liberais e Autônomos  
+- Investidores Patrimoniais  
+- Famílias de Alta Renda  
+- Brasileiros com Vida Financeira Internacional  
+
+**[NOVO]**  
+- Empresários e Sócios de Negócios  
+- Médicos, Advogados e Profissionais Liberais  
+- Investidores com Patrimônio Relevante  
+- Famílias que Pensam em Legado  
+- Brasileiros com Vida Financeira no Exterior  
+
+---
+
+## SEÇÃO: DEPOIMENTOS
+
+### Tag da Seção
+
+**[ORIGINAL]**  
+★ DEPOIMENTOS
+
+**[NOVO]**  
+★ QUEM JÁ VIVE ISSO
+
+### Título
+
+**[ORIGINAL]**  
+Resultados que constroem confiança
+
+**[NOVO]**  
+Resultados que falam por si
+
+### Subtexto
+
+**[ORIGINAL]**  
+Depoimentos reais de quem vive o impacto de um planejamento feito com propósito.
+
+**[NOVO]**  
+Quem já tem um consultor dedicado não volta atrás. Veja o que dizem os clientes que confiam no meu trabalho há anos.
+
+---
+
+### Depoimento 1 — Rodrigo Castro
+
+**[ORIGINAL]**  
+Badge: Patrimônio cresceu 45% em 2 anos  
+Texto: "Meu contato com o Leonardo é praticamente semanal. Estamos alinhados frente aos objetivos de carreira e os resultados deste planejamento não se limitam à rentabilidade — é uma estrutura de ativos coerente com meu planejamento de curto, médio e longo prazo."  
+Assinatura: Rodrigo Castro / Empresário • Cliente desde 2022
+
+**[NOVO]**  
+Badge: Patrimônio cresceu 45% em 2 anos  
+Texto: "Meu contato com o Leonardo é praticamente semanal. Estamos alinhados frente aos objetivos de carreira e os resultados deste planejamento não se limitam à rentabilidade — é uma estrutura de ativos coerente com meu planejamento de curto, médio e longo prazo."  
+Assinatura: Rodrigo Castro / Empresário • Cliente desde 2022
+
+*(Depoimentos reais não devem ser alterados. São prova social autêntica. Manter na íntegra.)*
+
+---
+
+### Depoimento 2 — Alyson Raphael
+
+*(Manter na íntegra — depoimento real.)*
+
+---
+
+### Depoimento 3 — Felipe Vianna
+
+*(Manter na íntegra — depoimento real.)*
+
+---
+
+## SEÇÃO: FAQ (Perguntas Frequentes)
+
+### Tag da Seção
+
+**[ORIGINAL]**  
+★ DÚVIDAS
+
+**[NOVO]**  
+★ PERGUNTAS COMUNS
+
+### Título
+
+**[ORIGINAL]**  
+Perguntas Frequentes
+
+**[NOVO]**  
+Antes de agendar, você provavelmente quer saber:
+
+### Subtexto
+
+**[ORIGINAL]**  
+Tire suas dúvidas sobre como funciona a consultoria e o acompanhamento personalizado.
+
+**[NOVO]**  
+Respostas diretas para as perguntas que todo cliente fez antes de começar.
+
+---
+
+### FAQ 1
+
+**[ORIGINAL]**  
+P: Qual é o perfil ideal para contar com sua consultoria?  
+R: Minha atuação é direcionada a pessoas e famílias que valorizam planejamento financeiro estratégico, proteção patrimonial e construção de legado. Atendo especialmente empresários, investidores e profissionais liberais com objetivos de longo prazo.
+
+**[NOVO]**  
+P: Para quem é essa consultoria?  
+R: Para quem já construiu patrimônio — ou está no caminho — e não quer depender de gerentes de banco ou assessores com metas de venda. Atendo empresários, profissionais liberais, investidores patrimoniais e famílias que pensam em proteção e legado de longo prazo.
+
+---
+
+### FAQ 2
+
+**[ORIGINAL]**  
+P: Existe um valor mínimo de patrimônio para ser atendido?  
+R: Trabalho com clientes que possuem patrimônio a partir de R$ 300 mil em investimentos ou capacidade de aporte mensal significativo. Isso garante que possamos implementar estratégias diversificadas e personalizadas com real impacto no seu futuro financeiro.
+
+**[NOVO]**  
+P: Existe um valor mínimo para ser atendido?  
+R: Sim. Trabalho com clientes a partir de R$ 300 mil em patrimônio investido ou com capacidade de aporte mensal relevante. Esse patamar permite que eu monte uma estratégia diversificada de verdade — com impacto real nos seus resultados.
+
+---
+
+### FAQ 3
+
+**[ORIGINAL]**  
+P: Como funciona o processo de atendimento?  
+R: O processo começa com uma reunião estratégica gratuita de 30 minutos para entender sua situação atual e objetivos. Em seguida, faço um diagnóstico patrimonial completo e apresento uma proposta personalizada. Após a contratação, você terá acompanhamento contínuo com reuniões periódicas e acesso direto via WhatsApp.
+
+**[NOVO]**  
+P: Como funciona na prática?  
+R: Funciona em três passos. Primeiro, uma conversa estratégica gratuita para eu entender onde você está e onde quer chegar. Segundo, um diagnóstico patrimonial completo — eu analiso tudo antes de propor qualquer coisa. Terceiro, se fizer sentido para os dois lados, começamos com um plano de ação e acompanhamento contínuo: reuniões mensais, trimestrais e uma revisão anual. E sim, você tem acesso direto por WhatsApp.
+
+---
+
+### FAQ 4
+
+**[ORIGINAL]**  
+P: Quanto custa sua consultoria?  
+R: O investimento varia de acordo com o tipo de planejamento e o grau de complexidade de cada caso. Tudo começa com uma conversa estratégica gratuita. A partir dela, apresento uma proposta personalizada e transparente, sem surpresas.
+
+**[NOVO]**  
+P: Quanto custa?  
+R: Depende da complexidade do seu caso, mas funciona assim: cobro um fee fixo anual sobre o patrimônio sob gestão. Sem taxa escondida, sem comissão de produto, sem surpresas. Na primeira conversa, explico exatamente quanto seria e o que você recebe em troca — antes de qualquer compromisso.
+
+---
+
+### FAQ 5
+
+**[ORIGINAL]**  
+P: Você atende clientes de outros estados ou países?  
+R: Sim. Atendo clientes em todo o Brasil e também brasileiros com vida financeira internacional. A estrutura é 100% online, mantendo o mesmo nível de proximidade, confidencialidade e excelência.
+
+**[NOVO]**  
+P: Atende fora do estado ou fora do Brasil?  
+R: Sim. Atendo clientes em qualquer lugar do Brasil e brasileiros com patrimônio no exterior. Toda a estrutura funciona online — e o nível de proximidade e confidencialidade é exatamente o mesmo. Tenho clientes que nunca estiveram na mesma cidade que eu e fazemos reuniões semanais há anos.
+
+---
+
+### FAQ 6
+
+**[ORIGINAL]**  
+P: Qual a diferença entre seu trabalho e o de um banco ou corretora?  
+R: Atuo de forma independente, sem conflitos de interesse ou metas de venda. Cada orientação é feita com foco exclusivo no seu perfil, seus objetivos e sua realidade — com total transparência e ética.
+
+**[NOVO]**  
+P: Qual a diferença entre você e o assessor da corretora?  
+R: A diferença fundamental é uma só: eu trabalho para você. Não recebo comissão de nenhum produto, não tenho meta de captação e não respondo a nenhuma instituição financeira. Quando recomendo algo, é porque faz sentido para o seu patrimônio — não porque alguém me paga para recomendar.
+
+---
+
+### FAQ 7
+
+**[ORIGINAL]**  
+P: Quanto tempo leva para ver resultados?  
+R: Os primeiros resultados de organização e clareza financeira são percebidos já nas primeiras semanas. Resultados de crescimento patrimonial significativo geralmente aparecem em 6 a 12 meses, dependendo dos objetivos e estratégias implementadas. Meu foco é sempre no longo prazo, construindo patrimônio sólido e sustentável.
+
+**[NOVO]**  
+P: Em quanto tempo vou ver resultado?  
+R: Depende do que você chama de resultado. Organização e clareza — nas primeiras semanas. Você vai saber exatamente onde está cada centavo, qual o custo real dos seus investimentos e o que precisa mudar. Crescimento patrimonial consistente — de 6 a 12 meses. Meu trabalho é construir patrimônio sólido, não prometer retornos de curto prazo. Quem busca fórmula mágica vai se frustrar. Quem busca consistência vai ficar por anos.
+
+---
+
+## SEÇÃO: CTA FINAL (Banner de encerramento)
+
+### Título
+
+**[ORIGINAL]**  
+Chegou a hora de transformar seu patrimônio em estratégia.
+
+**[NOVO]**  
+O melhor momento para organizar seu patrimônio era ontem. O segundo melhor é agora.
+
+### Subtexto
+
+**[ORIGINAL]**  
+Vamos conversar sobre seus objetivos, seus desafios e o que podemos construir juntos com inteligência financeira, proteção e visão de longo prazo.
+
+**[NOVO]**  
+Uma conversa de 30 minutos pode mudar a forma como você enxerga seus investimentos, seus riscos e seu futuro. Sem compromisso, sem pressão — só clareza.
+
+### Botão
+
+**[ORIGINAL]**  
+Agendar conversa estratégica →
+
+**[NOVO]**  
+Agendar minha conversa estratégica →
+
+---
+
+## SEÇÃO: FOOTER
+
+### Tagline
+
+**[ORIGINAL]**  
+Consultoria financeira personalizada para quem exige mais do que o básico.
+
+**[NOVO]**  
+Consultoria financeira independente para quem leva patrimônio a sério.
+
+### Copyright
+
+**[ORIGINAL]**  
+© 2025 Leonardo Sousa. Todos os direitos reservados.
+
+**[NOVO]**  
+© 2026 Leonardo Sousa. Todos os direitos reservados.
+
+*(Atualizar o ano.)*
+
+---
+---
+
+# PÁGINA 2: CALCULADORA (/calculadora)
+
+---
+
+## Header
+
+**[ORIGINAL]**  
+← Voltar ao site
+
+**[NOVO]**  
+← Voltar ao site
+
+*(Sem alteração.)*
+
+---
+
+## Hero
+
+### Título
+
+**[ORIGINAL]**  
+Calculadora Financeira
+
+**[NOVO]**  
+Simulador Financeiro
+
+### Subtexto
+
+**[ORIGINAL]**  
+Simule o crescimento do seu patrimônio e planeje sua independência financeira
+
+**[NOVO]**  
+Descubra quanto seu patrimônio pode crescer — e o que está deixando na mesa ao não ter uma estratégia
+
+---
+
+## Abas
+
+**[ORIGINAL]**  
+- Simulador de Investimentos  
+- Planejador de Aposentadoria  
+
+**[NOVO]**  
+- Simulador de Patrimônio  
+- Planejador de Aposentadoria  
+
+---
+
+## Labels dos campos (Aba 1 — Simulador)
+
+**[ORIGINAL]**  
+- Investimento Inicial  
+- Aporte Mensal  
+- Prazo: X anos  
+- Rentabilidade: X% a.a.  
+
+**[NOVO]**  
+- Quanto você tem hoje para investir?  
+- Quanto consegue aportar por mês?  
+- Em quantos anos quer alcançar o resultado?  
+- Rentabilidade estimada ao ano  
+
+---
+
+## Card de Resultado
+
+**[ORIGINAL]**  
+Patrimônio Estimado em X anos  
+R$ XXX.XXX  
+Total Investido — R$ XXX.XXX  
+Rendimentos — R$ XXX.XXX  
+Multiplicador — X.Xx  
+
+**[NOVO]**  
+Seu patrimônio estimado em X anos  
+R$ XXX.XXX  
+O que você colocou — R$ XXX.XXX  
+O que o tempo e os juros fizeram — R$ XXX.XXX  
+Seu dinheiro se multiplicou — X.Xx  
+
+---
+
+## Disclaimer
+
+**[ORIGINAL]**  
+Esta simulação é apenas ilustrativa e não representa garantia de rentabilidade. Os resultados reais dependem de diversos fatores de mercado. Consulte um profissional para uma análise personalizada.
+
+**[NOVO]**  
+Simulação ilustrativa com base em juros compostos. Rentabilidade real depende da alocação, do cenário econômico e da disciplina de aporte. Para um planejamento com dados reais, converse com um consultor.
+
+---
+
+## CTA inferior
+
+### Título
+
+**[ORIGINAL]**  
+Quer um Plano Personalizado?
+
+**[NOVO]**  
+Números genéricos mostram possibilidades. Um plano mostra o caminho.
+
+### Subtexto
+
+**[ORIGINAL]**  
+Estas calculadoras são apenas o primeiro passo. Agende uma consulta gratuita para uma análise completa da sua situação financeira.
+
+**[NOVO]**  
+Esta simulação usa médias. Um planejamento real considera o seu patrimônio, o seu perfil de risco e os seus objetivos. A diferença entre um e outro pode valer centenas de milhares de reais.
+
+### Botão
+
+**[ORIGINAL]**  
+Agendar Consulta Gratuita
+
+**[NOVO]**  
+Quero um plano feito para mim →
+
+---
+
+## Footer da Calculadora
+
+**[ORIGINAL]**  
+© 2025 Leonardo Sousa. Todos os direitos reservados.
+
+**[NOVO]**  
+© 2026 Leonardo Sousa. Todos os direitos reservados.
+
+---
+---
+
+# PÁGINA 3: MATERIAIS GRATUITOS (/materiais)
+
+---
+
+## Tag
+
+**[ORIGINAL]**  
+Material Gratuito
+
+**[NOVO]**  
+Material Gratuito
+
+*(Sem alteração.)*
+
+---
+
+## Título
+
+**[ORIGINAL]**  
+7 Erros que Destroem o Patrimônio de Alta Renda
+
+**[NOVO]**  
+7 Erros Que Destroem Patrimônios de Alta Renda (e Como Evitá-los)
+
+---
+
+## Subtexto
+
+**[ORIGINAL]**  
+Descubra os erros mais comuns que empresários e profissionais de alta renda cometem — e como evitá-los para proteger e multiplicar seu patrimônio.
+
+**[NOVO]**  
+Você provavelmente comete pelo menos 2 desses erros. A maioria dos empresários e profissionais de alta renda só descobre quando já perdeu dinheiro. Este guia mostra quais são — e o que fazer antes que custem caro.
+
+---
+
+## Benefícios (ícones)
+
+**[ORIGINAL]**  
+- Guia prático e direto / Sem enrolação, apenas estratégias aplicáveis  
+- Proteção patrimonial / Aprenda a blindar seu patrimônio  
+- Crescimento inteligente / Estratégias para multiplicar patrimônio  
+
+**[NOVO]**  
+- Direto ao ponto / Leitura de 10 minutos com ações práticas e imediatas  
+- Proteção primeiro / Descubra onde seu patrimônio está exposto sem você saber  
+- Crescimento real / Estratégias que separam quem acumula de quem só poupa  
+
+---
+
+## Formulário
+
+### Título
+
+**[ORIGINAL]**  
+Baixe gratuitamente
+
+**[NOVO]**  
+Receba o guia agora
+
+### Subtexto do formulário
+
+**[ORIGINAL]**  
+Preencha seus dados e receba o guia no seu e-mail.
+
+**[NOVO]**  
+Informe seu nome e e-mail. O guia chega em segundos.
+
+### Campos
+
+**[ORIGINAL]**  
+- Nome * (placeholder: "Seu nome")  
+- E-mail * (placeholder: "seu@email.com")  
+
+**[NOVO]**  
+- Nome * (placeholder: "Seu nome completo")  
+- E-mail * (placeholder: "Seu melhor e-mail")  
+
+### Botão
+
+**[ORIGINAL]**  
+Quero receber o guia
+
+**[NOVO]**  
+Enviar meu guia gratuito →
+
+### Texto de segurança
+
+**[ORIGINAL]**  
+Seus dados estão seguros. Não enviamos spam.
+
+**[NOVO]**  
+Seus dados estão protegidos. Sem spam — apenas o guia.
+
+---
+---
+
+# TEXTOS GLOBAIS (APARECEM EM MAIS DE UMA PÁGINA)
+
+---
+
+## Title tag (SEO)
+
+**[ORIGINAL]**  
+Leonardo Sousa | Consultoria Financeira Personalizada
+
+**[NOVO]**  
+Leonardo Sousa | Consultoria Financeira Independente
+
+---
+
+## Meta Description (SEO — se configurável)
+
+**[ORIGINAL]**  
+*(provavelmente não definida ou genérica)*
+
+**[NOVO]**  
+Consultoria financeira independente para empresários, investidores e famílias de alta renda. Proteção patrimonial, investimentos estratégicos e acompanhamento contínuo. Sem conflito de interesses.
+
+---
+---
+
+# NOTAS DO COPYWRITER
+
+## Princípios aplicados nesta reescrita:
+
+**1. Especificidade vence generalidade.** O texto original usava muitas expressões genéricas ("soluções completas", "atendimento humanizado", "visão de longo prazo"). A versão nova é concreta: "12 reuniões por ano", "a partir de R$ 300 mil", "eu ligo antes que você precise me procurar". O leitor retém dados, não adjetivos.
+
+**2. A dor do cliente é mais poderosa que a promessa do consultor.** O hero original falava sobre o Leonardo ("Há mais de 12 anos..."). O novo hero fala sobre o problema do cliente ("Seu patrimônio merece mais do que um gerente de banco"). A primeira pergunta do visitante nunca é "quem é esse cara?" — é "isso resolve meu problema?".
+
+**3. Perguntas do FAQ devem soar como o cliente fala, não como o consultor escreve.** "Qual é o perfil ideal para contar com sua consultoria?" virou "Para quem é essa consultoria?". Pessoas não digitam "perfil ideal" no Google — digitam "pra quem é isso?". FAQ acessível converte mais.
+
+**4. CTAs devem indicar o que o cliente ganha, não o que ele faz.** "Agende uma reunião confidencial" é instrução. "Agendar conversa estratégica" é benefício implícito. "Quero um plano feito para mim" é desejo — e desejo gera clique.
+
+**5. Prova social numérica não deve ser alterada.** Depoimentos reais de clientes são sagrados. Eu reescrevi tudo ao redor deles, mas não toquei em uma vírgula dos depoimentos. A autenticidade de um depoimento está na imperfeição — se parecer "bom demais", parece inventado.
+
+**6. O texto do diferencial mais poderoso não é o prêmio — é a ausência de conflito de interesses.** O card sobre ética foi reescrito para ser o mais direto e contundente da seção. "Não recebo comissão de produto" é a frase que mais diferencia um consultor independente de um assessor vinculado — e ela precisa estar em destaque.
+
+**7. Microcopy importa.** Labels de formulário, placeholders, textos abaixo de botões, disclaimers — tudo foi revisado. "Investimento Inicial" virou "Quanto você tem hoje para investir?" porque formulários conversacionais convertem até 40% mais que labels técnicos.
+
+**8. O ano do copyright estava desatualizado.** 2025 → 2026. Detalhe pequeno, mas um visitante atento nota — e nota errada transmite descuido.
+
+---
+
+*Documento produzido em 05/02/2026 — Copy completa para page-clone--leonardodesous1.replit.app*
