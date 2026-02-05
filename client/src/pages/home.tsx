@@ -610,7 +610,7 @@ export default function Home() {
       </section>
 
       {/* Case Study Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#f0fdf4]">
         <div className="container mx-auto px-4 md:px-6">
           <motion.div {...fadeInUp} className="text-center mb-16">
             <div className="flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-[2px] text-primary mb-4">
@@ -850,7 +850,7 @@ export default function Home() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20 bg-[#F8FAFC]">
+      <section className="py-20 bg-white">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid md:grid-cols-12 gap-12">
             <motion.div {...fadeInLeft} className="md:col-span-4">
@@ -928,7 +928,7 @@ export default function Home() {
       </section>
 
       {/* CTA Banner */}
-      <section className="py-12">
+      <section className="py-12 bg-[#f0fdf4]">
         <div className="container mx-auto px-4 md:px-6">
           <motion.div 
             {...fadeInUp}
