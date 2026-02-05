@@ -240,11 +240,11 @@ export default function Home() {
               
               <motion.div variants={fadeIn} initial="initial" animate="animate" transition={{ delay: 0.3 }} className="flex flex-wrap gap-6 pt-2 text-sm">
                 <div className="flex items-center gap-2">
-                  <span className="text-primary font-bold text-2xl">12+</span>
+                  <span className="text-primary font-bold text-2xl">5+</span>
                   <span className="text-gray-400">Anos no Mercado<br/>Financeiro</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-primary font-bold text-2xl">200+</span>
+                  <span className="text-primary font-bold text-2xl">60+</span>
                   <span className="text-gray-400">Famílias Sob<br/>Consultoria</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -300,11 +300,11 @@ export default function Home() {
                </p>
 
                <p className="text-gray-600 leading-relaxed">
-                 Comecei neste mercado há mais de 12 anos e, desde o primeiro dia, uma coisa ficou clara para mim: o problema nunca foi falta de produto financeiro. O problema sempre foi falta de alguém que olhasse para a vida inteira do cliente — não apenas para a carteira.
+                 Comecei neste mercado há mais de 5 anos e, desde o primeiro dia, uma coisa ficou clara para mim: o problema nunca foi falta de produto financeiro. O problema sempre foi falta de alguém que olhasse para a vida inteira do cliente — não apenas para a carteira.
                </p>
 
                <p className="text-gray-600 leading-relaxed">
-                 Atendi mais de 200 famílias. Protegi patrimônios em crises que fizeram muita gente perder o sono. E entendi que o que separa um bom consultor de um consultor excepcional não é o conhecimento técnico — é a consistência de estar presente, reunião após reunião, ano após ano, mesmo quando o mercado não dá manchete.
+                 Atendi mais de 60 famílias. Protegi patrimônios em crises que fizeram muita gente perder o sono. E entendi que o que separa um bom consultor de um consultor excepcional não é o conhecimento técnico — é a consistência de estar presente, reunião após reunião, ano após ano, mesmo quando o mercado não dá manchete.
                </p>
                
                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-8 border-gray-100 mt-8">
@@ -779,7 +779,7 @@ export default function Home() {
                 <AccordionItem value="item-0" className="bg-white px-6 rounded-xl border-none shadow-sm">
                   <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6 text-left">O que é o Método V.I.D.A.?</AccordionTrigger>
                   <AccordionContent className="text-gray-500 pb-6 leading-relaxed">
-                    O Método V.I.D.A. é minha metodologia proprietária de consultoria financeira, desenvolvida ao longo de mais de 12 anos de experiência. Ele cobre todo o ciclo do relacionamento com você em 4 fases: Visão (diagnóstico inicial), Investimentos (reuniões estratégicas), Diagnóstico (plano personalizado) e Acompanhamento (12 reuniões por ano). O objetivo é que sua vida financeira seja gerida de forma completa, cobrindo 5 áreas essenciais: liquidez, proteção, investimentos, aposentadoria e sucessão.
+                    O Método V.I.D.A. é minha metodologia proprietária de consultoria financeira, desenvolvida ao longo de mais de 5 anos de experiência. Ele cobre todo o ciclo do relacionamento com você em 4 fases: Visão (diagnóstico inicial), Investimentos (reuniões estratégicas), Diagnóstico (plano personalizado) e Acompanhamento (12 reuniões por ano). O objetivo é que sua vida financeira seja gerida de forma completa, cobrindo 5 áreas essenciais: liquidez, proteção, investimentos, aposentadoria e sucessão.
                   </AccordionContent>
                 </AccordionItem>
                 <AccordionItem value="item-01" className="bg-white px-6 rounded-xl border-none shadow-sm">

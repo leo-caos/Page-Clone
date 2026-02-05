@@ -94,7 +94,7 @@ const timeline = [
   {
     year: "2022",
     title: "Reconhecimento Nacional",
-    description: "Alcancei a marca de mais de 200 famílias atendidas com estratégias personalizadas de proteção patrimonial."
+    description: "Alcancei a marca de mais de 60 famílias atendidas com estratégias personalizadas de proteção patrimonial."
   },
   {
     year: "2025",
