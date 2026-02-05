@@ -39,7 +39,7 @@ export default function Terms() {
             <h2 className="text-xl font-semibold text-gray-900">2. Sobre os Serviços</h2>
             <p>
               Leonardo Sousa oferece serviços de consultoria financeira personalizada, incluindo planejamento patrimonial, 
-              assessoria de investimentos, planejamento sucessório e gestão de riscos. Os serviços são prestados de forma 
+              consultoria de investimentos, planejamento sucessório e gestão de riscos. Os serviços são prestados de forma 
               independente e personalizada para cada cliente.
             </p>
             <p>

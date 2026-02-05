@@ -773,7 +773,7 @@ export default function Home() {
                     Economizou 30% em impostos
                   </div>
                   <p className="font-medium text-gray-800 mb-6 text-sm leading-relaxed">
-                    "O Leonardo está sempre atento às melhores oportunidades. Demonstra segurança e clareza no conhecimento técnico. A frequência de contato para me atualizar é algo que sempre destaco. Sempre que tenho a oportunidade, recomendo a assessoria dele para meus contatos."
+                    "O Leonardo está sempre atento às melhores oportunidades. Demonstra segurança e clareza no conhecimento técnico. A frequência de contato para me atualizar é algo que sempre destaco. Sempre que tenho a oportunidade, recomendo a consultoria dele para meus contatos."
                   </p>
                   <div className="flex items-center gap-3">
                     <div>
@@ -871,7 +871,7 @@ export default function Home() {
                 <AccordionItem value="item-2" className="bg-white px-6 rounded-xl border-none shadow-sm">
                   <AccordionTrigger className="hover:no-underline font-bold text-gray-800 py-6 text-left">Existe um valor mínimo para ser atendido?</AccordionTrigger>
                   <AccordionContent className="text-gray-500 pb-6 leading-relaxed">
-                    Sim. Trabalho com clientes a partir de R$ 300 mil em patrimônio investido ou com capacidade de aporte mensal relevante. Esse patamar permite que eu monte uma estratégia diversificada de verdade — com impacto real nos seus resultados.
+                    Sim. Trabalho com clientes a partir de R$ 500 mil em patrimônio investido ou com capacidade de aporte mensal relevante. Esse patamar permite que eu monte uma estratégia diversificada de verdade — com impacto real nos seus resultados.
                   </AccordionContent>
                 </AccordionItem>
                 <AccordionItem value="item-3" className="bg-white px-6 rounded-xl border-none shadow-sm">
