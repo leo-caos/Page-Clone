@@ -668,43 +668,60 @@ export default function Home() {
 
           {/* Diferenciais Cards - Integrado abaixo do Caso Prático */}
           <motion.div {...fadeInUp} className="mt-8">
-            <h3 className="text-2xl font-bold text-[#1e3a34] text-center mb-8">O que você recebe como cliente</h3>
-            <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
-              <div className="bg-gray-50 p-6 rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300 border border-transparent hover:border-gray-100">
-                <div className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-primary mb-4">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-trophy w-5 h-5"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-                </div>
-                <h4 className="font-bold text-lg mb-2 text-slate-900">Reconhecido Entre os Melhores do Mundo</h4>
-                <p className="text-xs text-gray-500 leading-relaxed">Premiado em Dubai como Top 25 Prudential Global. Não é título de gaveta — é resultado de anos de clientes satisfeitos, patrimônios protegidos e crescimento consistente.</p>
+            <div className="grid md:grid-cols-[40%_1fr] gap-8 items-stretch">
+              <div className="hidden md:block">
+                <img 
+                  src="/attached_assets/foto-leo-dubai-optimized.jpg" 
+                  alt="Leonardo Sousa - Top 25 Prudential Global em Dubai" 
+                  className="w-full h-full object-cover rounded-2xl"
+                  data-testid="img-dubai-trophy"
+                />
               </div>
+              <div>
+                <h3 className="text-2xl font-bold text-[#1e3a34] mb-6">O que você recebe como cliente</h3>
+                <img 
+                  src="/attached_assets/foto-leo-dubai-optimized.jpg" 
+                  alt="Leonardo Sousa - Top 25 Prudential Global em Dubai" 
+                  className="md:hidden w-full h-64 object-cover rounded-2xl mb-6"
+                  data-testid="img-dubai-trophy-mobile"
+                />
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="bg-gray-50 p-5 rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300 border border-transparent hover:border-gray-100">
+                    <div className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-primary mb-3">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-trophy w-5 h-5"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                    </div>
+                    <h4 className="font-bold text-base mb-2 text-slate-900">Reconhecido Entre os Melhores do Mundo</h4>
+                    <p className="text-xs text-gray-500 leading-relaxed">Premiado em Dubai como Top 25 Prudential Global. Não é título de gaveta — é resultado de anos de clientes satisfeitos.</p>
+                  </div>
 
-              <div className="bg-gray-50 p-6 rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300 border border-transparent hover:border-gray-100">
-                <div className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-primary mb-4">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-graduation-cap w-5 h-5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                </div>
-                <h4 className="font-bold text-lg mb-2 text-slate-900">Formação Técnica de Ponta</h4>
-                <div className="text-xs text-gray-500 leading-relaxed space-y-1">
-                  <div>• CEA – ANBIMA (Especialista em Investimentos)</div>
-                  <div>• Pós-graduação em Finanças — PUC-RS</div>
-                  <div>• Gestão de Ativos — Universidade de Genebra</div>
-                  <div>• Planejamento Patrimonial e Holdings</div>
-                </div>
-              </div>
+                  <div className="bg-gray-50 p-5 rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300 border border-transparent hover:border-gray-100">
+                    <div className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-primary mb-3">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-graduation-cap w-5 h-5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    </div>
+                    <h4 className="font-bold text-base mb-2 text-slate-900">Formação Técnica de Ponta</h4>
+                    <div className="text-xs text-gray-500 leading-relaxed space-y-1">
+                      <div>• CEA – ANBIMA</div>
+                      <div>• Pós-graduação em Finanças — PUC-RS</div>
+                      <div>• Gestão de Ativos — Univ. Genebra</div>
+                    </div>
+                  </div>
 
-              <div className="bg-gray-50 p-6 rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300 border border-transparent hover:border-gray-100">
-                <div className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-primary mb-4">
-                  <Users className="w-5 h-5" />
-                </div>
-                <h4 className="font-bold text-lg mb-2 text-slate-900">12 Reuniões Por Ano. No Mínimo.</h4>
-                <p className="text-xs text-gray-500 leading-relaxed">Reuniões mensais, trimestrais e uma revisão anual completa. Você sabe exatamente onde está, para onde vai e o que precisa ajustar. Eu ligo para você antes que você precise me procurar.</p>
-              </div>
+                  <div className="bg-gray-50 p-5 rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300 border border-transparent hover:border-gray-100">
+                    <div className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-primary mb-3">
+                      <Users className="w-5 h-5" />
+                    </div>
+                    <h4 className="font-bold text-base mb-2 text-slate-900">12 Reuniões Por Ano. No Mínimo.</h4>
+                    <p className="text-xs text-gray-500 leading-relaxed">Reuniões mensais, trimestrais e revisão anual completa. Eu ligo antes que você precise me procurar.</p>
+                  </div>
 
-              <div className="bg-gray-50 p-6 rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300 border border-transparent hover:border-gray-100">
-                <div className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-primary mb-4">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-lock w-5 h-5"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <div className="bg-gray-50 p-5 rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300 border border-transparent hover:border-gray-100">
+                    <div className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-primary mb-3">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-lock w-5 h-5"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </div>
+                    <h4 className="font-bold text-base mb-2 text-slate-900">Sem Conflito de Interesses. Ponto.</h4>
+                    <p className="text-xs text-gray-500 leading-relaxed">Não recebo comissão de produto. Meu único compromisso é com o seu patrimônio.</p>
+                  </div>
                 </div>
-                <h4 className="font-bold text-lg mb-2 text-slate-900">Sem Conflito de Interesses. Ponto.</h4>
-                <p className="text-xs text-gray-500 leading-relaxed">Não recebo comissão de produto. Não tenho meta de captação. Meu único compromisso é com o seu patrimônio — e a única pessoa que me paga é você. Isso muda tudo.</p>
               </div>
             </div>
 
@@ -825,7 +842,7 @@ export default function Home() {
                 data-testid="button-newsletter-banner"
                 className="bg-primary hover:bg-primary/90 text-white rounded-full px-6 h-11 text-sm font-medium whitespace-nowrap"
               >
-                Assinar newsletter <ArrowRight className="ml-1 w-4 h-4" />
+                Leia a última carta <ArrowRight className="ml-1 w-4 h-4" />
               </Button>
             </a>
           </div>

@@ -1,0 +1,41 @@
+# Instrução para Replit — Recolocar Foto do Prêmio em Dubai
+
+## O que mudou
+A seção de Diferenciais foi reestruturada e perdeu a foto do Leonardo segurando o troféu da premiação Top 25 Prudential em Dubai. Essa foto precisa voltar — é prova visual de autoridade.
+
+## O que fazer
+
+### Alterar o layout da seção "O que você recebe como cliente"
+
+**Layout atual:**
+- Título "O que você recebe como cliente" centralizado
+- 4 cards em grid 2x2 abaixo
+- Botão "Vamos conversar sobre o que faz sentido para você →"
+
+**Novo layout (side-by-side):**
+- **Lado esquerdo (40-45% da largura):** Foto do Leonardo segurando o troféu em Dubai (a mesma imagem que existia antes na seção de diferenciais antiga — deve estar nos assets do projeto)
+- **Lado direito (55-60% da largura):** Título "O que você recebe como cliente" + 4 cards em grid 2x2
+- **Abaixo (full width):** Botão "Vamos conversar sobre o que faz sentido para você →"
+
+### Referência visual
+O layout é o mesmo que existia na seção "Por que sou diferente" antes da reestruturação: foto à esquerda ocupando a altura dos 4 cards, cards à direita em grid 2x2.
+
+### Especificações
+- A foto deve ter `object-fit: cover` e acompanhar a altura dos cards
+- Border-radius sutil nos cantos da imagem (mesmo padrão da foto na seção Sobre)
+- Em mobile (responsivo): foto aparece acima dos cards, full width
+- Não adicionar nenhum texto extra — a foto fala por si
+- Manter todos os 4 cards e o botão CTA exatamente como estão
+
+### Alteração adicional — Botão da Newsletter
+Na seção do banner da newsletter (faixa horizontal entre Depoimentos e FAQ):
+- **Texto atual do botão:** "Assinar newsletter →"
+- **Novo texto do botão:** "Leia a última carta →"
+- Manter o mesmo link (Substack) e o mesmo estilo visual
+
+## Checklist
+- [ ] Foto do troféu em Dubai aparece ao lado esquerdo dos 4 cards de diferenciais
+- [ ] Layout side-by-side no desktop, empilhado no mobile
+- [ ] Nenhum card ou texto foi alterado
+- [ ] Botão da newsletter agora diz "Leia a última carta →"
+- [ ] Link do botão da newsletter continua apontando para o Substack
