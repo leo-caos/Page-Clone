@@ -1,0 +1,293 @@
+DOCUMENTO DE IMPLEMENTAÇÃO — 0.5 PONTOS FINAIS
+Cliente: Leonardo Sousa
+Site: https://page-clone--leonardodesous1.replit.app/
+Data: 05/02/2026
+
+SEÇÕES A ADICIONAR
+1. CASO DE ESTUDO (após "Método V.I.D.A.")
+2. POR QUE APENAS 5 CLIENTES/TRIMESTRE (após "Por que sou diferente")
+3. CARTAS DE VIDA E PATRIMÔNIO (após "Depoimentos", antes de "FAQ")
+
+
+1. CASO DE ESTUDO
+Posição no site:
+Após a seção "Método V.I.D.A.", antes de "Por que sou diferente"
+Estrutura:
+
+Fundo: Branco (#FFFFFF)
+Layout: Duas colunas (50% / 50%)
+Espaçamento: Padding 80px topo/baixo, 60px laterais
+
+
+CONTEÚDO:
+Headline (centralizado):
+⭐ COMO FUNCIONA NA PRÁTICA
+Fonte: 14px, peso 600, cor verde menta #3ecf8e, espaçamento letras 2px, maiúsculas
+Título principal (centralizado):
+Um Exemplo Real de Reestruturação Patrimonial
+Fonte: 36px, peso 700, cor verde escuro #1e3a34, margem bottom 16px
+Subtítulo (centralizado):
+Como reorganizamos um patrimônio de R$850k e aumentamos 
+a segurança financeira de uma família em 90 dias.
+Fonte: 18px, peso 400, cor cinza escuro #2d3748, margem bottom 60px, max-width 800px
+
+COLUNA ESQUERDA (Antes):
+Badge de alerta:
+⚠️ SITUAÇÃO INICIAL
+Badge com fundo vermelho claro, texto vermelho escuro, padding 8px 16px, border-radius 20px
+Texto:
+Cliente: Advogado sócio, 38 anos, casado, 2 filhos
+Patrimônio: R$850k investido
+Renda mensal: R$45k
+
+O PROBLEMA:
+→ 90% em CDB e Tesouro de 3 bancos diferentes
+→ Sem reserva de emergência organizada
+→ Seguros desatualizados (apólice de 2018)
+→ Nenhuma diversificação internacional
+→ Dependência 100% de renda ativa
+
+RISCO REAL:
+Em caso de afastamento por doença, a família teria 
+apenas 4 meses de cobertura. Patrimônio concentrado 
+em renda fixa não acompanharia inflação de longo prazo.
+Fonte corpo: 16px, peso 400, cor cinza escuro #2d3748, line-height 1.8
+Títulos internos ("O PROBLEMA", "RISCO REAL"): peso 700, cor verde escuro #1e3a34
+Setas (→): cor verde menta #3ecf8e
+
+COLUNA DIREITA (Depois):
+Badge de sucesso:
+✅ SOLUÇÃO IMPLEMENTADA
+Badge com fundo verde claro, texto verde escuro, padding 8px 16px, border-radius 20px
+Texto:
+FASE 1 - DIAGNÓSTICO (2 semanas)
+→ Mapeamento completo das 5 áreas V.I.D.A.
+→ Análise de proteção familiar
+→ Projeção de independência financeira 20 anos
+
+FASE 2 - REESTRUTURAÇÃO (60 dias)
+→ Criação de reserva de emergência: R$180k (6 meses)
+→ Diversificação: Renda Fixa 45%, Multimercado 20%, 
+   Ações BR 15%, FIIs 10%, Dólar 10%
+→ Seguros estratégicos: Vida R$2M + Invalidez R$1.5M
+→ Início de portfólio internacional (ETFs globais)
+
+FASE 3 - ACOMPANHAMENTO (12 meses)
+→ Reuniões mensais + revisão trimestral
+→ Rebalanceamento automático
+→ Ajustes conforme mudanças de renda
+
+RESULTADO:
+✓ Família protegida por 24 meses (antes: 4 meses)
+✓ Diversificação real implementada em 6 classes
+✓ Exposição internacional: 0% → 10%
+✓ Projeção de independência: não existia → 18 anos
+✓ Cliente dorme tranquilo (antes: acordava preocupado)
+Fonte corpo: 16px, peso 400, cor cinza escuro #2d3748, line-height 1.8
+Títulos de fase ("FASE 1", "FASE 2", etc.): peso 700, cor verde escuro #1e3a34
+Setas (→): cor verde menta #3ecf8e
+Checkmarks (✓): cor verde menta #3ecf8e
+
+DEPOIMENTO (abaixo das duas colunas, centralizado):
+💬 "O Leonardo está sempre atento às melhores oportunidades. 
+Demonstra segurança e clareza no conhecimento técnico. 
+A frequência de contato para me atualizar é algo que sempre 
+destaco. Sempre que tenho a oportunidade, recomendo a assessoria 
+dele para meus contatos."
+
+— Alyson Raphael, Advogado
+Cliente desde 2021
+Container com fundo verde muito claro (#f0fdf4), padding 40px, border-radius 16px, max-width 900px, centralizado
+Texto: 18px, peso 400, cor verde escuro #1e3a34, line-height 1.8
+Assinatura: 16px, peso 600, cor verde escuro #1e3a34, margem top 20px
+
+CTA (abaixo do depoimento, centralizado):
+[Botão branco com borda verde]
+Solicitar diagnóstico do meu patrimônio →
+Botão: fundo branco, borda 2px verde menta #3ecf8e, padding 16px 32px, border-radius 30px, texto verde escuro #1e3a34, peso 600
+Hover: fundo verde menta #3ecf8e, texto branco
+Link: leva para página de diagnóstico
+
+
+2. POR QUE APENAS 5 CLIENTES/TRIMESTRE
+Posição no site:
+Após "Por que sou diferente", antes de "Perfil de quem atendo"
+Estrutura:
+
+Fundo: Verde escuro (#1e3a34)
+Layout: Coluna única, centralizado
+Espaçamento: Padding 80px topo/baixo, 60px laterais, max-width 900px
+
+
+CONTEÚDO:
+Headline (centralizado):
+⭐ ESCASSEZ COMO PRINCÍPIO
+Fonte: 14px, peso 600, cor verde menta #3ecf8e, espaçamento letras 2px, maiúsculas
+Título principal (centralizado):
+Por Que Aceito Apenas 5 Novos Clientes Por Trimestre
+Fonte: 36px, peso 700, cor branco #FFFFFF, margem bottom 60px
+
+BLOCO 1: MATEMÁTICA
+Subtítulo:
+A Matemática da Excelência
+Fonte: 24px, peso 700, cor verde menta #3ecf8e, margem bottom 20px
+Texto:
+Cada cliente do Método V.I.D.A. recebe:
+
+→ 12 reuniões por ano (mínimo)
+→ 1 revisão trimestral completa
+→ 1 reestruturação anual profunda
+→ Acesso direto via WhatsApp
+
+Isso significa 720 horas de atendimento dedicado por ano 
+para minha carteira de 60 famílias.
+
+Matematicamente, não consigo manter esse padrão de excelência 
+com mais clientes. Qualidade não escala. Processos, sim. 
+Mas atenção personalizada, não.
+Fonte: 18px, peso 400, cor branco #FFFFFF, line-height 1.8, margem bottom 60px
+Setas (→): cor verde menta #3ecf8e
+
+BLOCO 2: FILOSOFIA
+Subtítulo:
+Escolha Consciente
+Fonte: 24px, peso 700, cor verde menta #3ecf8e, margem bottom 20px
+Texto:
+A diferença entre ter 200 clientes e ter 60 clientes não é 
+só numérica — é filosófica.
+
+Com 200 clientes:
+→ Você vira gerente de relacionamento
+→ Reuniões viram check-ins rápidos
+→ Estratégia vira execução automática
+→ Cliente vira número
+
+Com 60 clientes:
+→ Você conhece cada situação em detalhe
+→ Reuniões são sessões de planejamento real
+→ Estratégia é personalizada ao extremo
+→ Cliente vira parceria de longo prazo
+
+Eu escolhi o segundo caminho. Conscientemente.
+Fonte: 18px, peso 400, cor branco #FFFFFF, line-height 1.8, margem bottom 60px
+Setas (→): cor verde menta #3ecf8e
+
+BLOCO 3: COMPROMISSO
+Subtítulo:
+O Compromisso
+Fonte: 24px, peso 700, cor verde menta #3ecf8e, margem bottom 20px
+Texto:
+Quando você entra, outra pessoa fica de fora.
+
+Por isso o diagnóstico inicial existe — para garantir que 
+você está no momento certo para esse nível de acompanhamento.
+
+Não é sobre quanto você tem. 
+É sobre o quanto você está disposto a reorganizar.
+
+Se você quer um consultor que responde às 22h porque está 
+revisando seu portfólio antes da reunião de amanhã, você 
+está no lugar certo.
+
+Se você quer alguém que atende 200 pessoas e manda mensagem 
+automática, existem opções melhores no mercado.
+Fonte: 18px, peso 400, cor branco #FFFFFF, line-height 1.8
+
+CTA (abaixo do bloco 3, centralizado):
+[Botão verde menta]
+Verificar se ainda há vagas neste trimestre →
+Botão: fundo verde menta #3ecf8e, padding 16px 32px, border-radius 30px, texto verde escuro #1e3a34, peso 600, margem top 40px
+Hover: fundo branco, texto verde escuro
+Link: leva para página de diagnóstico
+
+
+3. CARTAS DE VIDA E PATRIMÔNIO
+Posição no site:
+Após "Depoimentos", antes de "FAQ"
+Estrutura:
+
+Fundo: Cinza muito claro (#f7fafc)
+Layout: Coluna única, centralizado
+Espaçamento: Padding 80px topo/baixo, 60px laterais, max-width 1000px
+
+
+CONTEÚDO:
+Headline (centralizado):
+📝 CARTAS DE VIDA E PATRIMÔNIO
+Fonte: 14px, peso 600, cor verde menta #3ecf8e, espaçamento letras 2px, maiúsculas
+Título principal (centralizado):
+Reflexões Semanais Sobre Decisões, Processos e Patrimônio
+Fonte: 32px, peso 700, cor verde escuro #1e3a34, margem bottom 20px
+Texto de explicação (centralizado):
+Toda segunda-feira, publico uma carta sobre as decisões 
+que não aparecem em relatórios, mas custam mais 
+que qualquer investimento errado.
+
+Não é sobre mercado. É sobre como vida e patrimônio 
+se conectam — e por que a maioria adia as escolhas 
+mais caras.
+Fonte: 18px, peso 400, cor cinza escuro #2d3748, line-height 1.8, max-width 700px, centralizado, margem bottom 40px
+
+Lista de últimas cartas:
+Últimas cartas publicadas:
+
+→ "As decisões mais caras não estão na carteira"
+→ "Quando o consultor ocupa o cargo de CEO da vida financeira"
+→ "Quando o patrimônio continua, mas a vida já mudou"
+Fonte: 16px, peso 400, cor cinza escuro #2d3748, line-height 2.0
+Setas (→): cor verde menta #3ecf8e
+Margem bottom: 40px
+
+CTA (centralizado):
+[Botão verde]
+Ler cartas completas →
+Botão: fundo verde escuro #1e3a34, padding 16px 32px, border-radius 30px, texto branco, peso 600
+Hover: fundo verde menta #3ecf8e
+Link: https://leonardodesousa.substack.com
+
+Texto de rodapé (abaixo do botão, centralizado):
+✓ Gratuito  ✓ Sem spam  ✓ Cancele quando quiser
+Fonte: 14px, peso 400, cor cinza médio #718096, margem top 20px
+Checkmarks (✓): cor verde menta #3ecf8e
+
+
+ESTRUTURA FINAL DO SITE (ORDEM DAS SEÇÕES)
+1. Hero
+2. Sobre (Leonardo Sousa)
+3. Serviços (5 Áreas da Sua Vida Financeira)
+4. Método V.I.D.A.
+5. 🆕 CASO DE ESTUDO (Como funciona na prática)
+6. Por que sou diferente
+7. 🆕 POR QUE APENAS 5 CLIENTES/TRIMESTRE
+8. Perfil de quem atendo
+9. Depoimentos
+10. 🆕 CARTAS DE VIDA E PATRIMÔNIO
+11. FAQ
+12. CTA Final
+
+OBSERVAÇÕES TÉCNICAS PARA O DEV
+Responsividade:
+
+Em mobile (< 768px):
+
+Caso de Estudo: colunas viram stack vertical (ANTES em cima, DEPOIS embaixo)
+Todos os textos mantêm padding 20px lateral
+Fontes reduzem 20% (ex: 36px → 28px)
+
+
+
+Animações (opcional):
+
+Fade-in suave ao rolar página (scroll reveal)
+Hover nos botões: transição 0.3s
+
+Links:
+
+Todos os CTAs "Solicitar diagnóstico" levam para: /diagnostico (página existente)
+Botão "Ler cartas completas" leva para: https://leonardodesousa.substack.com (abre em nova aba)
+
+
+FIM DO DOCUMENTO
+Total de seções: 3
+Tempo estimado de implementação: 2-4 horas
+Prioridade: Alta (antes de 16/02/2026)

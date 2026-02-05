@@ -579,6 +579,115 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Case Study Section */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4 md:px-6">
+          <motion.div {...fadeInUp} className="text-center mb-16">
+            <div className="flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-[2px] text-primary mb-4">
+              ⭐ COMO FUNCIONA NA PRÁTICA
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a34] mb-4">
+              Um Exemplo Real de Reestruturação Patrimonial
+            </h2>
+            <p className="text-lg text-[#2d3748] max-w-[800px] mx-auto">
+              Como reorganizamos um patrimônio de R$850k e aumentamos a segurança financeira de uma família em 90 dias.
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 gap-8 mb-12">
+            <motion.div {...fadeInLeft} className="bg-gray-50 p-8 rounded-2xl">
+              <span className="inline-block bg-red-100 text-red-700 px-4 py-2 rounded-full text-sm font-semibold mb-6">
+                ⚠️ SITUAÇÃO INICIAL
+              </span>
+              <div className="space-y-4 text-[#2d3748]">
+                <p><strong>Cliente:</strong> Advogado sócio, 38 anos, casado, 2 filhos</p>
+                <p><strong>Patrimônio:</strong> R$850k investido</p>
+                <p><strong>Renda mensal:</strong> R$45k</p>
+                
+                <h4 className="font-bold text-[#1e3a34] pt-4">O PROBLEMA:</h4>
+                <ul className="space-y-2">
+                  <li><span className="text-primary">→</span> 90% em CDB e Tesouro de 3 bancos diferentes</li>
+                  <li><span className="text-primary">→</span> Sem reserva de emergência organizada</li>
+                  <li><span className="text-primary">→</span> Seguros desatualizados (apólice de 2018)</li>
+                  <li><span className="text-primary">→</span> Nenhuma diversificação internacional</li>
+                  <li><span className="text-primary">→</span> Dependência 100% de renda ativa</li>
+                </ul>
+
+                <h4 className="font-bold text-[#1e3a34] pt-4">RISCO REAL:</h4>
+                <p className="text-sm leading-relaxed">
+                  Em caso de afastamento por doença, a família teria apenas 4 meses de cobertura. 
+                  Patrimônio concentrado em renda fixa não acompanharia inflação de longo prazo.
+                </p>
+              </div>
+            </motion.div>
+
+            <motion.div {...fadeInRight} className="bg-gray-50 p-8 rounded-2xl">
+              <span className="inline-block bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold mb-6">
+                ✅ SOLUÇÃO IMPLEMENTADA
+              </span>
+              <div className="space-y-4 text-[#2d3748]">
+                <h4 className="font-bold text-[#1e3a34]">FASE 1 - DIAGNÓSTICO (2 semanas)</h4>
+                <ul className="space-y-1 text-sm">
+                  <li><span className="text-primary">→</span> Mapeamento completo das 5 áreas V.I.D.A.</li>
+                  <li><span className="text-primary">→</span> Análise de proteção familiar</li>
+                  <li><span className="text-primary">→</span> Projeção de independência financeira 20 anos</li>
+                </ul>
+
+                <h4 className="font-bold text-[#1e3a34] pt-2">FASE 2 - REESTRUTURAÇÃO (60 dias)</h4>
+                <ul className="space-y-1 text-sm">
+                  <li><span className="text-primary">→</span> Criação de reserva de emergência: R$180k (6 meses)</li>
+                  <li><span className="text-primary">→</span> Diversificação: Renda Fixa 45%, Multimercado 20%, Ações BR 15%, FIIs 10%, Dólar 10%</li>
+                  <li><span className="text-primary">→</span> Seguros estratégicos: Vida R$2M + Invalidez R$1.5M</li>
+                  <li><span className="text-primary">→</span> Início de portfólio internacional (ETFs globais)</li>
+                </ul>
+
+                <h4 className="font-bold text-[#1e3a34] pt-2">FASE 3 - ACOMPANHAMENTO (12 meses)</h4>
+                <ul className="space-y-1 text-sm">
+                  <li><span className="text-primary">→</span> Reuniões mensais + revisão trimestral</li>
+                  <li><span className="text-primary">→</span> Rebalanceamento automático</li>
+                  <li><span className="text-primary">→</span> Ajustes conforme mudanças de renda</li>
+                </ul>
+
+                <h4 className="font-bold text-[#1e3a34] pt-4">RESULTADO:</h4>
+                <ul className="space-y-1 text-sm">
+                  <li><span className="text-primary">✓</span> Família protegida por 24 meses (antes: 4 meses)</li>
+                  <li><span className="text-primary">✓</span> Diversificação real implementada em 6 classes</li>
+                  <li><span className="text-primary">✓</span> Exposição internacional: 0% → 10%</li>
+                  <li><span className="text-primary">✓</span> Projeção de independência: não existia → 18 anos</li>
+                  <li><span className="text-primary">✓</span> Cliente dorme tranquilo (antes: acordava preocupado)</li>
+                </ul>
+              </div>
+            </motion.div>
+          </div>
+
+          <motion.div {...fadeInUp} className="bg-[#f0fdf4] p-10 rounded-2xl max-w-[900px] mx-auto text-center mb-10">
+            <p className="text-lg text-[#1e3a34] leading-relaxed mb-6">
+              💬 "O Leonardo está sempre atento às melhores oportunidades. 
+              Demonstra segurança e clareza no conhecimento técnico. 
+              A frequência de contato para me atualizar é algo que sempre 
+              destaco. Sempre que tenho a oportunidade, recomendo a assessoria 
+              dele para meus contatos."
+            </p>
+            <p className="font-semibold text-[#1e3a34]">
+              — Alyson Raphael, Advogado<br/>
+              <span className="font-normal text-sm text-gray-600">Cliente desde 2021</span>
+            </p>
+          </motion.div>
+
+          <motion.div {...fadeInUp} className="text-center">
+            <Link href="/diagnostico">
+              <Button 
+                variant="outline"
+                data-testid="button-case-study-diagnostico"
+                className="border-2 border-primary text-[#1e3a34] hover:bg-primary hover:text-white rounded-full px-8 h-14 text-base font-semibold"
+              >
+                Solicitar diagnóstico do meu patrimônio <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Why Choose Section */}
       <section className="py-20 md:py-32 bg-white">
         <div className="container mx-auto px-4 md:px-6">
@@ -650,6 +759,81 @@ export default function Home() {
                </Button>
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      {/* Scarcity Section */}
+      <section className="py-20 bg-[#1e3a34]">
+        <div className="container mx-auto px-4 md:px-6 max-w-[900px]">
+          <motion.div {...fadeInUp} className="text-center mb-16">
+            <div className="flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-[2px] text-primary mb-4">
+              ⭐ ESCASSEZ COMO PRINCÍPIO
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-white">
+              Por Que Aceito Apenas 5 Novos Clientes Por Trimestre
+            </h2>
+          </motion.div>
+
+          <motion.div {...fadeInUp} className="space-y-16">
+            <div>
+              <h3 className="text-2xl font-bold text-primary mb-5">A Matemática da Excelência</h3>
+              <div className="text-white text-lg leading-relaxed space-y-4">
+                <p>Cada cliente do Método V.I.D.A. recebe:</p>
+                <ul className="space-y-2">
+                  <li><span className="text-primary">→</span> 12 reuniões por ano (mínimo)</li>
+                  <li><span className="text-primary">→</span> 1 revisão trimestral completa</li>
+                  <li><span className="text-primary">→</span> 1 reestruturação anual profunda</li>
+                  <li><span className="text-primary">→</span> Acesso direto via WhatsApp</li>
+                </ul>
+                <p>Isso significa 720 horas de atendimento dedicado por ano para minha carteira de 60 famílias.</p>
+                <p>Matematicamente, não consigo manter esse padrão de excelência com mais clientes. Qualidade não escala. Processos, sim. Mas atenção personalizada, não.</p>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-bold text-primary mb-5">Escolha Consciente</h3>
+              <div className="text-white text-lg leading-relaxed space-y-4">
+                <p>A diferença entre ter 200 clientes e ter 60 clientes não é só numérica — é filosófica.</p>
+                <p className="font-semibold">Com 200 clientes:</p>
+                <ul className="space-y-1">
+                  <li><span className="text-primary">→</span> Você vira gerente de relacionamento</li>
+                  <li><span className="text-primary">→</span> Reuniões viram check-ins rápidos</li>
+                  <li><span className="text-primary">→</span> Estratégia vira execução automática</li>
+                  <li><span className="text-primary">→</span> Cliente vira número</li>
+                </ul>
+                <p className="font-semibold pt-4">Com 60 clientes:</p>
+                <ul className="space-y-1">
+                  <li><span className="text-primary">→</span> Você conhece cada situação em detalhe</li>
+                  <li><span className="text-primary">→</span> Reuniões são sessões de planejamento real</li>
+                  <li><span className="text-primary">→</span> Estratégia é personalizada ao extremo</li>
+                  <li><span className="text-primary">→</span> Cliente vira parceria de longo prazo</li>
+                </ul>
+                <p className="pt-4">Eu escolhi o segundo caminho. Conscientemente.</p>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-bold text-primary mb-5">O Compromisso</h3>
+              <div className="text-white text-lg leading-relaxed space-y-4">
+                <p>Quando você entra, outra pessoa fica de fora.</p>
+                <p>Por isso o diagnóstico inicial existe — para garantir que você está no momento certo para esse nível de acompanhamento.</p>
+                <p>Não é sobre quanto você tem. É sobre o quanto você está disposto a reorganizar.</p>
+                <p>Se você quer um consultor que responde às 22h porque está revisando seu portfólio antes da reunião de amanhã, você está no lugar certo.</p>
+                <p>Se você quer alguém que atende 200 pessoas e manda mensagem automática, existem opções melhores no mercado.</p>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div {...fadeInUp} className="text-center mt-12">
+            <Link href="/diagnostico">
+              <Button 
+                data-testid="button-scarcity-vagas"
+                className="bg-primary hover:bg-white hover:text-[#1e3a34] text-[#1e3a34] rounded-full px-8 h-14 text-base font-semibold"
+              >
+                Verificar se ainda há vagas neste trimestre <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
+            </Link>
+          </motion.div>
         </div>
       </section>
 
@@ -754,6 +938,46 @@ export default function Home() {
                 </div>
               </div>
             </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Letters Section */}
+      <section className="py-20 bg-[#f7fafc]">
+        <div className="container mx-auto px-4 md:px-6 max-w-[1000px]">
+          <motion.div {...fadeInUp} className="text-center">
+            <div className="flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-[2px] text-primary mb-4">
+              📝 CARTAS DE VIDA E PATRIMÔNIO
+            </div>
+            <h2 className="text-2xl md:text-3xl font-bold text-[#1e3a34] mb-5">
+              Reflexões Semanais Sobre Decisões, Processos e Patrimônio
+            </h2>
+            <p className="text-lg text-[#2d3748] max-w-[700px] mx-auto leading-relaxed mb-10">
+              Toda segunda-feira, publico uma carta sobre as decisões que não aparecem em relatórios, mas custam mais que qualquer investimento errado.
+              <br/><br/>
+              Não é sobre mercado. É sobre como vida e patrimônio se conectam — e por que a maioria adia as escolhas mais caras.
+            </p>
+            
+            <div className="text-left max-w-[500px] mx-auto mb-10">
+              <p className="text-[#2d3748] font-medium mb-4">Últimas cartas publicadas:</p>
+              <ul className="space-y-3 text-[#2d3748]">
+                <li><span className="text-primary">→</span> "As decisões mais caras não estão na carteira"</li>
+                <li><span className="text-primary">→</span> "Quando o consultor ocupa o cargo de CEO da vida financeira"</li>
+                <li><span className="text-primary">→</span> "Quando o patrimônio continua, mas a vida já mudou"</li>
+              </ul>
+            </div>
+
+            <a href="https://leonardodesousa.substack.com" target="_blank" rel="noopener noreferrer" data-testid="link-letters-substack">
+              <Button 
+                data-testid="button-letters-substack"
+                className="bg-[#1e3a34] hover:bg-primary text-white rounded-full px-8 h-14 text-base font-semibold"
+              >
+                Ler cartas completas <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
+            </a>
+            <p className="text-sm text-gray-500 mt-5">
+              <span className="text-primary">✓</span> Gratuito  <span className="text-primary ml-4">✓</span> Sem spam  <span className="text-primary ml-4">✓</span> Cancele quando quiser
+            </p>
           </motion.div>
         </div>
       </section>
