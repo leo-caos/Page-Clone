@@ -313,7 +313,7 @@ export default function Home() {
                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-graduation-cap"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                    </div>
                    <div className="font-bold text-gray-900 mb-1">Formação Técnica</div>
-                   <div className="text-sm text-gray-500">Pós-graduação em Finanças, Investimentos e Banking — PUC-RS</div>
+                   <div className="text-sm text-gray-500">Pós-graduação em Finanças, Investimentos e Banking — PUC-RS | Gestão de Ativos — Universidade de Genebra | Planejamento Patrimonial e Holdings</div>
                  </div>
                  <div className="bg-gray-50 p-6 rounded-2xl">
                    <div className="text-gray-900 mb-3">
@@ -585,7 +585,7 @@ export default function Home() {
                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-graduation-cap w-5 h-5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                    </div>
                    <h4 className="font-bold text-lg mb-2 text-slate-900">Formação Técnica de Ponta</h4>
-                   <p className="text-xs text-gray-500 leading-relaxed">CEA – ANBIMA e pós-graduação em Finanças e Banking pela PUC-RS. Conhecimento profundo não substitui experiência — mas combinado com 12 anos de mercado, faz toda a diferença.</p>
+                   <p className="text-xs text-gray-500 leading-relaxed">CEA – ANBIMA, pós-graduação em Finanças e Banking pela PUC-RS, especialização em Gestão de Ativos pela Universidade de Genebra e formação em Planejamento Patrimonial e Holdings. Conhecimento profundo combinado com 12 anos de mercado.</p>
                  </div>
 
                  <div className="bg-gray-50 p-6 rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300 border border-transparent hover:border-gray-100">
