@@ -1,0 +1,331 @@
+# PRD — Ajustes na Home do Site Leonardo Sousa
+## Documento de Instrução para Implementação no Replit
+**Data:** 05/02/2026  
+**Versão:** 1.0  
+**Objetivo:** Reduzir a home de 14 seções para 8 seções, eliminando redundâncias e condensando conteúdo excessivo.
+
+---
+
+## VISÃO GERAL DAS MUDANÇAS
+
+A home atual tem 14 seções e excesso de conteúdo. O visitante não consegue hierarquizar a informação. As mudanças abaixo reduzem para 8 seções, mantendo todo o conteúdo essencial e eliminando duplicações.
+
+**Regra geral:** Nenhum estilo visual, cor, tipografia ou identidade visual deve ser alterado. As mudanças são exclusivamente de estrutura e conteúdo.
+
+---
+
+## ESTRUTURA FINAL DA HOME (8 SEÇÕES)
+
+| Ordem | Seção | Status |
+|-------|-------|--------|
+| 1 | Hero | ✅ Manter como está |
+| 2 | Sobre + Público-alvo | 🔄 Modificar (integrar tags de público) |
+| 3 | Serviços — 5 Áreas | ✅ Manter como está |
+| 4 | Método V.I.D.A. | ✅ Manter como está |
+| 5 | Caso Prático + Diferenciais | 🔄 Modificar (condensar + fundir) |
+| 6 | Depoimentos | ✅ Manter como está |
+| 7 | FAQ + Newsletter compacta | 🔄 Modificar (newsletter vira banner) |
+| 8 | CTA Final + Footer | ✅ Manter como está |
+
+---
+
+## MUDANÇA 1 — REMOVER SEÇÃO DO DEPOIMENTO ISOLADO
+
+**O que existe hoje:**  
+Após a seção do Caso Prático, há uma seção com fundo claro contendo apenas o depoimento do Alyson Raphael (Advogado, Cliente desde 2021) e um botão "Solicitar diagnóstico do meu patrimônio".
+
+**Problema:**  
+Esse mesmo depoimento aparece novamente na seção "Resultados que falam por si" (grade com 3 depoimentos). A duplicação transmite falta de clientes e quebra o ritmo da página.
+
+**Ação:**  
+Remover a seção inteira — o bloco com o depoimento isolado do Alyson Raphael + o botão "Solicitar diagnóstico do meu patrimônio". Não mover para outro lugar; o depoimento já está preservado na grade de testimonials.
+
+---
+
+## MUDANÇA 2 — REMOVER SEÇÃO DE ESCASSEZ
+
+**O que existe hoje:**  
+Seção com fundo escuro, título "Por Que Aceito Apenas 5 Novos Clientes Por Trimestre", contendo 3 sub-blocos:
+
+- "A Matemática da Excelência" (lista do que cada cliente recebe + cálculo de 720 horas)
+- "Escolha Consciente" (comparação 200 clientes vs 60 clientes)
+- "O Compromisso" (texto sobre quem entra/sai + posicionamento)
+- Botão "Verificar se ainda há vagas neste trimestre"
+
+**Problema:**  
+É um artigo de blog inteiro (4+ parágrafos) dentro da home. O conceito de escassez já está resolvido de forma mais elegante no Hero com a frase: "Vagas limitadas — aceito no máximo 5 novos clientes por trimestre". Uma frase comunica com mais impacto o que 4 parágrafos diluem.
+
+**Ação:**  
+Remover a seção inteira da home — incluindo todos os 3 sub-blocos e o botão.
+
+**Também remover** a seção de "Perfil de quem eu atendo" (as tags: Empresários e Sócios de Negócios, Médicos, Advogados, Investidores com Patrimônio Relevante, Famílias que Pensam em Legado, Brasileiros com Vida Financeira no Exterior). Esse conteúdo será reaproveitado na seção Sobre (ver Mudança 3).
+
+---
+
+## MUDANÇA 3 — INTEGRAR PÚBLICO-ALVO NA SEÇÃO SOBRE
+
+**O que existe hoje:**  
+A seção "Quem está do outro lado" tem: foto, nome, subtítulo, 2 parágrafos de bio, e 5 cards de credenciais (CEA-ANBIMA, PUC-RS, Genebra, Planejamento Patrimonial, Top 25 Prudential).
+
+Separadamente, mais abaixo na home, existe a seção flutuante "Perfil de quem eu atendo" com 5 tags.
+
+**Ação:**  
+Adicionar as tags de público-alvo como sub-elemento **abaixo dos cards de credenciais** na seção Sobre. Usar o mesmo estilo visual das tags atuais (pills/badges com ícone de check).
+
+Adicionar um pequeno título antes das tags:
+
+**Título:** "Perfil de quem eu atendo:"
+
+**Tags (manter as mesmas):**
+- Empresários e Sócios de Negócios
+- Médicos, Advogados e Profissionais Liberais
+- Investidores com Patrimônio Relevante
+- Famílias que Pensam em Legado
+- Brasileiros com Vida Financeira no Exterior
+
+O layout deve ser: tags em linha (flex-wrap), centralizadas abaixo dos cards de credenciais, com espaçamento adequado. Manter o mesmo estilo visual que já existe hoje nas tags.
+
+---
+
+## MUDANÇA 4 — CONDENSAR CASO PRÁTICO
+
+**O que existe hoje:**  
+Seção "Como Funciona na Prática — Um Exemplo Real de Reestruturação Patrimonial" com layout side-by-side:
+
+- **Lado esquerdo (Situação Inicial):** perfil do cliente, 5 problemas listados, "Risco Real" com explicação
+- **Lado direito (Solução Implementada):** 3 fases detalhadas (Diagnóstico 2 semanas, Reestruturação 60 dias, Acompanhamento 12 meses) com múltiplos sub-itens + bloco "Resultado" com 5 checkmarks
+
+**Problema:**  
+O detalhamento é técnico demais para a home (percentuais de alocação, valores de seguro, fases com timeline). Funciona para uma R2 ou PDF, não para captura de lead.
+
+**Ação:**  
+Substituir o conteúdo atual pelo formato condensado abaixo, mantendo o layout side-by-side e o estilo visual:
+
+### Lado Esquerdo — "ANTES"
+
+**Badge:** ⚠️ SITUAÇÃO INICIAL
+
+**Título:** Advogado sócio, 38 anos, casado, 2 filhos
+
+**Texto simples (sem bullets):**
+
+"Patrimônio de R$850k concentrado em CDB e Tesouro de 3 bancos diferentes. Sem reserva de emergência organizada. Seguros desatualizados desde 2018. Nenhuma diversificação internacional. Em caso de afastamento, a família teria apenas 4 meses de cobertura."
+
+### Lado Direito — "DEPOIS"
+
+**Badge:** ✅ RESULTADO APÓS 12 MESES
+
+**Lista com checkmarks (manter estilo visual atual):**
+
+- ✓ Família protegida por 24 meses (antes: 4 meses)
+- ✓ Diversificação real implementada em 6 classes de ativos
+- ✓ Exposição internacional: 0% → 10%
+- ✓ Projeção de independência financeira: não existia → 18 anos
+- ✓ Reserva de emergência estruturada em 6 meses
+- ✓ Cliente dorme tranquilo (antes: acordava preocupado)
+
+**Remover inteiramente:**
+- As 3 fases intermediárias (Diagnóstico, Reestruturação, Acompanhamento)
+- Os detalhes de alocação (Renda Fixa 45%, Multimercado 20%, etc.)
+- Os valores de seguros (Vida R$2M + Invalidez R$1.5M)
+- O bloco "Risco Real" (a informação da cobertura de 4 meses já está no texto "Antes")
+
+### CTA abaixo do caso prático:
+
+**Botão (manter estilo verde):** "Quero ver como ficaria no meu caso →"  
+**Subtexto:** "Diagnóstico gratuito e sem compromisso"  
+(Linkar para /diagnostico)
+
+---
+
+## MUDANÇA 5 — INTEGRAR DIFERENCIAIS ABAIXO DO CASO PRÁTICO
+
+**O que existe hoje:**  
+Seção separada "Por que sou diferente — O que muda quando você tem um consultor de verdade?" com foto do prêmio Prudential + 4 cards:
+
+1. Reconhecido Entre os Melhores do Mundo
+2. Formação Técnica de Ponta
+3. 12 Reuniões Por Ano. No Mínimo.
+4. Sem Conflito de Interesses. Ponto.
+
+**Problema:**  
+As credenciais (Prudential, formações) já aparecem na seção Sobre. A foto do prêmio duplica a informação do badge "Top 25 Prudential Global". Seção inteira como está é redundante.
+
+**Ação:**  
+Remover a seção de Diferenciais como seção independente. Manter **apenas os 4 cards** e posicioná-los **logo abaixo do Caso Prático condensado** (Mudança 4), como sub-seção.
+
+**Layout dos 4 cards:**
+- Grid 2x2 (como está hoje)
+- Sem foto do prêmio Prudential acima
+- Sem título "Por que sou diferente" nem subtítulo "O que muda quando você tem um consultor de verdade?"
+
+**Novo título simples acima dos 4 cards:**  
+"O que você recebe como cliente"
+
+**Cards — manter exatamente o conteúdo e ícones atuais:**
+
+**Card 1 — Reconhecido Entre os Melhores do Mundo**  
+"Premiado em Dubai como Top 25 Prudential Global. Não é título de gaveta — é resultado de anos de clientes satisfeitos, patrimônios protegidos e crescimento consistente."
+
+**Card 2 — Formação Técnica de Ponta**  
+- CEA – ANBIMA (Especialista em Investimentos)
+- Pós-graduação em Finanças — PUC-RS
+- Gestão de Ativos — Universidade de Genebra
+- Planejamento Patrimonial e Holdings
+
+**Card 3 — 12 Reuniões Por Ano. No Mínimo.**  
+"Reuniões mensais, trimestrais e uma revisão anual completa. Você sabe exatamente onde está, para onde vai e o que precisa ajustar. Eu ligo para você antes que você precise me procurar."
+
+**Card 4 — Sem Conflito de Interesses. Ponto.**  
+"Não recebo comissão de produto. Não tenho meta de captação. Meu único compromisso é com o seu patrimônio — e a única pessoa que me paga é você. Isso muda tudo."
+
+**CTA abaixo dos cards:**
+Manter o botão "Vamos conversar sobre o que faz sentido para você →" que já existe hoje.
+
+---
+
+## MUDANÇA 6 — NEWSLETTER VIRA BANNER COMPACTO
+
+**O que existe hoje:**  
+Seção inteira "Cartas de Vida e Patrimônio" com:
+- Tag "📝 CARTAS DE VIDA E PATRIMÔNIO"
+- Título grande "Reflexões Semanais Sobre Decisões, Processos e Patrimônio"
+- 2 parágrafos de descrição
+- Lista de 3 "últimas cartas publicadas"
+- Botão "Ler cartas completas"
+- Badges (Gratuito, Sem spam, Cancele quando quiser)
+
+**Problema:**  
+Ocupa uma viewport inteira para uma captura secundária de lead. O FAQ abaixo é mais importante para conversão.
+
+**Ação:**  
+Substituir a seção inteira por um **banner horizontal compacto** posicionado **entre a seção de Depoimentos e o FAQ**. O banner deve ter:
+
+**Layout:** Uma faixa horizontal com fundo sutil (cinza claro ou verde muito suave), padding reduzido.
+
+**Lado esquerdo:**
+- Ícone de newsletter (📝 ou envelope)
+- Título: "Cartas de Vida e Patrimônio"
+- Subtítulo: "Toda segunda-feira, uma reflexão sobre decisões que não aparecem em relatórios."
+
+**Lado direito:**
+- Campo de e-mail (placeholder: "Seu melhor e-mail")
+- Botão: "Receber cartas →"
+
+**Remover:**
+- Os 2 parágrafos de descrição
+- A lista de "últimas cartas publicadas"
+- Os badges (Gratuito, Sem spam, Cancele quando quiser)
+- O botão grande "Ler cartas completas"
+
+Toda a informação removida pode ir na página dedicada /newsletter, se existir.
+
+---
+
+## MUDANÇA 7 — AJUSTE NO MENU DE NAVEGAÇÃO
+
+**O que existe hoje:**  
+Header com: Início | Sobre | Método V.I.D.A. | Serviços | Calculadora | [Materiais Gratuitos] | [Diagnóstico Gratuito] | [Agendar Reunião]
+
+São 5 links + 3 botões de ação = 8 itens. Está no limite da retenção cognitiva.
+
+**Ação:**  
+Consolidar "Materiais Gratuitos" e "Diagnóstico Gratuito" em um único botão dropdown:
+
+**Botão:** "Ferramentas Gratuitas" (estilo outline verde, como os botões atuais)
+
+**Dropdown ao clicar/hover:**
+- Diagnóstico V.I.D.A. → linka para /diagnostico
+- Materiais Gratuitos → linka para /materiais
+- Calculadora → linka para /calculadora (e remover "Calculadora" do menu principal)
+
+**Menu final:**  
+Início | Sobre | Método V.I.D.A. | Serviços | [Ferramentas Gratuitas ▾] | [Agendar Reunião]
+
+Resultado: 4 links + 2 botões = 6 itens. Mais limpo e com melhor hierarquia visual.
+
+---
+
+## ORDEM FINAL DAS SEÇÕES NA HOME
+
+Para referência do desenvolvedor, a ordem final de cima para baixo:
+
+```
+1. HERO
+   "Seu patrimônio merece mais do que um gerente de banco"
+   + números (5+, 60+, Top 25) + CTA + frase de escassez
+   [INALTERADO]
+
+2. SOBRE + PÚBLICO-ALVO
+   "Quem está do outro lado" + bio + credenciais
+   + tags de público-alvo integradas abaixo dos cards
+   [MODIFICADO — tags integradas]
+
+3. SERVIÇOS — 5 ÁREAS
+   "As 5 Áreas da Sua Vida Financeira"
+   5 cards (Liquidez, Proteção, Investimentos, Aposentadoria, Sucessão)
+   [INALTERADO]
+
+4. MÉTODO V.I.D.A.
+   4 cards (V-I-D-A) + CTA diagnóstico
+   [INALTERADO]
+
+5. CASO PRÁTICO + DIFERENCIAIS
+   Caso condensado (Antes/Depois) + CTA diagnóstico
+   + 4 cards de diferenciais (grid 2x2) + CTA conversa
+   [MODIFICADO — condensado + fusão]
+
+6. DEPOIMENTOS
+   "Resultados que falam por si"
+   3 testimonials com métricas
+   [INALTERADO]
+
+7. NEWSLETTER (BANNER COMPACTO)
+   Faixa horizontal: título + campo e-mail + botão
+   [MODIFICADO — de seção inteira para banner]
+
+8. FAQ
+   "Antes de agendar, você provavelmente quer saber:"
+   9 perguntas em accordion
+   [INALTERADO]
+
+9. CTA FINAL
+   "O melhor momento para organizar seu patrimônio era ontem"
+   + foto + botão agendar
+   [INALTERADO]
+
+10. FOOTER
+    [INALTERADO]
+```
+
+---
+
+## SEÇÕES REMOVIDAS (NÃO DEVEM EXISTIR NA HOME)
+
+1. ❌ Depoimento isolado do Alyson Raphael (entre caso prático e diferenciais)
+2. ❌ Seção de escassez "Por Que Aceito Apenas 5 Novos Clientes Por Trimestre" (inteira)
+3. ❌ Seção flutuante "Perfil de quem eu atendo" (tags movidas para Sobre)
+4. ❌ Seção de diferenciais como seção independente com foto (cards movidos para abaixo do caso prático)
+5. ❌ Seção de newsletter completa (substituída por banner compacto)
+
+---
+
+## CHECKLIST FINAL DE VALIDAÇÃO
+
+Após implementação, verificar:
+
+- [ ] Depoimento do Alyson Raphael aparece APENAS na grade de depoimentos (não duplicado)
+- [ ] Seção de escassez não existe mais na home
+- [ ] Tags de público-alvo aparecem na seção Sobre, abaixo das credenciais
+- [ ] Caso Prático mostra apenas "Antes" e "Depois" (sem fases intermediárias)
+- [ ] Cards de diferenciais aparecem abaixo do Caso Prático, sem foto do prêmio acima
+- [ ] Newsletter é um banner horizontal compacto (não seção inteira)
+- [ ] Menu tem dropdown "Ferramentas Gratuitas" agrupando Diagnóstico + Materiais + Calculadora
+- [ ] Ordem das seções segue a sequência definida (Hero → Sobre → Serviços → V.I.D.A. → Caso+Diferenciais → Depoimentos → Newsletter Banner → FAQ → CTA → Footer)
+- [ ] Nenhum estilo visual, cor ou tipografia foi alterado
+- [ ] Todos os CTAs e links continuam funcionando
+- [ ] Site responsivo continua funcionando corretamente em mobile
+
+---
+
+*Documento gerado em 05/02/2026 — Pronto para execução no Replit Agent.*
