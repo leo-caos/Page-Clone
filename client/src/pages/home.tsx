@@ -668,12 +668,12 @@ export default function Home() {
 
           {/* Diferenciais Cards - Integrado abaixo do Caso Prático */}
           <motion.div {...fadeInUp} className="mt-8">
-            <div className="grid md:grid-cols-[40%_1fr] gap-8 items-stretch">
+            <div className="grid md:grid-cols-[35%_1fr] gap-8 items-start">
               <div className="hidden md:block">
                 <img 
                   src="https://leonardodesousa.com.br/images/leonardo-sousa-invest.jpeg" 
                   alt="Leonardo Sousa - Top 25 Prudential Global em Dubai" 
-                  className="w-full h-full object-cover rounded-2xl"
+                  className="w-full h-auto max-h-[340px] object-cover object-top rounded-2xl"
                   data-testid="img-dubai-trophy"
                 />
               </div>
