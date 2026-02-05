@@ -235,7 +235,7 @@ export default function Home() {
               </motion.h1>
               
               <motion.p variants={fadeIn} initial="initial" animate="animate" transition={{ delay: 0.2 }} className="text-gray-300 text-lg md:text-xl max-w-xl leading-relaxed">
-                Consultoria financeira independente para quem construiu patrimônio e não quer deixá-lo nas mãos de quem tem metas de venda para bater. Proteção, estratégia e acompanhamento real — com a discrição que você exige.
+                Consultoria financeira independente para quem construiu patrimônio e não quer deixá-lo nas mãos de quem tem metas de venda. Proteção, estratégia e acompanhamento real.
               </motion.p>
               
               <motion.div variants={fadeIn} initial="initial" animate="animate" transition={{ delay: 0.3 }} className="flex flex-wrap gap-6 pt-2 text-sm">
