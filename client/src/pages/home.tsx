@@ -1003,7 +1003,7 @@ export default function Home() {
                  <li><Link href="/diagnostico" data-testid="link-footer-diagnostico" className="hover:text-primary transition-colors">Diagnóstico V.I.D.A.</Link></li>
                  <li><Link href="/quiz-perfil" data-testid="link-footer-quiz" className="hover:text-primary transition-colors">Quiz de Perfil</Link></li>
                  <li><Link href="/calculadora" data-testid="link-footer-calculadora" className="hover:text-primary transition-colors">Calculadora</Link></li>
-                 <li><Link href="/newsletter" data-testid="link-footer-newsletter" className="hover:text-primary transition-colors">Newsletter</Link></li>
+                 <li><a href="https://leonardodesousa.substack.com/" target="_blank" rel="noopener noreferrer" data-testid="link-footer-newsletter" className="hover:text-primary transition-colors">Newsletter</a></li>
                </ul>
              </div>
 
