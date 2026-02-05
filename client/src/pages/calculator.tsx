@@ -7,7 +7,11 @@ import {
   TrendingUp,
   PiggyBank,
   Target,
-  Info
+  Info,
+  BarChart3,
+  CheckCircle2,
+  Loader2,
+  Send
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,8 +19,10 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { SchedulingModal } from "@/components/scheduling-modal";
+import { useToast } from "@/hooks/use-toast";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 40 },
@@ -38,7 +44,132 @@ function parseCurrency(value: string): number {
   return Number(value.replace(/\D/g, '')) || 0;
 }
 
-function InvestmentCalculator() {
+interface EmailCaptureProps {
+  simulationData: Record<string, unknown>;
+  calculatorType: string;
+  onClose: () => void;
+}
+
+function EmailCaptureModal({ simulationData, calculatorType, onClose }: EmailCaptureProps) {
+  const [formData, setFormData] = useState({ name: "", email: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const { toast } = useToast();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/leads/calculator", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          calculatorType,
+          simulationData
+        }),
+      });
+
+      if (!response.ok) throw new Error("Failed to save");
+      setIsSuccess(true);
+      
+      import('@/lib/analytics').then(({ trackLead }) => {
+        trackLead('Calculadora - ' + calculatorType);
+      });
+    } catch (error) {
+      toast({
+        title: "Erro",
+        description: "Tente novamente mais tarde.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <Dialog open onOpenChange={onClose}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle className="text-xl font-bold">
+            {isSuccess ? "Relatório Enviado!" : "Receba seu Relatório Personalizado"}
+          </DialogTitle>
+        </DialogHeader>
+        
+        {isSuccess ? (
+          <div className="py-6 text-center space-y-4">
+            <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
+              <CheckCircle2 className="w-8 h-8 text-primary" />
+            </div>
+            <p className="text-gray-600">
+              Enviamos o relatório completo da sua simulação para o seu e-mail.
+            </p>
+            <Button onClick={onClose} className="mt-4 bg-primary hover:bg-primary/90">
+              Fechar
+            </Button>
+          </div>
+        ) : (
+          <>
+            <p className="text-gray-600 text-sm mb-4">
+              Receba um PDF detalhado com sua simulação, gráficos de evolução e recomendações personalizadas.
+            </p>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="capture-name">Nome</Label>
+                <Input
+                  id="capture-name"
+                  data-testid="input-capture-name"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  required
+                  placeholder="Seu nome"
+                  className="h-11"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="capture-email">E-mail</Label>
+                <Input
+                  id="capture-email"
+                  type="email"
+                  data-testid="input-capture-email"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  required
+                  placeholder="seu@email.com"
+                  className="h-11"
+                />
+              </div>
+              <Button
+                type="submit"
+                data-testid="button-capture-submit"
+                className="w-full bg-primary hover:bg-primary/90 text-white h-11"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Enviando...
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4 mr-2" />
+                    Receber Relatório
+                  </>
+                )}
+              </Button>
+              <p className="text-xs text-gray-500 text-center">
+                Seus dados estão seguros. Não enviamos spam.
+              </p>
+            </form>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function InvestmentCalculator({ onSaveSimulation }: { onSaveSimulation: (data: Record<string, unknown>, type: string) => void }) {
   const [initialAmount, setInitialAmount] = useState(50000);
   const [monthlyContribution, setMonthlyContribution] = useState(2000);
   const [years, setYears] = useState(10);
@@ -52,6 +183,18 @@ function InvestmentCalculator() {
 
   const totalInvested = initialAmount + (monthlyContribution * months);
   const totalEarnings = futureValue - totalInvested;
+
+  const handleSave = () => {
+    onSaveSimulation({
+      initialAmount,
+      monthlyContribution,
+      years,
+      annualRate,
+      futureValue,
+      totalInvested,
+      totalEarnings
+    }, "Simulador de Investimentos");
+  };
 
   return (
     <div className="space-y-8">
@@ -141,6 +284,15 @@ function InvestmentCalculator() {
                 <span className="font-semibold">{totalInvested > 0 ? (futureValue / totalInvested).toFixed(1) : "0"}x</span>
               </div>
             </div>
+
+            <Button 
+              onClick={handleSave}
+              className="w-full bg-white/20 hover:bg-white/30 text-white border-0"
+              data-testid="button-save-investment"
+            >
+              <Send className="w-4 h-4 mr-2" />
+              Receber relatório por e-mail
+            </Button>
           </CardContent>
         </Card>
       </div>
@@ -157,7 +309,7 @@ function InvestmentCalculator() {
   );
 }
 
-function RetirementCalculator() {
+function RetirementCalculator({ onSaveSimulation }: { onSaveSimulation: (data: Record<string, unknown>, type: string) => void }) {
   const [currentAge, setCurrentAge] = useState(35);
   const [retirementAge, setRetirementAge] = useState(60);
   const [currentPatrimony, setCurrentPatrimony] = useState(100000);
@@ -176,6 +328,19 @@ function RetirementCalculator() {
   const monthlyContributionNeeded = deficit > 0 
     ? deficit / ((Math.pow(1 + monthlyRate, monthsToRetirement) - 1) / monthlyRate)
     : 0;
+
+  const handleSave = () => {
+    onSaveSimulation({
+      currentAge,
+      retirementAge,
+      currentPatrimony,
+      monthlyIncome,
+      annualRate,
+      requiredPatrimony,
+      futurePatrimonyWithoutContribution,
+      monthlyContributionNeeded
+    }, "Planejador de Aposentadoria");
+  };
 
   return (
     <div className="space-y-8">
@@ -279,6 +444,15 @@ function RetirementCalculator() {
                 </div>
               )}
             </div>
+
+            <Button 
+              onClick={handleSave}
+              className="w-full bg-white/20 hover:bg-white/30 text-white border-0"
+              data-testid="button-save-retirement"
+            >
+              <Send className="w-4 h-4 mr-2" />
+              Receber relatório por e-mail
+            </Button>
           </CardContent>
         </Card>
       </div>
@@ -294,8 +468,181 @@ function RetirementCalculator() {
   );
 }
 
+function CDIComparisonCalculator({ onSaveSimulation }: { onSaveSimulation: (data: Record<string, unknown>, type: string) => void }) {
+  const [initialAmount, setInitialAmount] = useState(100000);
+  const [years, setYears] = useState(10);
+  const [cdiRate, setCdiRate] = useState(10.5);
+  const [strategicRate, setStrategicRate] = useState(14);
+
+  const months = years * 12;
+  
+  const cdiMonthlyRate = cdiRate / 100 / 12;
+  const strategicMonthlyRate = strategicRate / 100 / 12;
+
+  const cdiFutureValue = initialAmount * Math.pow(1 + cdiMonthlyRate, months);
+  const strategicFutureValue = initialAmount * Math.pow(1 + strategicMonthlyRate, months);
+
+  const cdiEarnings = cdiFutureValue - initialAmount;
+  const strategicEarnings = strategicFutureValue - initialAmount;
+  const difference = strategicFutureValue - cdiFutureValue;
+  const percentageGain = ((strategicFutureValue / cdiFutureValue) - 1) * 100;
+
+  const handleSave = () => {
+    onSaveSimulation({
+      initialAmount,
+      years,
+      cdiRate,
+      strategicRate,
+      cdiFutureValue,
+      strategicFutureValue,
+      difference,
+      percentageGain
+    }, "CDI vs Alocação Estratégica");
+  };
+
+  return (
+    <div className="space-y-8">
+      <div className="grid md:grid-cols-2 gap-8">
+        <div className="space-y-6">
+          <div className="space-y-3">
+            <Label htmlFor="cdi-initial" className="text-base font-medium">
+              Valor Investido
+            </Label>
+            <Input
+              id="cdi-initial"
+              data-testid="input-cdi-initial"
+              type="text"
+              value={formatCurrency(initialAmount)}
+              onChange={(e) => setInitialAmount(parseCurrency(e.target.value))}
+              className="text-lg h-12"
+            />
+          </div>
+
+          <div className="space-y-3">
+            <div className="flex justify-between">
+              <Label className="text-base font-medium">Prazo: {years} anos</Label>
+            </div>
+            <Slider
+              data-testid="slider-cdi-years"
+              value={[years]}
+              onValueChange={(v) => setYears(v[0])}
+              min={1}
+              max={30}
+              step={1}
+              className="py-4"
+            />
+          </div>
+
+          <div className="space-y-3">
+            <div className="flex justify-between">
+              <Label className="text-base font-medium">Taxa CDI: {cdiRate}% a.a.</Label>
+            </div>
+            <Slider
+              data-testid="slider-cdi-rate"
+              value={[cdiRate]}
+              onValueChange={(v) => setCdiRate(v[0])}
+              min={6}
+              max={15}
+              step={0.5}
+              className="py-4"
+            />
+          </div>
+
+          <div className="space-y-3">
+            <div className="flex justify-between">
+              <Label className="text-base font-medium">Alocação Estratégica: {strategicRate}% a.a.</Label>
+            </div>
+            <Slider
+              data-testid="slider-strategic-rate"
+              value={[strategicRate]}
+              onValueChange={(v) => setStrategicRate(v[0])}
+              min={8}
+              max={20}
+              step={0.5}
+              className="py-4"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          <Card className="bg-gray-100 border-0">
+            <CardContent className="p-6">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center">
+                  <PiggyBank className="w-5 h-5 text-gray-600" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-gray-900">100% CDI</h4>
+                  <p className="text-sm text-gray-600">Renda fixa conservadora</p>
+                </div>
+              </div>
+              <div className="text-3xl font-bold text-gray-900 mb-2">
+                {formatCurrency(cdiFutureValue)}
+              </div>
+              <div className="text-sm text-gray-600">
+                Rendimento: {formatCurrency(cdiEarnings)}
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-gradient-to-br from-primary to-primary/80 text-white border-0">
+            <CardContent className="p-6">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                  <TrendingUp className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <h4 className="font-bold">Alocação Estratégica</h4>
+                  <p className="text-sm text-white/80">Carteira diversificada</p>
+                </div>
+              </div>
+              <div className="text-3xl font-bold mb-2">
+                {formatCurrency(strategicFutureValue)}
+              </div>
+              <div className="text-sm text-white/80">
+                Rendimento: {formatCurrency(strategicEarnings)}
+              </div>
+            </CardContent>
+          </Card>
+
+          <div className="bg-green-100 border border-green-200 rounded-xl p-4 text-center">
+            <div className="text-green-800 font-bold text-lg mb-1">
+              + {formatCurrency(difference)} a mais
+            </div>
+            <div className="text-green-600 text-sm">
+              {percentageGain.toFixed(1)}% de ganho adicional em {years} anos
+            </div>
+          </div>
+
+          <Button 
+            onClick={handleSave}
+            className="w-full bg-primary hover:bg-primary/90 text-white"
+            data-testid="button-save-cdi"
+          >
+            <Send className="w-4 h-4 mr-2" />
+            Receber comparativo por e-mail
+          </Button>
+        </div>
+      </div>
+
+      <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start gap-3">
+        <Info className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+        <p className="text-sm text-amber-800">
+          Esta comparação é ilustrativa. Alocações estratégicas envolvem maior risco e volatilidade no curto prazo,
+          mas historicamente tendem a superar o CDI em horizontes longos. Consulte um profissional para definir a melhor estratégia para você.
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export default function CalculatorPage() {
   const [isSchedulingModalOpen, setIsSchedulingModalOpen] = useState(false);
+  const [captureData, setCaptureData] = useState<{ data: Record<string, unknown>; type: string } | null>(null);
+
+  const handleSaveSimulation = (data: Record<string, unknown>, type: string) => {
+    setCaptureData({ data, type });
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -334,31 +681,43 @@ export default function CalculatorPage() {
         <div className="container mx-auto px-4 md:px-6 max-w-5xl">
           <motion.div {...fadeInUp}>
             <Tabs defaultValue="investment" className="w-full">
-              <TabsList className="grid w-full grid-cols-2 mb-8 h-14">
+              <TabsList className="grid w-full grid-cols-3 mb-8 h-14">
                 <TabsTrigger 
                   data-testid="tab-investment"
                   value="investment" 
-                  className="text-base data-[state=active]:bg-primary data-[state=active]:text-white"
+                  className="text-sm data-[state=active]:bg-primary data-[state=active]:text-white"
                 >
-                  <TrendingUp className="w-4 h-4 mr-2" />
-                  Simulador de Investimentos
+                  <TrendingUp className="w-4 h-4 mr-2 hidden sm:block" />
+                  Investimentos
                 </TabsTrigger>
                 <TabsTrigger 
                   data-testid="tab-retirement"
                   value="retirement"
-                  className="text-base data-[state=active]:bg-primary data-[state=active]:text-white"
+                  className="text-sm data-[state=active]:bg-primary data-[state=active]:text-white"
                 >
-                  <PiggyBank className="w-4 h-4 mr-2" />
-                  Planejador de Aposentadoria
+                  <PiggyBank className="w-4 h-4 mr-2 hidden sm:block" />
+                  Aposentadoria
+                </TabsTrigger>
+                <TabsTrigger 
+                  data-testid="tab-cdi"
+                  value="cdi"
+                  className="text-sm data-[state=active]:bg-primary data-[state=active]:text-white"
+                >
+                  <BarChart3 className="w-4 h-4 mr-2 hidden sm:block" />
+                  CDI vs Estratégica
                 </TabsTrigger>
               </TabsList>
 
               <TabsContent value="investment">
-                <InvestmentCalculator />
+                <InvestmentCalculator onSaveSimulation={handleSaveSimulation} />
               </TabsContent>
 
               <TabsContent value="retirement">
-                <RetirementCalculator />
+                <RetirementCalculator onSaveSimulation={handleSaveSimulation} />
+              </TabsContent>
+
+              <TabsContent value="cdi">
+                <CDIComparisonCalculator onSaveSimulation={handleSaveSimulation} />
               </TabsContent>
             </Tabs>
           </motion.div>
@@ -391,7 +750,7 @@ export default function CalculatorPage() {
       <footer className="bg-[#0A2A28] text-white py-8">
         <div className="container mx-auto px-4 md:px-6 text-center">
           <p className="text-gray-400 text-sm">
-            © 2025 Leonardo Sousa. Todos os direitos reservados.
+            © 2026 Leonardo Sousa. Todos os direitos reservados.
           </p>
           <div className="flex justify-center gap-6 mt-4 text-sm">
             <Link href="/privacidade" className="text-gray-400 hover:text-white transition-colors">
@@ -406,6 +765,14 @@ export default function CalculatorPage() {
 
       <WhatsAppButton />
       <SchedulingModal open={isSchedulingModalOpen} onOpenChange={setIsSchedulingModalOpen} />
+      
+      {captureData && (
+        <EmailCaptureModal 
+          simulationData={captureData.data}
+          calculatorType={captureData.type}
+          onClose={() => setCaptureData(null)}
+        />
+      )}
     </div>
   );
 }
