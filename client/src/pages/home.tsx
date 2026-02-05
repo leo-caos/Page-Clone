@@ -101,9 +101,9 @@ export default function Home() {
 
           <div className="hidden md:flex items-center gap-8 text-sm font-medium">
             <a href="#" data-testid="link-nav-inicio" className="text-gray-300 hover:text-white transition-colors">Início</a>
-            <Link href="/sobre"><span data-testid="link-nav-sobre" className="text-gray-300 hover:text-white transition-colors cursor-pointer">Sobre</span></Link>
+            <a href="#about" data-testid="link-nav-sobre" className="text-gray-300 hover:text-white transition-colors cursor-pointer">Sobre</a>
             <a href="#metodo" data-testid="link-nav-metodo" className="text-gray-300 hover:text-white transition-colors">Método V.I.D.A.</a>
-            <Link href="/servicos"><span data-testid="link-nav-servicos" className="text-gray-300 hover:text-white transition-colors cursor-pointer">Serviços</span></Link>
+            <a href="#services" data-testid="link-nav-servicos" className="text-gray-300 hover:text-white transition-colors cursor-pointer">Serviços</a>
             <Link href="/calculadora"><span data-testid="link-nav-calculadora" className="text-gray-300 hover:text-white transition-colors cursor-pointer">Calculadora</span></Link>
           </div>
 
@@ -150,15 +150,14 @@ export default function Home() {
               >
                 Início
               </a>
-              <Link href="/sobre">
-                <span 
-                  data-testid="link-mobile-sobre"
-                  className="text-gray-300 hover:text-white transition-colors py-2 block"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  Sobre
-                </span>
-              </Link>
+              <a 
+                href="#about"
+                data-testid="link-mobile-sobre"
+                className="text-gray-300 hover:text-white transition-colors py-2 block"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Sobre
+              </a>
               <a 
                 href="#metodo"
                 data-testid="link-mobile-metodo"
@@ -167,15 +166,14 @@ export default function Home() {
               >
                 Método V.I.D.A.
               </a>
-              <Link href="/servicos">
-                <span 
-                  data-testid="link-mobile-servicos"
-                  className="text-gray-300 hover:text-white transition-colors py-2 block"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  Serviços
-                </span>
-              </Link>
+              <a 
+                href="#services"
+                data-testid="link-mobile-servicos"
+                className="text-gray-300 hover:text-white transition-colors py-2 block"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Serviços
+              </a>
               <Link href="/calculadora">
                 <span 
                   data-testid="link-mobile-calculadora"
@@ -1123,9 +1121,9 @@ export default function Home() {
                <h4 className="font-bold mb-6 text-sm uppercase tracking-wider">Navegação</h4>
                <ul className="space-y-4 text-sm text-gray-500">
                  <li><a href="#" className="hover:text-primary transition-colors">Início</a></li>
-                 <li><Link href="/sobre" className="hover:text-primary transition-colors">Sobre</Link></li>
+                 <li><a href="#about" className="hover:text-primary transition-colors">Sobre</a></li>
                  <li><a href="#metodo" className="hover:text-primary transition-colors">Método V.I.D.A.</a></li>
-                 <li><Link href="/servicos" className="hover:text-primary transition-colors">Serviços</Link></li>
+                 <li><a href="#services" className="hover:text-primary transition-colors">Serviços</a></li>
                  <li><Link href="/materiais" data-testid="link-footer-materiais" className="hover:text-primary transition-colors">Materiais</Link></li>
                </ul>
              </div>
