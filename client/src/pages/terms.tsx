@@ -145,7 +145,7 @@ export default function Terms() {
             </p>
             <ul className="list-none space-y-2">
               <li><strong>Responsável:</strong> Leonardo Sousa</li>
-              <li><strong>E-mail:</strong> contato@leonardosousa.com.br</li>
+              <li><strong>E-mail:</strong> leonardo@leonardodesousa.com.br</li>
               <li><strong>WhatsApp:</strong> +55 11 98950-5174</li>
             </ul>
           </section>
