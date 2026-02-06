@@ -252,7 +252,8 @@ export async function sendCalculatorLeadEmail(lead: {
     const formatSimData = (d: any) => {
       if (!d) return '';
       const fmt = (v: number) => v != null ? 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-';
-      const pct = (v: number) => v != null ? v.toFixed(1) + '% a.a.' : '-';
+      const pct = (v: number) => v != null ? v.toFixed(1) + '%' : '-';
+      const pctAa = (v: number) => v != null ? v.toFixed(1) + '% a.a.' : '-';
       const fieldLabels: Record<string, string> = {
         initialAmount: 'Aporte Inicial', monthlyContribution: 'Aporte Mensal', years: 'Prazo',
         annualRate: 'Taxa Anual', futureValue: 'Valor Futuro', totalInvested: 'Total Investido',
@@ -260,16 +261,23 @@ export async function sendCalculatorLeadEmail(lead: {
         desiredAge: 'Idade Desejada', currentAge: 'Idade Atual', currentSavings: 'Patrimônio Atual',
         cdiRate: 'Taxa CDI', strategicRate: 'Taxa Estratégica', cdiResult: 'Resultado CDI',
         strategicResult: 'Resultado Estratégico', difference: 'Diferença',
+        retirementAge: 'Idade de Aposentadoria', currentPatrimony: 'Patrimônio Atual',
+        requiredPatrimony: 'Patrimônio Necessário', futurePatrimonyWithoutContribution: 'Patrimônio Futuro (sem aportes)',
+        monthlyContributionNeeded: 'Aporte Mensal Necessário',
+        cdiFutureValue: 'Valor Futuro (CDI)', strategicFutureValue: 'Valor Futuro (Estratégico)',
+        percentageGain: 'Ganho Adicional',
       };
-      const moneyFields = ['initialAmount', 'monthlyContribution', 'futureValue', 'totalInvested', 'totalEarnings', 'monthlyIncome', 'currentSavings', 'cdiResult', 'strategicResult', 'difference'];
+      const moneyFields = ['initialAmount', 'monthlyContribution', 'futureValue', 'totalInvested', 'totalEarnings', 'monthlyIncome', 'currentSavings', 'cdiResult', 'strategicResult', 'difference', 'currentPatrimony', 'requiredPatrimony', 'futurePatrimonyWithoutContribution', 'monthlyContributionNeeded', 'cdiFutureValue', 'strategicFutureValue'];
       const rateFields = ['annualRate', 'cdiRate', 'strategicRate'];
+      const percentFields = ['percentageGain'];
       const yearFields = ['years'];
-      const ageFields = ['desiredAge', 'currentAge'];
+      const ageFields = ['desiredAge', 'currentAge', 'retirementAge'];
       const rows = Object.entries(d).filter(([_, v]) => v != null).map(([key, val]) => {
         const label = fieldLabels[key] || key;
         let display: string;
         if (moneyFields.includes(key)) display = fmt(val as number);
-        else if (rateFields.includes(key)) display = pct(val as number);
+        else if (rateFields.includes(key)) display = pctAa(val as number);
+        else if (percentFields.includes(key)) display = pct(val as number);
         else if (yearFields.includes(key)) display = val + ' anos';
         else if (ageFields.includes(key)) display = val + ' anos';
         else display = String(val);
