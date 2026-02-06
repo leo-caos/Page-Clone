@@ -205,15 +205,6 @@ export default function Materials() {
     .filter(m => activeFilter === "todos" || m.category.includes(activeFilter))
     .sort((a, b) => a.order - b.order);
 
-  const triggerDownload = (material: Material) => {
-    const link = document.createElement('a');
-    link.href = `/attached_assets/${material.fileName}`;
-    link.download = material.fileName;
-    link.target = '_blank';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
 
   const mutation = useMutation({
     mutationFn: async (data: { name: string; email: string; whatsapp?: string; materialId: string; materialTitle: string; materialDescription: string; materialFormat: string; materialPages: string; materialFileName: string }) => {
@@ -248,10 +239,6 @@ export default function Materials() {
       localStorage.setItem("material_user_email", variables.email);
       setUserEmail(variables.email);
       setFormData({ name: "", email: "", whatsapp: "" });
-      const material = materials.find(m => m.id === variables.materialId);
-      if (material) {
-        triggerDownload(material);
-      }
       import('@/lib/analytics').then(({ trackLead }) => {
         trackLead('Material Gratuito - ' + variables.materialTitle);
       });
@@ -273,17 +260,6 @@ export default function Materials() {
   };
 
   const handleMaterialClick = (material: Material) => {
-    if (userEmail) {
-      triggerDownload(material);
-      const newDownloaded = new Set(downloadedMaterials);
-      newDownloaded.add(material.id);
-      setDownloadedMaterials(newDownloaded);
-      localStorage.setItem("downloaded_materials", JSON.stringify(Array.from(newDownloaded)));
-      import('@/lib/analytics').then(({ trackLead }) => {
-        trackLead('Material Gratuito (Retorno) - ' + material.title);
-      });
-      return;
-    }
     setSelectedMaterial(material);
   };
 
@@ -455,7 +431,7 @@ export default function Materials() {
                 <CheckCircle2 className="w-8 h-8 text-primary" />
               </div>
               <p className="text-gray-600">
-                O material <strong>{selectedMaterial?.title}</strong> foi enviado para o seu e-mail.
+                O material <strong>{selectedMaterial?.title}</strong> foi enviado para o seu e-mail. Verifique sua caixa de entrada (e a pasta de spam, por precaução).
               </p>
               <Button 
                 onClick={closeModal}
