@@ -9,7 +9,7 @@ import {
   insertDiagnosticoLeadSchema,
   insertQuizLeadSchema
 } from "@shared/schema";
-import { sendSchedulingLeadEmail, sendMaterialLeadEmail, sendMaterialEmails } from "./email";
+import { sendSchedulingLeadEmail, sendMaterialLeadEmail, sendMaterialEmails, sendNewsletterLeadEmail, sendCalculatorLeadEmail, sendDiagnosticoLeadEmail, sendQuizLeadEmail } from "./email";
 
 const RECAPTCHA_SECRET_KEY = process.env.RECAPTCHA_SECRET_KEY;
 
@@ -167,6 +167,12 @@ export async function registerRoutes(
         return res.status(400).json({ error: "Dados inválidos", details: parsed.error.errors });
       }
       const lead = await storage.createNewsletterLead(parsed.data);
+      
+      sendNewsletterLeadEmail({
+        name: parsed.data.name,
+        email: parsed.data.email
+      }).catch(err => console.error('Failed to send newsletter email:', err));
+      
       res.status(201).json({ success: true, lead });
     } catch (error) {
       console.error("Error creating newsletter lead:", error);
@@ -190,6 +196,14 @@ export async function registerRoutes(
         return res.status(400).json({ error: "Dados inválidos", details: parsed.error.errors });
       }
       const lead = await storage.createCalculatorLead(parsed.data);
+      
+      sendCalculatorLeadEmail({
+        name: parsed.data.name,
+        email: parsed.data.email,
+        calculatorType: parsed.data.calculatorType,
+        simulationData: parsed.data.simulationData
+      }).catch(err => console.error('Failed to send calculator email:', err));
+      
       res.status(201).json({ success: true, lead });
     } catch (error) {
       console.error("Error creating calculator lead:", error);
@@ -213,6 +227,20 @@ export async function registerRoutes(
         return res.status(400).json({ error: "Dados inválidos", details: parsed.error.errors });
       }
       const lead = await storage.createDiagnosticoLead(parsed.data);
+      
+      sendDiagnosticoLeadEmail({
+        name: parsed.data.name,
+        email: parsed.data.email,
+        phone: parsed.data.phone,
+        scoreTotal: parsed.data.scoreTotal,
+        scoreLiquidez: parsed.data.scoreLiquidez,
+        scoreProtecao: parsed.data.scoreProtecao,
+        scoreInvestimentos: parsed.data.scoreInvestimentos,
+        scoreAposentadoria: parsed.data.scoreAposentadoria,
+        scoreSucessao: parsed.data.scoreSucessao,
+        classification: parsed.data.classification
+      }).catch(err => console.error('Failed to send diagnostico email:', err));
+      
       res.status(201).json({ success: true, lead });
     } catch (error) {
       console.error("Error creating diagnostico lead:", error);
@@ -236,6 +264,14 @@ export async function registerRoutes(
         return res.status(400).json({ error: "Dados inválidos", details: parsed.error.errors });
       }
       const lead = await storage.createQuizLead(parsed.data);
+      
+      sendQuizLeadEmail({
+        name: parsed.data.name,
+        email: parsed.data.email,
+        scoreTotal: parsed.data.scoreTotal,
+        profile: parsed.data.profile
+      }).catch(err => console.error('Failed to send quiz email:', err));
+      
       res.status(201).json({ success: true, lead });
     } catch (error) {
       console.error("Error creating quiz lead:", error);

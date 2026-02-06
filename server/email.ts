@@ -127,6 +127,246 @@ export async function sendMaterialLeadEmail(lead: {
   }
 }
 
+export async function sendNewsletterLeadEmail(lead: {
+  name: string;
+  email: string;
+}) {
+  try {
+    const { client, fromEmail } = getResendClient();
+    await client.emails.send({
+      from: fromEmail,
+      to: 'leonardo@leonardodesousa.com.br',
+      subject: `📰 Nova Inscrição Newsletter: ${lead.name}`,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <div style="background: #0A2A28; padding: 20px; text-align: center;">
+            <h1 style="color: #28bd76; margin: 0;">Nova Inscrição — Visão de Mercado</h1>
+          </div>
+          <div style="padding: 30px; background: #f9f9f9;">
+            <h2 style="color: #0A2A28; margin-top: 0;">Dados do Lead</h2>
+            <table style="width: 100%; border-collapse: collapse;">
+              <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Nome:</td>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd;">${lead.name}</td>
+              </tr>
+              <tr>
+                <td style="padding: 10px; font-weight: bold;">Email:</td>
+                <td style="padding: 10px;">${lead.email}</td>
+              </tr>
+            </table>
+          </div>
+          <div style="padding: 15px; background: #0A2A28; text-align: center;">
+            <p style="color: #888; margin: 0; font-size: 12px;">Leonardo Sousa - Consultoria Financeira</p>
+          </div>
+        </div>
+      `
+    });
+    console.log('Email de newsletter enviado com sucesso');
+    return true;
+  } catch (error) {
+    console.error('Erro ao enviar email de newsletter:', error);
+    return false;
+  }
+}
+
+export async function sendCalculatorLeadEmail(lead: {
+  name: string;
+  email: string;
+  calculatorType: string;
+  simulationData?: any;
+}) {
+  try {
+    const { client, fromEmail } = getResendClient();
+    const typeLabels: Record<string, string> = {
+      'investment': 'Simulador de Investimentos',
+      'retirement': 'Planejador de Aposentadoria',
+      'cdi-vs-strategic': 'CDI vs Alocação Estratégica',
+    };
+    const typeLabel = typeLabels[lead.calculatorType] || lead.calculatorType;
+    await client.emails.send({
+      from: fromEmail,
+      to: 'leonardo@leonardodesousa.com.br',
+      subject: `🧮 Nova Simulação: ${lead.name} — ${typeLabel}`,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <div style="background: #0A2A28; padding: 20px; text-align: center;">
+            <h1 style="color: #28bd76; margin: 0;">Novo Lead de Calculadora</h1>
+          </div>
+          <div style="padding: 30px; background: #f9f9f9;">
+            <h2 style="color: #0A2A28; margin-top: 0;">Dados do Lead</h2>
+            <table style="width: 100%; border-collapse: collapse;">
+              <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Nome:</td>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd;">${lead.name}</td>
+              </tr>
+              <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Email:</td>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd;">${lead.email}</td>
+              </tr>
+              <tr>
+                <td style="padding: 10px; font-weight: bold;">Calculadora:</td>
+                <td style="padding: 10px;">${typeLabel}</td>
+              </tr>
+            </table>
+            ${lead.simulationData ? `
+            <div style="margin-top: 20px; padding: 15px; background: #fff; border: 1px solid #ddd; border-radius: 8px;">
+              <h3 style="color: #0A2A28; margin: 0 0 10px; font-size: 14px;">Dados da Simulação:</h3>
+              <pre style="font-size: 12px; color: #666; white-space: pre-wrap; margin: 0;">${JSON.stringify(lead.simulationData, null, 2)}</pre>
+            </div>
+            ` : ''}
+          </div>
+          <div style="padding: 15px; background: #0A2A28; text-align: center;">
+            <p style="color: #888; margin: 0; font-size: 12px;">Leonardo Sousa - Consultoria Financeira</p>
+          </div>
+        </div>
+      `
+    });
+    console.log('Email de calculadora enviado com sucesso');
+    return true;
+  } catch (error) {
+    console.error('Erro ao enviar email de calculadora:', error);
+    return false;
+  }
+}
+
+export async function sendDiagnosticoLeadEmail(lead: {
+  name: string;
+  email: string;
+  phone?: string | null;
+  scoreTotal: number;
+  scoreLiquidez: number;
+  scoreProtecao: number;
+  scoreInvestimentos: number;
+  scoreAposentadoria: number;
+  scoreSucessao: number;
+  classification: string;
+}) {
+  try {
+    const { client, fromEmail } = getResendClient();
+    const scoreBar = (label: string, score: number) => {
+      const color = score >= 80 ? '#28bd76' : score >= 50 ? '#f59e0b' : '#ef4444';
+      return `<tr>
+        <td style="padding: 6px 10px; font-weight: bold; width: 140px;">${label}:</td>
+        <td style="padding: 6px 10px;">
+          <div style="display: inline-block; width: ${score}%; max-width: 200px; height: 16px; background: ${color}; border-radius: 8px; vertical-align: middle;"></div>
+          <span style="margin-left: 8px; font-weight: bold; color: ${color};">${score}/100</span>
+        </td>
+      </tr>`;
+    };
+    await client.emails.send({
+      from: fromEmail,
+      to: 'leonardo@leonardodesousa.com.br',
+      subject: `🏥 Novo Diagnóstico: ${lead.name} — ${lead.classification} (${lead.scoreTotal}/500)`,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <div style="background: #0A2A28; padding: 20px; text-align: center;">
+            <h1 style="color: #28bd76; margin: 0;">Novo Lead de Diagnóstico V.I.D.A.</h1>
+          </div>
+          <div style="padding: 30px; background: #f9f9f9;">
+            <h2 style="color: #0A2A28; margin-top: 0;">Dados do Lead</h2>
+            <table style="width: 100%; border-collapse: collapse;">
+              <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Nome:</td>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd;">${lead.name}</td>
+              </tr>
+              <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Email:</td>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd;">${lead.email}</td>
+              </tr>
+              ${lead.phone ? `<tr>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Telefone:</td>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd;">${lead.phone}</td>
+              </tr>` : ''}
+              <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Classificação:</td>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">${lead.classification}</td>
+              </tr>
+              <tr>
+                <td style="padding: 10px; font-weight: bold;">Score Total:</td>
+                <td style="padding: 10px; font-weight: bold;">${lead.scoreTotal}/500</td>
+              </tr>
+            </table>
+            <h3 style="color: #0A2A28; margin: 20px 0 10px;">Scores por Área</h3>
+            <table style="width: 100%; border-collapse: collapse;">
+              ${scoreBar('Liquidez', lead.scoreLiquidez)}
+              ${scoreBar('Proteção', lead.scoreProtecao)}
+              ${scoreBar('Investimentos', lead.scoreInvestimentos)}
+              ${scoreBar('Aposentadoria', lead.scoreAposentadoria)}
+              ${scoreBar('Sucessão', lead.scoreSucessao)}
+            </table>
+            ${lead.phone ? `
+            <div style="margin-top: 20px; padding: 15px; background: #28bd76; border-radius: 8px; text-align: center;">
+              <a href="https://wa.me/55${lead.phone.replace(/\D/g, '')}" style="color: white; text-decoration: none; font-weight: bold;">
+                📱 Contatar via WhatsApp
+              </a>
+            </div>` : ''}
+          </div>
+          <div style="padding: 15px; background: #0A2A28; text-align: center;">
+            <p style="color: #888; margin: 0; font-size: 12px;">Leonardo Sousa - Consultoria Financeira</p>
+          </div>
+        </div>
+      `
+    });
+    console.log('Email de diagnóstico enviado com sucesso');
+    return true;
+  } catch (error) {
+    console.error('Erro ao enviar email de diagnóstico:', error);
+    return false;
+  }
+}
+
+export async function sendQuizLeadEmail(lead: {
+  name: string;
+  email: string;
+  scoreTotal: number;
+  profile: string;
+}) {
+  try {
+    const { client, fromEmail } = getResendClient();
+    await client.emails.send({
+      from: fromEmail,
+      to: 'leonardo@leonardodesousa.com.br',
+      subject: `🎯 Novo Quiz: ${lead.name} — Perfil ${lead.profile} (${lead.scoreTotal}pts)`,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <div style="background: #0A2A28; padding: 20px; text-align: center;">
+            <h1 style="color: #28bd76; margin: 0;">Novo Lead de Quiz de Perfil</h1>
+          </div>
+          <div style="padding: 30px; background: #f9f9f9;">
+            <h2 style="color: #0A2A28; margin-top: 0;">Dados do Lead</h2>
+            <table style="width: 100%; border-collapse: collapse;">
+              <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Nome:</td>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd;">${lead.name}</td>
+              </tr>
+              <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Email:</td>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd;">${lead.email}</td>
+              </tr>
+              <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Perfil:</td>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">${lead.profile}</td>
+              </tr>
+              <tr>
+                <td style="padding: 10px; font-weight: bold;">Score:</td>
+                <td style="padding: 10px;">${lead.scoreTotal} pontos</td>
+              </tr>
+            </table>
+          </div>
+          <div style="padding: 15px; background: #0A2A28; text-align: center;">
+            <p style="color: #888; margin: 0; font-size: 12px;">Leonardo Sousa - Consultoria Financeira</p>
+          </div>
+        </div>
+      `
+    });
+    console.log('Email de quiz enviado com sucesso');
+    return true;
+  } catch (error) {
+    console.error('Erro ao enviar email de quiz:', error);
+    return false;
+  }
+}
+
 export async function sendMaterialEmails(lead: {
   name: string;
   email: string;
