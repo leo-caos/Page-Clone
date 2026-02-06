@@ -208,12 +208,53 @@ export async function sendCalculatorLeadEmail(lead: {
                 <td style="padding: 10px;">${typeLabel}</td>
               </tr>
             </table>
-            ${lead.simulationData ? `
-            <div style="margin-top: 20px; padding: 15px; background: #fff; border: 1px solid #ddd; border-radius: 8px;">
-              <h3 style="color: #0A2A28; margin: 0 0 10px; font-size: 14px;">Dados da Simulação:</h3>
-              <pre style="font-size: 12px; color: #666; white-space: pre-wrap; margin: 0;">${JSON.stringify(lead.simulationData, null, 2)}</pre>
-            </div>
-            ` : ''}
+            ${lead.simulationData ? (() => {
+              const d = lead.simulationData;
+              const fmt = (v: number) => v != null ? 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-';
+              const pct = (v: number) => v != null ? v.toFixed(1) + '% a.a.' : '-';
+              const fieldLabels: Record<string, string> = {
+                initialAmount: 'Aporte Inicial',
+                monthlyContribution: 'Aporte Mensal',
+                years: 'Prazo',
+                annualRate: 'Taxa Anual',
+                futureValue: 'Valor Futuro',
+                totalInvested: 'Total Investido',
+                totalEarnings: 'Rendimento Total',
+                monthlyIncome: 'Renda Mensal Desejada',
+                desiredAge: 'Idade Desejada',
+                currentAge: 'Idade Atual',
+                currentSavings: 'Patrimônio Atual',
+                cdiRate: 'Taxa CDI',
+                strategicRate: 'Taxa Estratégica',
+                cdiResult: 'Resultado CDI',
+                strategicResult: 'Resultado Estratégico',
+                difference: 'Diferença',
+              };
+              const moneyFields = ['initialAmount', 'monthlyContribution', 'futureValue', 'totalInvested', 'totalEarnings', 'monthlyIncome', 'currentSavings', 'cdiResult', 'strategicResult', 'difference'];
+              const rateFields = ['annualRate', 'cdiRate', 'strategicRate'];
+              const yearFields = ['years'];
+              const ageFields = ['desiredAge', 'currentAge'];
+              const rows = Object.entries(d)
+                .filter(([_, v]) => v != null)
+                .map(([key, val]) => {
+                  const label = fieldLabels[key] || key;
+                  let display: string;
+                  if (moneyFields.includes(key)) display = fmt(val as number);
+                  else if (rateFields.includes(key)) display = pct(val as number);
+                  else if (yearFields.includes(key)) display = val + ' anos';
+                  else if (ageFields.includes(key)) display = val + ' anos';
+                  else display = String(val);
+                  return `<tr>
+                    <td style="padding: 8px 12px; border-bottom: 1px solid #eee; font-weight: bold; color: #555;">${label}</td>
+                    <td style="padding: 8px 12px; border-bottom: 1px solid #eee; color: #0A2A28; font-weight: 600;">${display}</td>
+                  </tr>`;
+                }).join('');
+              return `
+              <div style="margin-top: 20px; padding: 20px; background: #fff; border: 1px solid #ddd; border-radius: 8px;">
+                <h3 style="color: #0A2A28; margin: 0 0 12px; font-size: 15px;">Dados da Simulação</h3>
+                <table style="width: 100%; border-collapse: collapse;">${rows}</table>
+              </div>`;
+            })() : ''}
           </div>
           <div style="padding: 15px; background: #0A2A28; text-align: center;">
             <p style="color: #888; margin: 0; font-size: 12px;">Leonardo Sousa - Consultoria Financeira</p>
