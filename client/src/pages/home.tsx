@@ -132,6 +132,16 @@ export default function Home() {
                     Calculadora
                   </span>
                 </Link>
+                <Link href="/quiz-perfil">
+                  <span data-testid="link-dropdown-quiz" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary">
+                    Quiz de Perfil
+                  </span>
+                </Link>
+                <a href="https://leonardodesousa.substack.com/" target="_blank" rel="noopener noreferrer">
+                  <span data-testid="link-dropdown-newsletter" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary">
+                    Newsletter
+                  </span>
+                </a>
               </div>
             </div>
             <Button 
@@ -220,6 +230,24 @@ export default function Home() {
                       Calculadora
                     </span>
                   </Link>
+                  <Link href="/quiz-perfil">
+                    <span 
+                      data-testid="link-mobile-quiz"
+                      className="text-gray-300 hover:text-white transition-colors py-2 block"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      Quiz de Perfil
+                    </span>
+                  </Link>
+                  <a href="https://leonardodesousa.substack.com/" target="_blank" rel="noopener noreferrer">
+                    <span 
+                      data-testid="link-mobile-newsletter"
+                      className="text-gray-300 hover:text-white transition-colors py-2 block"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      Newsletter
+                    </span>
+                  </a>
                 </div>
               </div>
               <div className="border-t border-white/10 pt-4 mt-2 flex flex-col gap-3">
