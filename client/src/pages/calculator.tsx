@@ -603,11 +603,11 @@ function CDIComparisonCalculator({ onSaveSimulation }: { onSaveSimulation: (data
             </CardContent>
           </Card>
 
-          <div className="bg-green-100 border border-green-200 rounded-xl p-4 text-center">
-            <div className="text-green-800 font-bold text-lg mb-1">
-              + {formatCurrency(difference)} a mais
+          <div className={`${difference >= 0 ? 'bg-green-100 border-green-200' : 'bg-red-100 border-red-200'} border rounded-xl p-4 text-center`}>
+            <div className={`${difference >= 0 ? 'text-green-800' : 'text-red-800'} font-bold text-lg mb-1`}>
+              {difference >= 0 ? '+' : ''} {formatCurrency(difference)} a mais
             </div>
-            <div className="text-green-600 text-sm">
+            <div className={`${difference >= 0 ? 'text-green-600' : 'text-red-600'} text-sm`}>
               {percentageGain.toFixed(1)}% de ganho adicional em {years} anos
             </div>
           </div>
