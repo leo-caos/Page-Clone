@@ -13,7 +13,7 @@ async function getResendClient() {
     throw new Error('X_REPLIT_TOKEN not found');
   }
 
-  const connectionSettings = await fetch(
+  const rawResponse = await fetch(
     'https://' + hostname + '/api/v2/connection?include_secrets=true&connector_names=resend',
     {
       headers: {
@@ -21,15 +21,26 @@ async function getResendClient() {
         'X_REPLIT_TOKEN': xReplitToken
       }
     }
-  ).then(res => res.json()).then(data => data.items?.[0]);
-
-  if (!connectionSettings || (!connectionSettings.settings.api_key)) {
+  );
+  const responseData = await rawResponse.json();
+  console.log('[Email Debug] Connector full response:', JSON.stringify(responseData, null, 2));
+  
+  const connectionSettings = responseData.items?.[0];
+  
+  if (!connectionSettings || (!connectionSettings.settings?.api_key)) {
+    console.error('[Email Debug] Connection settings:', JSON.stringify(connectionSettings ? Object.keys(connectionSettings) : null));
+    console.error('[Email Debug] Settings keys:', connectionSettings?.settings ? JSON.stringify(Object.keys(connectionSettings.settings)) : 'none');
     throw new Error('Resend not connected');
   }
   
+  const apiKey = connectionSettings.settings.api_key;
+  const fromEmail = connectionSettings.settings.from_email;
+  console.log('[Email Debug] API key prefix:', apiKey?.substring(0, 8) + '...');
+  console.log('[Email Debug] From email:', fromEmail);
+  
   return {
-    client: new Resend(connectionSettings.settings.api_key),
-    fromEmail: connectionSettings.settings.from_email
+    client: new Resend(apiKey),
+    fromEmail
   };
 }
 
