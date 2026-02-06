@@ -216,7 +216,7 @@ export default function Materials() {
   };
 
   const mutation = useMutation({
-    mutationFn: async (data: { name: string; email: string; whatsapp?: string; materialId: string; materialTitle: string }) => {
+    mutationFn: async (data: { name: string; email: string; whatsapp?: string; materialId: string; materialTitle: string; materialDescription: string; materialFormat: string; materialPages: string; materialFileName: string }) => {
       let recaptchaToken: string | null = null;
       if (RECAPTCHA_SITE_KEY) {
         recaptchaToken = await getRecaptchaToken('materials_form');
@@ -230,6 +230,10 @@ export default function Materials() {
           phone: data.whatsapp,
           materialId: data.materialId,
           materialTitle: data.materialTitle,
+          materialDescription: data.materialDescription,
+          materialFormat: data.materialFormat,
+          materialPages: data.materialPages,
+          materialFileName: data.materialFileName,
           recaptchaToken 
         }),
       });
@@ -260,7 +264,11 @@ export default function Materials() {
     mutation.mutate({ 
       ...formData, 
       materialId: selectedMaterial.id,
-      materialTitle: selectedMaterial.title
+      materialTitle: selectedMaterial.title,
+      materialDescription: selectedMaterial.description,
+      materialFormat: selectedMaterial.format,
+      materialPages: selectedMaterial.pages,
+      materialFileName: selectedMaterial.fileName
     });
   };
 
