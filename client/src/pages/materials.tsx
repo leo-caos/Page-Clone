@@ -52,7 +52,7 @@ const materials: Material[] = [
     pages: "10 páginas",
     color: "#10B981",
     category: ["liquidez", "protecao", "investimentos", "aposentadoria", "sucessao"],
-    fileName: "checklist_5_areas_vida_financeira.pdf",
+    fileName: "checklist_5_areas_vida_financeira_1770406178506.pdf",
     badge: "mais_baixado",
     order: 1
   },
@@ -65,7 +65,7 @@ const materials: Material[] = [
     pages: "10 páginas",
     color: "#10B981",
     category: ["liquidez"],
-    fileName: "guia_reserva_emergencia.pdf",
+    fileName: "guia_reserva_emergencia_1770406178506.pdf",
     order: 2
   },
   {
@@ -77,7 +77,7 @@ const materials: Material[] = [
     pages: "10 páginas",
     color: "#3B82F6",
     category: ["protecao"],
-    fileName: "checklist_protecao_patrimonial.pdf",
+    fileName: "checklist_protecao_patrimonial_1770406178506.pdf",
     order: 3
   },
   {
@@ -89,7 +89,7 @@ const materials: Material[] = [
     pages: "10 páginas",
     color: "#F59E0B",
     category: ["investimentos"],
-    fileName: "7_erros_patrimonio_alta_renda.pdf",
+    fileName: "7_erros_patrimonio_alta_renda_1770406178506.pdf",
     order: 4
   },
   {
@@ -101,7 +101,7 @@ const materials: Material[] = [
     pages: "10 páginas",
     color: "#F59E0B",
     category: ["investimentos"],
-    fileName: "descubra_seu_perfil_investidor.pdf",
+    fileName: "descubra_seu_perfil_investidor_1770406178505.pdf",
     badge: "novo",
     order: 5
   },
@@ -114,7 +114,7 @@ const materials: Material[] = [
     pages: "10 páginas",
     color: "#F59E0B",
     category: ["investimentos"],
-    fileName: "guia_diversificacao_internacional.pdf",
+    fileName: "guia_diversificacao_internacional_1770406178505.pdf",
     badge: "novo",
     order: 6
   },
@@ -127,7 +127,7 @@ const materials: Material[] = [
     pages: "10 páginas",
     color: "#8B5CF6",
     category: ["aposentadoria"],
-    fileName: "pgbl_vs_vgbl_qual_escolher.pdf",
+    fileName: "pgbl_vs_vgbl_qual_escolher_1770406178506.pdf",
     order: 7
   },
   {
@@ -139,7 +139,7 @@ const materials: Material[] = [
     pages: "10 páginas",
     color: "#8B5CF6",
     category: ["aposentadoria"],
-    fileName: "quanto_precisa_aposentar.pdf",
+    fileName: "quanto_precisa_aposentar_1770406178505.pdf",
     badge: "novo",
     order: 8
   },
@@ -152,7 +152,7 @@ const materials: Material[] = [
     pages: "10 páginas",
     color: "#14B8A6",
     category: ["sucessao"],
-    fileName: "planejamento_sucessorio_por_onde_comecar.pdf",
+    fileName: "planejamento_sucessorio_por_onde_comecar_1770406178493.pdf",
     badge: "novo",
     order: 9
   },
@@ -165,7 +165,7 @@ const materials: Material[] = [
     pages: "10 páginas",
     color: "#EF4444",
     category: ["consultoria"],
-    fileName: "como_escolher_consultor_financeiro.pdf",
+    fileName: "como_escolher_consultor_financeiro_1770406178505.pdf",
     order: 10
   }
 ];
