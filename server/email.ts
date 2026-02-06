@@ -1,6 +1,6 @@
 import { Resend } from 'resend';
 
-const FROM_EMAIL = 'onboarding@resend.dev';
+const FROM_EMAIL = 'leonardo@send.leonardodesousa.com.br';
 
 function getResendClient() {
   const apiKey = process.env.RESEND_API_KEY;
