@@ -817,7 +817,7 @@ export default function Home() {
                   <div className="flex items-center gap-3">
                     <div>
                       <h4 className="font-bold text-gray-900 text-sm">Alyson Raphael</h4>
-                      <p className="text-xs text-gray-500">Advogado • Cliente desde 2021</p>
+                      <p className="text-xs text-gray-500">Advogado • Cliente desde 2022</p>
                     </div>
                   </div>
                 </div>
@@ -835,7 +835,7 @@ export default function Home() {
                   <div className="flex items-center gap-3">
                     <div>
                       <h4 className="font-bold text-gray-900 text-sm">Felipe Vianna</h4>
-                      <p className="text-xs text-gray-500">Empresário • Cliente desde 2020</p>
+                      <p className="text-xs text-gray-500">Empresário • Cliente desde 2023</p>
                     </div>
                   </div>
                 </div>
