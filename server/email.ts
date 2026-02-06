@@ -1,46 +1,15 @@
-// Resend email integration - Never cache client (tokens expire)
 import { Resend } from 'resend';
 
-async function getResendClient() {
-  const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
-  const xReplitToken = process.env.REPL_IDENTITY 
-    ? 'repl ' + process.env.REPL_IDENTITY 
-    : process.env.WEB_REPL_RENEWAL 
-    ? 'depl ' + process.env.WEB_REPL_RENEWAL 
-    : null;
+const FROM_EMAIL = 'leonardo@leonardodesousa.com.br';
 
-  if (!xReplitToken) {
-    throw new Error('X_REPLIT_TOKEN not found');
+function getResendClient() {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    throw new Error('RESEND_API_KEY not configured');
   }
-
-  const rawResponse = await fetch(
-    'https://' + hostname + '/api/v2/connection?include_secrets=true&connector_names=resend',
-    {
-      headers: {
-        'Accept': 'application/json',
-        'X_REPLIT_TOKEN': xReplitToken
-      }
-    }
-  );
-  const responseData = await rawResponse.json();
-  console.log('[Email Debug] Connector full response:', JSON.stringify(responseData, null, 2));
-  
-  const connectionSettings = responseData.items?.[0];
-  
-  if (!connectionSettings || (!connectionSettings.settings?.api_key)) {
-    console.error('[Email Debug] Connection settings:', JSON.stringify(connectionSettings ? Object.keys(connectionSettings) : null));
-    console.error('[Email Debug] Settings keys:', connectionSettings?.settings ? JSON.stringify(Object.keys(connectionSettings.settings)) : 'none');
-    throw new Error('Resend not connected');
-  }
-  
-  const apiKey = connectionSettings.settings.api_key;
-  const fromEmail = connectionSettings.settings.from_email;
-  console.log('[Email Debug] API key prefix:', apiKey?.substring(0, 8) + '...');
-  console.log('[Email Debug] From email:', fromEmail);
-  
   return {
     client: new Resend(apiKey),
-    fromEmail
+    fromEmail: FROM_EMAIL
   };
 }
 
