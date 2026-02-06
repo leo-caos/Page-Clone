@@ -420,11 +420,11 @@ export default function Diagnostico() {
                   <p className="text-white/80 mb-6">
                     Agende uma reunião confidencial comigo e vamos construir juntos a estratégia para sua vida financeira.
                   </p>
-                  <Link href="/">
+                  <a href="https://wa.me/5511989505174?text=Ol%C3%A1%20Leonardo%2C%20fiz%20o%20Diagn%C3%B3stico%20V.I.D.A.%20e%20gostaria%20de%20agendar%20uma%20reuni%C3%A3o." target="_blank" rel="noopener noreferrer">
                     <Button className="bg-white text-primary hover:bg-gray-100">
                       Agendar minha reunião <ArrowRight className="ml-2 w-4 h-4" />
                     </Button>
-                  </Link>
+                  </a>
                   <p className="text-white/60 text-sm mt-4">
                     Agenda limitada: apenas 5 novos clientes por trimestre
                   </p>

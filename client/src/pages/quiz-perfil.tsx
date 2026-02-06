@@ -360,11 +360,11 @@ export default function QuizPerfil() {
                   <p className="text-white/80 mb-6">
                     A alocação ideal depende de fatores que só uma análise personalizada pode revelar.
                   </p>
-                  <Link href="/">
+                  <a href="https://wa.me/5511989505174?text=Ol%C3%A1%20Leonardo%2C%20fiz%20o%20quiz%20de%20perfil%20e%20gostaria%20de%20agendar%20uma%20an%C3%A1lise%20personalizada." target="_blank" rel="noopener noreferrer">
                     <Button className="bg-white text-primary hover:bg-gray-100">
                       Agendar minha análise personalizada <ArrowRight className="ml-2 w-4 h-4" />
                     </Button>
-                  </Link>
+                  </a>
                 </CardContent>
               </Card>
             </motion.div>
