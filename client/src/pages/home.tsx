@@ -792,9 +792,6 @@ export default function Home() {
                 <Quote className="w-10 h-10" />
               </div>
               <div className="relative z-10">
-                <div className="inline-block bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full mb-4">
-                  Patrimônio cresceu 45% em 2 anos
-                </div>
                 <p className="text-lg font-medium text-gray-800 mb-8 leading-relaxed">
                   "Meu contato com o Leonardo é praticamente semanal. Estamos alinhados frente aos objetivos de carreira e os resultados deste planejamento não se limitam à rentabilidade — é uma estrutura de ativos coerente com meu planejamento de curto, médio e longo prazo."
                 </p>
@@ -814,9 +811,6 @@ export default function Home() {
                   <Quote className="w-8 h-8" />
                 </div>
                 <div className="relative z-10">
-                  <div className="inline-block bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full mb-4">
-                    Economizou 30% em impostos
-                  </div>
                   <p className="font-medium text-gray-800 mb-6 text-sm leading-relaxed">
                     "O Leonardo está sempre atento às melhores oportunidades. Demonstra segurança e clareza no conhecimento técnico. A frequência de contato para me atualizar é algo que sempre destaco. Sempre que tenho a oportunidade, recomendo a consultoria dele para meus contatos."
                   </p>
@@ -835,9 +829,6 @@ export default function Home() {
                   <Quote className="w-8 h-8" />
                 </div>
                 <div className="relative z-10">
-                  <div className="inline-block bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full mb-4">
-                    Dobrou patrimônio em 3 anos
-                  </div>
                   <p className="font-medium text-gray-800 mb-6 text-sm leading-relaxed">
                     "Excelente profissional, sempre explicando tudo com muita transparência e paciência. Muito atencioso e sempre com o cuidado de não me deixar com nenhuma dúvida. Correto, profissional e sempre fazendo reuniões para que eu acompanhe meus investimentos."
                   </p>
