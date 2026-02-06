@@ -1,9 +1,7 @@
-// Resend email integration
+// Resend email integration - Never cache client (tokens expire)
 import { Resend } from 'resend';
 
-let connectionSettings: any;
-
-async function getCredentials() {
+async function getResendClient() {
   const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
   const xReplitToken = process.env.REPL_IDENTITY 
     ? 'repl ' + process.env.REPL_IDENTITY 
@@ -15,7 +13,7 @@ async function getCredentials() {
     throw new Error('X_REPLIT_TOKEN not found');
   }
 
-  connectionSettings = await fetch(
+  const connectionSettings = await fetch(
     'https://' + hostname + '/api/v2/connection?include_secrets=true&connector_names=resend',
     {
       headers: {
@@ -28,17 +26,10 @@ async function getCredentials() {
   if (!connectionSettings || (!connectionSettings.settings.api_key)) {
     throw new Error('Resend not connected');
   }
+  
   return {
-    apiKey: connectionSettings.settings.api_key, 
+    client: new Resend(connectionSettings.settings.api_key),
     fromEmail: connectionSettings.settings.from_email
-  };
-}
-
-async function getResendClient() {
-  const { apiKey, fromEmail } = await getCredentials();
-  return {
-    client: new Resend(apiKey),
-    fromEmail
   };
 }
 
@@ -156,9 +147,10 @@ export async function sendMaterialLeadEmail(lead: {
   }
 }
 
-export async function sendMaterialToUserEmail(lead: {
+export async function sendMaterialEmails(lead: {
   name: string;
   email: string;
+  materialId?: string | null;
   materialTitle: string;
   materialDescription: string;
   materialFormat: string;
@@ -170,7 +162,41 @@ export async function sendMaterialToUserEmail(lead: {
     
     const downloadUrl = `https://leonardodesousa.com.br/attached_assets/${lead.materialFileName}`;
     
-    await client.emails.send({
+    const notificationResult = await client.emails.send({
+      from: fromEmail,
+      to: 'leonardo@leonardodesousa.com.br',
+      subject: `📚 Novo Download de Material: ${lead.name}`,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <div style="background: #0A2A28; padding: 20px; text-align: center;">
+            <h1 style="color: #28bd76; margin: 0;">Novo Lead de Material</h1>
+          </div>
+          <div style="padding: 30px; background: #f9f9f9;">
+            <h2 style="color: #0A2A28; margin-top: 0;">Dados do Lead</h2>
+            <table style="width: 100%; border-collapse: collapse;">
+              <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Nome:</td>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd;">${lead.name}</td>
+              </tr>
+              <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Email:</td>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd;">${lead.email}</td>
+              </tr>
+              <tr>
+                <td style="padding: 10px; font-weight: bold;">Material:</td>
+                <td style="padding: 10px;">${lead.materialTitle}</td>
+              </tr>
+            </table>
+          </div>
+          <div style="padding: 15px; background: #0A2A28; text-align: center;">
+            <p style="color: #888; margin: 0; font-size: 12px;">Leonardo Sousa - Consultoria Financeira</p>
+          </div>
+        </div>
+      `
+    });
+    console.log('Email de notificação enviado:', JSON.stringify(notificationResult));
+    
+    const result = await client.emails.send({
       from: fromEmail,
       to: lead.email,
       subject: `📚 Seu material gratuito: ${lead.materialTitle}`,
@@ -261,10 +287,11 @@ export async function sendMaterialToUserEmail(lead: {
       `
     });
     
+    console.log(`[Email Debug] Resend response:`, JSON.stringify(result));
     console.log(`Email de material "${lead.materialTitle}" enviado para ${lead.email}`);
     return true;
-  } catch (error) {
-    console.error('Erro ao enviar email de material para usuário:', error);
+  } catch (error: any) {
+    console.error('[Email Debug] Erro completo ao enviar email para usuário:', error?.message || error, JSON.stringify(error));
     return false;
   }
 }

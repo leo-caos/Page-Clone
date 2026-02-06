@@ -9,7 +9,7 @@ import {
   insertDiagnosticoLeadSchema,
   insertQuizLeadSchema
 } from "@shared/schema";
-import { sendSchedulingLeadEmail, sendMaterialLeadEmail, sendMaterialToUserEmail } from "./email";
+import { sendSchedulingLeadEmail, sendMaterialLeadEmail, sendMaterialEmails } from "./email";
 
 const RECAPTCHA_SECRET_KEY = process.env.RECAPTCHA_SECRET_KEY;
 
@@ -122,24 +122,25 @@ export async function registerRoutes(
       const materialId = parsed.data.materialId || req.body.materialId;
       const catalogEntry = materialId ? MATERIALS_CATALOG[materialId] : null;
       
-      sendMaterialLeadEmail({
-        ...parsed.data,
-        materialTitle: catalogEntry?.title || parsed.data.materialTitle
-      }).catch(err => 
-        console.error('Failed to send material notification email:', err)
-      );
-      
       if (catalogEntry) {
-        sendMaterialToUserEmail({
+        sendMaterialEmails({
           name: parsed.data.name,
           email: parsed.data.email,
+          materialId,
           materialTitle: catalogEntry.title,
           materialDescription: catalogEntry.description,
           materialFormat: catalogEntry.format,
           materialPages: catalogEntry.pages,
           materialFileName: catalogEntry.fileName
         }).catch(err => 
-          console.error('Failed to send material to user:', err)
+          console.error('Failed to send material emails:', err)
+        );
+      } else {
+        sendMaterialLeadEmail({
+          ...parsed.data,
+          materialTitle: parsed.data.materialTitle
+        }).catch(err => 
+          console.error('Failed to send material notification email:', err)
         );
       }
       
