@@ -49,6 +49,7 @@ import { WhatsAppButton } from "@/components/whatsapp-button";
 import ctaImage from "@assets/stock_images/road-optimized.jpg";
 import leoImage from "@assets/foto-leo-optimized.jpg";
 import leoDubaiImage from "@assets/foto-leo-dubai-optimized.jpg";
+import leoTrophyImage from "@assets/image_1770656720415.png";
 
 const fadeIn = {
   initial: { opacity: 0, y: 20 },
@@ -699,16 +700,16 @@ export default function Home() {
             <div className="grid md:grid-cols-[30%_1fr] gap-8 items-center">
               <div className="hidden md:block">
                 <img 
-                  src="https://leonardodesousa.com.br/images/leonardo-sousa-invest.jpeg" 
+                  src={leoTrophyImage}
                   alt="Leonardo Sousa - Top 25 Prudential Global em Dubai" 
-                  className="w-full h-auto rounded-2xl"
+                  className="w-full h-auto rounded-2xl object-cover"
                   data-testid="img-dubai-trophy"
                 />
               </div>
               <div>
                 <h3 className="text-2xl font-bold text-[#1e3a34] mb-6">O que você recebe como cliente</h3>
                 <img 
-                  src="https://leonardodesousa.com.br/images/leonardo-sousa-invest.jpeg" 
+                  src={leoTrophyImage}
                   alt="Leonardo Sousa - Top 25 Prudential Global em Dubai" 
                   className="md:hidden w-full h-64 object-cover rounded-2xl mb-6"
                   data-testid="img-dubai-trophy-mobile"
